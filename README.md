@@ -59,7 +59,7 @@ to LiGre lemmas (see [Linksets in the endpoint](#linksets-in-the-endpoint)).
 | `database/schema.sql`, `database/schema_corpora.sql` | The Postgres schema of the lemma bank and of the corpora. |
 | `loader/` | The loaders that fill Postgres: `load_lemmas.py` (the lemma bank, with the corrections) and `load_corpora.py` (the corpora in `ttl/corpora/`), with their Docker image. |
 | `ontop/input/mapping.ttl.template` | The R2RML mapping from Postgres to RDF used by Ontop.                                                                                                                                                                           |
-| `scripts/build_rete.py` | Builds the whole knowledge base as one Rete file (see [Rete file](#rete-file)). |
+| `scripts/build_rete.py` | Packs the released Turtle files of the whole knowledge base into one Rete file (see [Rete file](#rete-file)). |
 | `queries/*.rq` | Example SPARQL queries (see [Example queries](#example-queries)).                                                                                                                                                               |
 
 The list of lemmas in `data/ligre_lemmas.tsv` was compiled by Colin Swaelens,
@@ -180,17 +180,17 @@ or query it with the `rete-graph` library (Python or JavaScript).
   latest release, which can be queried in the browser.
 - The GitHub release of each version has its own `ligre.rete` to download.
 
-The Turtle dump stays the canonical and archived form of the data (on Zenodo);
-the Rete file is derived from `data/` and the files in `ttl/` by
-`scripts/build_rete.py`:
+The Turtle dump stays the canonical and archived form of the data (on Zenodo).
+The Rete file is made from it: `scripts/build_rete.py` packs the released
+Turtle files (`ttl/ligre_lemmabank.ttl`, `ttl/ligre_void.ttl`, the linksets in
+`ttl/linksets/` and the corpus dumps described in `ttl/corpora/`) into one file:
 
 ```bash
 pip install -r scripts/requirements-rete.txt
 python scripts/build_rete.py        # writes rete/ligre.rete
 ```
 
-The build downloads the corpus dumps described in `ttl/corpora/` once and keeps
-them in `rete/cache/`.
+The corpus dumps are downloaded once and kept in `rete/cache/`.
 
 ## Project components
 
