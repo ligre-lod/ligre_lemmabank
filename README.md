@@ -167,7 +167,8 @@ or with the *Correction* form in the
 
 ## Rete file
 
-Next to the Turtle dump and the SPARQL endpoint, every release offers the whole
+Next to the Turtle dump and the SPARQL endpoint, every release (from the first
+release after 0.8.1) offers the whole
 LiGre Knowledge Base (the lemma bank, the corpora and the linksets, with the
 example queries) as one [Rete](https://caviri.github.io/rete/) file,
 `ligre.rete`. It holds the same triples as the endpoint, and it can be queried
