@@ -21,7 +21,7 @@ The design and rationale behind the resource are described in the paper
 |---|---|
 | Dataset IRI | <https://w3id.org/ligre/data/id/lemma/LemmaBank> |
 | Lemma IRIs | `https://w3id.org/ligre/data/id/lemma/{id}`, e.g. <https://w3id.org/ligre/data/id/lemma/15308> |
-| SPARQL endpoint | <https://ligre.ugent.be/sparql> ([query UI](https://ligre.ugent.be/sparql-ui/)) |
+| SPARQL | The whole knowledge base as one file, [`ligre.rete`](#the-knowledge-base-as-a-rete-file), attached to every release and queried in the browser by the search interface and the [Rete playground](https://caviri.github.io/rete/docs/playground.html#url=https://ligre-lod.github.io/query-interface/data/ligre.rete&mode=sparql) |
 | Search interface | <https://ligre-lod.github.io/query-interface/> |
 | Data dump | [`ttl/ligre_lemmabank.ttl`](ttl/ligre_lemmabank.ttl) (Turtle) |
 | VoID/DCAT description | [`ttl/lemmabank_void.ttl`](ttl/lemmabank_void.ttl); whole knowledge base: <https://ligre-lod.github.io/.well-known/void> |
@@ -34,12 +34,12 @@ The lemma bank is part of the LiGre Knowledge Base
 linked to its lemmas: so far
 [PapyGreek–LiGre](https://github.com/ligre-lod/papygreek), the PapyGreek
 Treebanks linked to LiGre (<https://doi.org/10.5281/zenodo.24089052>).
-The endpoint serves the corpus as well, so its tokens can be queried together
-with the lemmas they are linked to (see [Corpora in the endpoint](#corpora-in-the-endpoint)).
+The knowledge base holds the corpus as well, so its tokens can be queried together
+with the lemmas they are linked to (see [Corpora in the knowledge base](#corpora-in-the-knowledge-base)).
 The knowledge base also holds linksets from other lexical resources to the
 lemmas: so far the IGVLL–LiGre linkset, which links the Greek words of the
 [Index Graecorum Vocabulorum in Linguam Latinam](https://github.com/CIRCSE/index-graecorum-vocabulorum)
-to LiGre lemmas (see [Linksets in the endpoint](#linksets-in-the-endpoint)).
+to LiGre lemmas (see [Linksets in the knowledge base](#linksets-in-the-knowledge-base)).
 
 ## Data files
 
@@ -49,22 +49,21 @@ to LiGre lemmas (see [Linksets in the endpoint](#linksets-in-the-endpoint)).
 | `ttl/lemmabank_void.ttl` | The VoID/DCAT description of the lemma bank on its own, with statistics (triples, entities, class and property partitions).                                                                                                     |
 | `ttl/ligre_void.ttl` | The VoID/DCAT description of the whole LiGre Knowledge Base (lemma bank and linked corpora), published at <https://ligre-lod.github.io/.well-known/void>.                                                                       |
 | `ttl/corpora/` | The dataset descriptions of the released corpora of the knowledge base, copied from their releases, which are included in `ttl/ligre_void.ttl`. |
-| `ttl/linksets/` | The released linksets of the knowledge base, copied from their releases: each linkset (`IGVLL_LiGre.ttl`), which the endpoint serves, and its description (`IGVLL_LiGre_description.ttl`), which is included in `ttl/ligre_void.ttl`. |
+| `ttl/linksets/` | The released linksets of the knowledge base, copied from their releases: each linkset (`IGVLL_LiGre.ttl`), which is part of the knowledge base, and its description (`IGVLL_LiGre_description.ttl`), which is included in `ttl/ligre_void.ttl`. |
 | `ttl/lemmabank_description.ttl`, `ttl/knowledge_base_description.ttl` | Dataset descriptions (Dublin Core, DCAT, VoID) that `scripts/export_ttl.py` merges into the files above.                                                                                                                            |
 | `data/ligre_lemmas.tsv` | Source list of lemmas: `lemma`, `pos` (Universal Dependencies tag) and `gender` (`m`, `f`, `n`).                                                                                                                                |
 | `data/ligre_wr_lv.csv` | Clusters of lemma entries. Clusters of type WR are spellings of the same lemma and become extra `ontolex:writtenRep` values of one lemma; clusters of type LV are distinct but related lemmas, linked with `lila:lemmaVariant`. |
 | `data/lemma_ids.tsv` | The fixed id of every lemma, and so its IRI (see [IRIs](#iris)), including retired ids and the lemma that replaces them.                                                                                                        |
 | `data/corrections/` | The corrections to the source list, one file per pull request (see [Corrections](#corrections)). |
-| `database/schema.sql`, `database/schema_corpora.sql` | The Postgres schema of the lemma bank and of the corpora. |
-| `loader/` | The loaders that fill Postgres: `load_lemmas.py` (the lemma bank, with the corrections) and `load_corpora.py` (the corpora in `ttl/corpora/`), with their Docker image. |
-| `ontop/input/mapping.ttl.template` | The R2RML mapping from Postgres to RDF used by Ontop.                                                                                                                                                                           |
+| `loader/` | The code that builds the RDF of the knowledge base: `load_lemmas.py` (the lemmas from `data/`, with the corrections), `lemma_rdf.py` (their triples) and `corpora.py` (the corpora in `ttl/corpora/`). |
+| `scripts/build_rete.py` | Builds the knowledge base as one `.rete` file (see [The knowledge base as a .rete file](#the-knowledge-base-as-a-rete-file)). |
 | `queries/*.rq` | Example SPARQL queries (see [Example queries](#example-queries)).                                                                                                                                                               |
 
 The list of lemmas in `data/ligre_lemmas.tsv` was compiled by Colin Swaelens,
 Francesco Mambrini and Marco Passarotti, and is described in Swaelens,
 Mambrini & Passarotti (2026) (see [Citation](#citation)). This repository publishes
 that list, and its clusters in `data/ligre_wr_lv.csv`, as linked open data as
-they are: the loader does not correct lemmas, parts of speech or genders (see
+they are: the build does not correct lemmas, parts of speech or genders (see
 [Quality and known limitations](#quality-and-known-limitations)).
 
 ## Data model
@@ -95,8 +94,8 @@ The statistics of each release are part of its VoID description, which
 `scripts/export_ttl.py` counts on the exported lemmas: the number of triples and
 lemmas, and the number of triples per property (for example how many lemmas
 have a gender, or how many written representations there are). They are in
-[`ttl/lemmabank_void.ttl`](ttl/lemmabank_void.ttl), in the data dump, and on
-the SPARQL endpoint;
+[`ttl/lemmabank_void.ttl`](ttl/lemmabank_void.ttl), in the data dump, and in
+the `.rete` file;
 [`06_dataset_statistics.rq`](queries/06_dataset_statistics.rq) reads them.
 The other example queries count lemmas per part of speech and per gender,
 homographs and spelling variants (see [Example queries](#example-queries)).
@@ -104,7 +103,8 @@ homographs and spelling variants (see [Example queries](#example-queries)).
 ## Example queries
 
 The [`queries/`](queries) directory contains example SPARQL queries. They run
-on the public endpoint and on a local copy of the data dump:
+on the `.rete` file and on a local copy of the data dump, and they travel inside the
+`.rete` file as its example queries, so the Rete playground offers them:
 
 | Query | What it returns |
 |---|---|
@@ -115,11 +115,14 @@ on the public endpoint and on a local copy of the data dump:
 | [`05_spelling_variants.rq`](queries/05_spelling_variants.rq) | Lemmas with more than one written representation. |
 | [`06_dataset_statistics.rq`](queries/06_dataset_statistics.rq) | The VoID statistics of the lemma bank: version, triples, lemmas and triples per property. |
 
-Run a query against the endpoint:
+Run a query on the `.rete` file of a release, without downloading all of it
+(`pip install rete-graph`):
 
-```bash
-curl -H 'Accept: text/csv' --data-urlencode query@queries/02_lemmas_per_pos.rq \
-  https://ligre.ugent.be/sparql
+```python
+import rete_graph as rete
+graph = rete.open("https://ligre-lod.github.io/query-interface/data/ligre.rete")
+for row in graph.query(open("queries/02_lemmas_per_pos.rq").read()):
+    print(row)
 ```
 
 ## Quality and known limitations
@@ -131,8 +134,8 @@ curl -H 'Accept: text/csv' --data-urlencode query@queries/02_lemmas_per_pos.rq \
   Passarotti (2026), without corrections.
 - Proper nouns are not distinguished from common nouns: personal and place
   names are tagged `lila:noun`.
-- Every noun has a gender: the loader (`loader/load_lemmas.py`) refuses
-  to load nouns without one. Proper nouns have a gender when it can be given;
+- Every noun has a gender: the build (`loader/load_lemmas.py`) refuses
+  nouns without one. Proper nouns have a gender when it can be given;
   indeclinable names, such as the Egyptian months, may have none, as in LiLa.
 
 ### Corrections
@@ -150,7 +153,7 @@ or with the *Correction* form in the
   merged pull request with one row per change (correct, add, merge or
   retire a lemma, add a written representation or a lemma variant), each with its reason, evidence and author;
   `data/corrections/RELEASES.tsv` records the release that first contains
-  each file. The loader applies them on top of the source list.
+  each file. The build applies them on top of the source list.
   The folder is the complete history of changes to LiGre (see
   [data/corrections/README.md](data/corrections/README.md)).
 - **Checked automatically.** On every pull request,
@@ -166,106 +169,86 @@ or with the *Correction* form in the
 ## Project components
 
 - **`data/`**: the source data of the lemma bank and its corrections.
-- **`database/`** and **`loader/`**: the Postgres schema and the loaders that
-  fill it with the lemma bank and the corpora served by the endpoint (see
-  [Corpora in the endpoint](#corpora-in-the-endpoint)).
-- **`ontop/`**: an [Ontop](https://ontop-vkg.org/) configuration that maps
-  the Postgres database to RDF on the fly and exposes it as a SPARQL endpoint.
-  The endpoint also serves `ttl/ligre_void.ttl` and the linksets in
-  `ttl/linksets/` as static facts, so that the IRIs of the knowledge base, the
-  lemma bank, the corpora and the linksets resolve to their descriptions, the
-  VoID statistics can be queried with SPARQL, and so can the links. The image
-  is built from the repository root (`docker build -f ontop/Dockerfile .`).
-- **`ttl/`**: the data dump, exported from the endpoint, and the dataset
-  descriptions.
-- A [LodView](https://github.com/dati-semantic/lodview) instance for
-  browsing individual resources, launched via the docker-compose file.
+- **`loader/`**: the code that builds the RDF of the lemmas straight from
+  `data/` (`load_lemmas.py`, `lemma_rdf.py`) and reads the corpus releases
+  (`corpora.py`). There is no database: the triples are built from the source
+  tables and the corrections in a few seconds.
+- **`scripts/`**: the data dump (`export_ttl.py`), the `.rete` file of the
+  knowledge base (`build_rete.py`), the checks of corrections and dumps
+  (`check_corrections.py`) and the release (`generate_release.py`).
+- **`ttl/`**: the data dump, built from `data/`, and the dataset descriptions.
 - **[query-interface](https://github.com/ligre-lod/query-interface)**: a
-  React frontend, in its own repository, to search and browse the lemma bank
-  through the SPARQL endpoint, deployed at
+  React frontend, in its own repository, to search and browse the lemma bank,
+  deployed at
   [ligre-lod.github.io/query-interface](https://ligre-lod.github.io/query-interface/).
+  It queries the `.rete` file of a release in the browser, and shows every
+  resource of the knowledge base (a lemma, a token, a dataset) on its own page.
   It was forked from the [Linking Italian](https://github.com/LiITA-LOD/query-interface) project.
 
-## Corpora in the endpoint
+### The knowledge base as a .rete file
 
-Like the [LiLa Knowledge Base](https://lila-erc.eu/sparql/), the endpoint
-serves the corpora linked to the lemma bank, so a query can combine the
+`scripts/build_rete.py` builds the whole LiGre Knowledge Base as one
+[Rete](https://caviri.github.io/rete/) file, `rete/ligre.rete`: an indexed,
+compressed RDF file that can be queried with SPARQL where it is hosted,
+because a query reads only the parts of the file it needs (with HTTP range
+requests). It holds
+
+- the lemmas, built from `data/` as in the dump;
+- `ttl/ligre_void.ttl`, the descriptions of the knowledge base, the lemma bank,
+  the corpora and the linksets, with their statistics;
+- the linksets in `ttl/linksets/`;
+- the corpus releases described in `ttl/corpora/`, downloaded from their
+  release (and kept in `rete/cache/`).
+
+The example queries in `queries/` are embedded in the file. The release
+workflow builds the file and attaches it to the GitHub release; the search
+interface publishes the file of a release next to it.
+
+```bash
+pip install -r requirements.txt
+python scripts/build_rete.py                 # writes rete/ligre.rete
+python scripts/build_rete.py --input PapyGreek=path/to/complete_papygreek.ttl.gz   # a local corpus dump
+```
+
+## Corpora in the knowledge base
+
+Like the [LiLa Knowledge Base](https://lila-erc.eu/sparql/), the knowledge base
+holds the corpora linked to the lemma bank, so a query can combine the
 tokens of a corpus with the lemmas they are linked to. A corpus is published
-in its own repository, as a Turtle dump; the endpoint serves one of its
+in its own repository, as a Turtle dump; the knowledge base holds one of its
 releases. So far this is PapyGreek–LiGre.
 
-### Which releases are served
+### Which releases are included
 
-`ttl/corpora/` holds the description of each corpus release the endpoint
-serves, copied from the release (e.g. `PapyGreek_corpus.ttl`). Each
+`ttl/corpora/` holds the description of each corpus release in the knowledge
+base, copied from the release (e.g. `PapyGreek_corpus.ttl`). Each
 `powla:Corpus` in it needs one `dcat:downloadURL` (the dump, plain or
 gzipped Turtle) and a `dcat:version`. The corpus id is the name after
 `data/corpora/` in its IRI (`PapyGreek`). The corpus itself, its description
-and its `powla:hasSubDocument` links are not loaded into Postgres: the
-endpoint serves them from `ttl/ligre_void.ttl`, which includes these
-descriptions.
+and its `powla:hasSubDocument` links come from `ttl/ligre_void.ttl`, which
+includes these descriptions.
 
-### From the dump to the tables
+### From the dump to the knowledge base
 
-`loader/load_corpora.py` converts each dump into the tables of the `corpus`
-schema (`database/schema_corpora.sql`), shared by all corpora. It knows no
-corpus by name: it reads every resource under the corpus IRI by its type in
-the LiLa corpus model.
+`loader/corpora.py` reads the dump of each release and keeps the triples about
+the resources under the corpus IRI: its documents, citation structures,
+citation units and tokens. It knows no corpus by name. It refuses
 
-| Type in the dump | Tables | Properties |
-|---|---|---|
-| `powla:Document` | `document`, `document_identifier`, `document_see_also` | `dc:title`; `dcterms:identifier` and `rdfs:seeAlso` (any number) |
-| `lila_corpus:CitationStructure` | `citation_structure` | `dc:title`, `dc:description`, `powla:hasDocument`, `lila_corpus:first`; `lila_corpus:isLayer` is the units without a parent |
-| `lila_corpus:citationUnit` | `citation_unit`, `unit_token` | `rdfs:label`, `lila_corpus:hasRefType`, `lila_corpus:hasCitLevel`, `lila_corpus:hasRefValue`, `lila_corpus:first`, `lila_corpus:last`, `powla:next`; `lila_corpus:hasCitSubUnit` becomes the parent of the sub-unit, `powla:hasChild` a row in `unit_token` |
-| `powla:Terminal` | `token`, `token_lemma`, `token_structure` | `powla:hasStringValue`, `rdfs:label`, `powla:next`; `lila:hasLemma` from `token_lemma`, one row per lemma, so a token can link to several lemmas (a crasis such as κοὐκ: καί and οὐ); `lila_corpus:hasCitStructure` is the structures of the units that contain the token |
+- a dump without resources under the corpus IRI;
+- a `lila:hasLemma` that is not a LiGre lemma IRI, or a lemma that is not in
+  the lemma bank.
 
-`powla:previous` is not stored: the mapping derives it from `powla:next`. The
-conversion refuses a dump it cannot store without loss:
-
-- a resource with none or more than one of these types, or with a property
-  not in the table;
-- more than one value for a property the tables hold once (all except
-  `dcterms:identifier`, `rdfs:seeAlso`, `powla:hasChild` and
-  `lila_corpus:hasCitSubUnit`);
-- an IRI that is not under `https://w3id.org/ligre/`, a unit that is in no
-  citation structure, or a `lila:hasLemma` that is not a LiGre lemma IRI.
-
-It then rebuilds the triples from the rows, as the mapping will serve them,
-and compares them with the triples of the dump under the corpus IRI. If they
-differ in a single triple, nothing is loaded. So the endpoint serves exactly
-the triples of the release.
-
-### IRIs
-
-The tables store the IRIs of the release with `https://w3id.org/ligre`
-replaced by `LIGRE_BASE_URL` (as for Ontop), so in production they are the
-IRIs of the release and locally they open in the local LodView. Lemma links
-are stored as the lemma id, and the mapping mints the lemma IRI under the
-same base URL.
-
-### Loading
-
-All corpora are loaded in one transaction:
-
-- a corpus whose release and download URL are already loaded is skipped, so
-  only new releases are downloaded (`--force` reloads them);
-- a corpus that is loaded but no longer described in `ttl/corpora/` is
-  removed, and the loader refuses to run if no corpus is described;
-- tokens linked to a lemma id that is not in the lemma bank roll back the
-  whole load (load the lemma bank first); tokens linked to a retired lemma
-  are loaded with a warning, and resolve as deprecated until the corpus
-  links to the lemma that replaces it.
-
-The SHA-256 of each dump is recorded in `corpus.corpus`. To check a dump
-without a database, or to use a local copy instead of downloading it:
+Tokens linked to a retired lemma are kept, with a warning: they resolve as
+deprecated until the corpus links to the lemma that replaces it.
+To check the corpora without building the `.rete` file, or with a local copy of
+a dump:
 
 ```bash
-python loader/load_corpora.py --check-only --input PapyGreek=path/to/PapyGreek.ttl.gz
+python loader/corpora.py --input PapyGreek=path/to/PapyGreek.ttl.gz
 ```
 
-`ontop/input/mapping.ttl.template` maps the tables of all corpora back to
-their triples, so a new corpus needs no code. To serve a new release, copy
-its description into `ttl/corpora/` and run the loader again.
+To include a new release, copy its description into `ttl/corpora/` and build
+the `.rete` file again.
 
 ### Querying
 
@@ -282,22 +265,21 @@ SELECT ?lemma ?writtenRep (COUNT(?token) AS ?tokens) WHERE {
 } GROUP BY ?lemma ?writtenRep ORDER BY DESC(?tokens) LIMIT 10
 ```
 
-## Linksets in the endpoint
+## Linksets in the knowledge base
 
 A linkset links the entries of another lexical resource to LiGre lemmas. Like a
-corpus, it is published in its own repository, and the endpoint serves one of
-its releases. Unlike a corpus, it is small, so it is not loaded into Postgres:
-the endpoint serves it as static facts, next to `ttl/ligre_void.ttl`.
+corpus, it is published in its own repository, and the knowledge base holds one
+of its releases. Unlike a corpus, it is small, so the release is kept in this
+repository.
 
-- `ttl/linksets/` holds, for each linkset the endpoint serves, the Turtle file
+- `ttl/linksets/` holds, for each linkset in the knowledge base, the Turtle file
   of its release (e.g. `IGVLL_LiGre.ttl`: the links with their description)
   and its description on its own (`IGVLL_LiGre_description.ttl`), both copied
   from the release.
-- `ontop/entrypoint.sh` joins `ttl/ligre_void.ttl` and every linkset in
-  `ttl/linksets/` (not the `*_description.ttl` files) into the facts file of
-  Ontop, with `https://w3id.org/ligre` replaced by `LIGRE_BASE_URL`, as for the
-  lemmas. The links point to LiGre lemmas, so they can be followed to the
-  lemmas and to the corpus tokens linked to them.
+- `scripts/build_rete.py` adds every linkset in `ttl/linksets/` (not the
+  `*_description.ttl` files) to the `.rete` file. The links point to LiGre
+  lemmas, so they can be followed to the lemmas and to the corpus tokens linked
+  to them.
 - `scripts/generate_release.py` adds the description of each linkset to
   `ttl/ligre_void.ttl`, and refuses a release in which a linkset links to a
   lemma that is not in the dump or is deprecated.
@@ -306,7 +288,7 @@ The [IGVLL–LiGre linkset](https://github.com/ligre-lod/igvll)
 (<https://w3id.org/ligre/data/linksets/IGVLL/id/linkset>) links the Greek
 words (`lemonEty:Etymon`) of IGVLL to their LiGre lemma with
 `ontolex:canonicalForm`, the property IGVLL uses for the citation form of an
-etymon. Like IGVLL, it is licensed under CC BY-NC-SA 4.0. IGVLL itself is not served by the endpoint. For example, the IGVLL
+etymon. Like IGVLL, it is licensed under CC BY-NC-SA 4.0. IGVLL itself is not part of the knowledge base. For example, the IGVLL
 Greek words that occur in PapyGreek–LiGre, with their number of tokens:
 
 ```sparql
@@ -319,8 +301,8 @@ SELECT ?etymon ?writtenRep (COUNT(?token) AS ?tokens) WHERE {
 } GROUP BY ?etymon ?writtenRep ORDER BY DESC(?tokens) LIMIT 10
 ```
 
-To serve a new release of a linkset, copy its two files into `ttl/linksets/`
-and build a new image. A new linkset also goes into `dcat:dataset` and
+To include a new release of a linkset, copy its two files into `ttl/linksets/`
+and build the `.rete` file again. A new linkset also goes into `dcat:dataset` and
 `void:subset` in `ttl/knowledge_base_description.ttl`.
 
 ## Dataset description
@@ -338,6 +320,8 @@ the lemma bank, the corpora and the linksets as subsets), the description of
 each released corpus in `ttl/corpora/` and of each released linkset in
 `ttl/linksets/`:
 
+Without `TTL_INPUT`, `scripts/export_ttl.py` builds the lemmas from `data/`.
+
 ```bash
 TTL_INPUT=ttl/ligre_lemmabank.ttl TTL_OUTPUT=ttl/ligre_lemmabank.ttl VOID_OUTPUT=ttl/ligre_void.ttl \
   VOID_INCLUDE=ttl/knowledge_base_description.ttl:ttl/corpora/PapyGreek_corpus.ttl:ttl/linksets/IGVLL_LiGre_description.ttl \
@@ -346,7 +330,7 @@ cp ttl/ligre_void.ttl ../ligre-lod/.well-known/void
 cp ttl/ligre_void.ttl ../ligre-lod/.well-known/void.ttl
 ```
 
-To add or refresh the description of an exported file without the endpoint:
+To add or refresh the description of an existing dump without building the lemmas again:
 
 ```bash
 TTL_INPUT=ttl/ligre_lemmabank.ttl TTL_OUTPUT=ttl/ligre_lemmabank.ttl python scripts/export_ttl.py
@@ -354,56 +338,34 @@ TTL_INPUT=ttl/ligre_lemmabank.ttl TTL_OUTPUT=ttl/ligre_lemmabank.ttl python scri
 
 ## Local setup
 
-For local development, everything runs through the top-level
-`docker-compose.yml`:
+Everything runs with Python and the packages in `requirements.txt`; there is
+no database or server to run:
 
 ```bash
-docker compose up
+pip install -r requirements.txt
+python loader/load_lemmas.py                 # build the lemmas from data/ and check them against the ids
+python scripts/export_ttl.py                 # the dump, ttl/ligre_lemmabank.ttl, and ttl/lemmabank_void.ttl
+python scripts/build_rete.py                 # the knowledge base, rete/ligre.rete
+python scripts/check_corrections.py          # check the corrections, as on a pull request
 ```
 
-This starts:
-
-- `postgres`: a local Postgres instance, initialized with
-  `database/schema.sql` and `database/schema_corpora.sql`
-- `lemma-loader`: a one-shot job that populates the database from the
-  source data (re-run with `docker compose run --rm lemma-loader`)
-- `corpus-loader`: a one-shot job, after `lemma-loader`, that loads the
-  corpora described in `ttl/corpora/` (re-run with
-  `docker compose run --rm --no-deps corpus-loader`)
-- `ontop`: the SPARQL endpoint, backed by the local Postgres instance, with
-  `ttl/ligre_void.ttl` and `ttl/linksets/` mounted as static facts (minted
-  under `LIGRE_BASE_URL`, like the lemmas)
-- `lodview`: a browsable UI for individual RDF resources, backed by `ontop`
-
-Once it's up, the SPARQL endpoint is available at `http://localhost:8081`
-and LodView at `http://localhost:8082`.
-
-The schema files only run on an empty database volume. To add the corpora to an
-existing local database, recreate `postgres` (`docker compose up -d postgres`)
-and run
-`docker compose exec postgres psql -U ligre -d ligre_db -f /docker-entrypoint-initdb.d/02_schema_corpora.sql`
-before loading them. Launch the
-[query-interface](https://github.com/ligre-lod/query-interface) for the full
-local stack.
+To search and browse the result, run the
+[query-interface](https://github.com/ligre-lod/query-interface) next to this
+repository: `pnpm run data` there copies `rete/ligre.rete` into the interface.
 
 ## IRIs
 
-Resources are minted under the base URL in `LIGRE_BASE_URL`. The published
-`ligre-ontop` image defaults to the persistent namespace
-`https://w3id.org/ligre`, which redirects to the deployed LodView, so dev and
-production publish the same IRIs. The local `docker-compose.yml` defaults to
-`http://localhost:8082` instead, so that local IRIs open in the local LodView.
-Set `LIGRE_BASE_URL` to override either.
+Resources are minted under the persistent namespace `https://w3id.org/ligre`.
 
 Lemma IRIs are persistent. The id of every lemma is fixed in
-`data/lemma_ids.tsv`, and the loader only uses those ids, so lemma IRIs do not
+`data/lemma_ids.tsv`, and the build only uses those ids, so lemma IRIs do not
 change between releases. After changing the source data, run
 
 ```bash
 python loader/load_lemmas.py --assign-ids
 ```
 
-to update the file (the loader refuses to load data that does not match it):
+to update the file (the build refuses data that does not match it):
 
 - new lemmas get new ids;
 - a lemma that is removed, or merged into another one, is retired: its id is
@@ -415,8 +377,8 @@ to update the file (the loader refuses to load data that does not match it):
 Releases follow [semantic versioning](https://semver.org/) and are tagged
 `vMAJOR.MINOR.PATCH`. Each tag
 
-- builds and publishes the `ghcr.io/ligre-lod/ligre-ontop` Docker image
-  (`.github/workflows/docker.yaml`), and
+- builds the knowledge base as `ligre.rete` and attaches it to the GitHub
+  release (`.github/workflows/release.yaml`), and
 - is archived on Zenodo through the GitHub integration, with a DOI for the
   release and a concept DOI for all releases (metadata in `.zenodo.json`).
 
@@ -429,10 +391,11 @@ LiGre is maintained by Paulien Lemay (Ghent Centre for Digital Humanities,
 Ghent University) at least until the end of the maintainer's PhD, expected
 in 2030. Maintenance is then planned to pass to the Ghent Centre for Digital
 Humanities; this plan is not yet final.
-The endpoint and LodView are hosted at Ghent University. The IRIs use the
-[w3id.org](https://w3id.org/) persistent namespace, so they can be redirected
-if hosting changes, and every release is archived on Zenodo, so the data stays
-available independently of the live services. Issues and corrections can be
+LiGre needs no server: the search interface and the `.rete` file of the
+knowledge base are static files on GitHub Pages, which are queried in the
+browser. The IRIs use the [w3id.org](https://w3id.org/) persistent namespace,
+so they can be redirected if hosting changes, and every release is archived on
+Zenodo, so the data stays available independently of the live services. Issues and corrections can be
 reported through the
 [GitHub issue tracker](https://github.com/ligre-lod/ligre_lemmabank/issues).
 

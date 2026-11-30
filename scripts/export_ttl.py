@@ -1,22 +1,18 @@
 #!/usr/bin/env python3
 import os
 import re
-import time
-import urllib.error
-import urllib.parse
-import urllib.request
-from pathlib import Path
-
+import sys
 from collections import Counter
+from pathlib import Path
 
 from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS, RDF, XSD
 
-# Only the lemma bank: the endpoint also serves the corpora (e.g. PapyGreek–LiGre), which have dumps of their own.
-CONSTRUCT_QUERY = 'CONSTRUCT { ?s ?p ?o } WHERE { ?s ?p ?o FILTER(CONTAINS(STR(?s), "/data/id/lemma/")) }'
-
-LEMMA_BANK = URIRef("https://w3id.org/ligre/data/id/lemma/LemmaBank")
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "loader"))
+import load_lemmas
+from lemma_rdf import LEMMA_BANK, lemma_graph
+
 DESCRIPTION_PATH = ROOT / "ttl" / "lemmabank_description.ttl"
 CITATION_PATH = ROOT / "CITATION.cff"
 REPOSITORY = "ligre-lod/ligre_lemmabank"
@@ -37,12 +33,6 @@ VOID_PREFIXES = {
     "powla": "http://purl.org/powla/powla.owl#",
     "lila_corpus": "http://lila-erc.eu/ontologies/lila_corpora/",
 }
-
-
-def keep_lemmas(graph):
-    for subject in set(graph.subjects()):
-        if not (isinstance(subject, URIRef) and "/data/id/lemma/" in str(subject)):
-            graph.remove((subject, None, None))
 
 
 def remove_description(graph, description):
@@ -119,35 +109,24 @@ def describe(graph):
     return description
 
 
-def fetch_construct(sparql_url, retries=30, delay=2, timeout=300):
-    url = f"{sparql_url}?{urllib.parse.urlencode({'query': CONSTRUCT_QUERY})}"
-    req = urllib.request.Request(url, headers={"Accept": "application/n-triples"})
-    last_err = None
-    for _ in range(retries):
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return resp.read()
-        except (urllib.error.URLError, urllib.error.HTTPError) as e:
-            last_err = e
-            time.sleep(delay)
-    raise last_err
+def lemmas_from_data():
+    data = load_lemmas.build_lemma_data(ROOT / "data" / "ligre_lemmas.tsv", ROOT / "data" / "ligre_wr_lv.csv",
+                                        ROOT / "data" / "lemma_ids.tsv", ROOT / "data" / "corrections",
+                                        verbose=False)
+    load_lemmas.check_ids(data.final_lemmas, data.active)
+    return lemma_graph(data.variants, data.lv_groups, data.active, data.retired)
 
 
 def main():
-    sparql_url = os.environ.get("ONTOP_SPARQL_URL", "http://ontop:8080/sparql")
     out_path = Path(os.environ.get("TTL_OUTPUT", ROOT / "ttl" / "ligre_lemmabank.ttl"))
     void_path = Path(os.environ.get("VOID_OUTPUT", out_path.with_name("lemmabank_void.ttl")))
 
-    graph = Graph()
     input_path = os.environ.get("TTL_INPUT")
     if input_path:
-        graph.parse(input_path, format="turtle")
+        graph = Graph().parse(input_path, format="turtle")
     else:
-        print(f"fetching triples from {sparql_url}...")
-        nt_data = fetch_construct(sparql_url)
-        print(f"fetched {len(nt_data)} bytes of N-Triples")
-        graph.parse(data=nt_data, format="nt")
-        keep_lemmas(graph)
+        print("building the lemmas from data/...")
+        graph = lemmas_from_data()
     print(f"parsed {len(graph)} triples")
     void_graph = describe(graph)
     print(f"added the dataset description from {DESCRIPTION_PATH.name}")

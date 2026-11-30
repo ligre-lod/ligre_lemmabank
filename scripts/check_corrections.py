@@ -7,55 +7,23 @@ import subprocess
 import sys
 from pathlib import Path
 
-from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, XSD
+from rdflib import Graph, URIRef
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "loader"))
 import load_lemmas as loader
 from lemma_corrections import (CORRECTIONS_DIRECTORY, FILE_NAME, RELEASES_FILE, correction_files,
                                read_releases)
+from lemma_rdf import GENDER_IRIS as GENDERS
+from lemma_rdf import LEMMA, LILA, POS_IRIS, lemma_graph
 
-LILA = Namespace("http://lila-erc.eu/ontologies/lila/")
-ONTOLEX = Namespace("http://www.w3.org/ns/lemon/ontolex#")
-LEMMA = "https://w3id.org/ligre/data/id/lemma/"
-MAPPING = ROOT / "ontop" / "input" / "mapping.ttl.template"
 SHAPES = ROOT / "shapes" / "lemma.shacl.ttl"
-GENDERS = {"m": LILA.masculine, "f": LILA.feminine, "n": LILA.neuter}
 
 
-def pos_iris():
-    pairs = re.findall(r"upostag = '(\w+)'\"\"\" \] ;.*?rr:constant lila:(\w+)", MAPPING.read_text(), re.S)
-    return {tag: LILA[name] for tag, name in pairs}
-
-
-def lemma_graph(ids, data, active, retired):
-    graph, pos_of = Graph(), pos_iris()
-    graph.bind("lila", LILA)
-    key_of = {id_lemma: key for key, id_lemma in active.items()}
-    for id_lemma in sorted(ids):
-        lemma = URIRef(f"{LEMMA}{id_lemma}")
-        if id_lemma in key_of:
-            key = key_of[id_lemma]
-            label, pos, gen = key
-            graph.add((lemma, RDF.type, LILA.Lemma))
-            graph.add((lemma, RDFS.label, Literal(label, datatype=XSD.string)))
-            for form in [label, *data.variants.get(key, [])]:
-                graph.add((lemma, ONTOLEX.writtenRep, Literal(form, lang="grc")))
-            graph.add((lemma, LILA.hasPOS, pos_of[pos]))
-            if pos in ("NOUN", "PROPN") and gen in GENDERS:
-                graph.add((lemma, LILA.hasGender, GENDERS[gen]))
-            graph.add((lemma, DCTERMS.isPartOf, URIRef(f"{LEMMA}LemmaBank")))
-        elif id_lemma in retired:
-            graph.add((lemma, OWL.deprecated, Literal(True)))
-            graph.add((lemma, RDFS.label, Literal(retired[id_lemma][0][0], datatype=XSD.string)))
-            replaced_by = retired[id_lemma][1]
-            if replaced_by is not None:
-                graph.add((lemma, DCTERMS.isReplacedBy, URIRef(f"{LEMMA}{replaced_by}")))
-                ids_to_add = {replaced_by} - set(ids)
-                if ids_to_add:
-                    graph += lemma_graph(ids_to_add, data, active, retired)
-    return graph
+def lemma_data(corrections_directory):
+    return loader.build_lemma_data(ROOT / "data" / "ligre_lemmas.tsv", ROOT / "data" / "ligre_wr_lv.csv",
+                                   ROOT / "data" / "lemma_ids.tsv", corrections_directory, verbose=False)
 
 
 def validate(graph):
@@ -126,15 +94,14 @@ def main():
             lines += ["### ❌ Correction files", "", *[f"- {e}" for e in history_errors], ""]
 
     try:
-        data = loader.build_lemma_data(ROOT / "data" / "ligre_lemmas.tsv", ROOT / "data" / "ligre_wr_lv.csv",
-                                       ROOT / "data" / "lemma_ids.tsv", args.corrections, verbose=False)
+        data = lemma_data(args.corrections)
     except SystemExit as error:
         lines += ["### ❌ The corrections cannot be applied", "", "```", str(error), "```"]
         finish(lines, failed=True)
 
     active, retired, changes = loader.assign_ids(data.final_lemmas, data.active, data.retired, data.id_moves)
-    shown = [(c, old, new) for c, old, new in data.corrections.applied if new_files is None or c.file in new_files]
-    lines += [f"{len(data.corrections.applied)} corrections in {len(correction_files(args.corrections))} files "
+    shown = [(c, old, new) for c, old, new in data.applied if new_files is None or c.file in new_files]
+    lines += [f"{len(data.applied)} corrections in {len(correction_files(args.corrections))} files "
               f"apply cleanly"
               + (f"; {len(shown)} of them are new in this pull request." if new_files is not None else "."), ""]
     if shown:
@@ -150,11 +117,11 @@ def main():
         lines += ["<details><summary>Ids at the next release (<code>--assign-ids</code>)</summary>", "", "```",
                   *changes, "```", "</details>", ""]
 
-    touched = {active.get(new) for _c, _old, new in data.corrections.applied if new is not None}
-    touched |= {int(c["ligre_id"]) for c, _old, _new in data.corrections.applied if c["ligre_id"]}
+    touched = {active.get(new) for _c, _old, new in data.applied if new is not None}
+    touched |= {int(c["ligre_id"]) for c, _old, _new in data.applied if c["ligre_id"]}
     touched.discard(None)
     if touched:
-        conforms, report = validate(lemma_graph(touched, data, active, retired))
+        conforms, report = validate(lemma_graph(data.variants, data.lv_groups, active, retired, touched))
         if conforms:
             lines += [f"✅ SHACL: the {len(touched)} lemmas these corrections touch conform to "
                       f"`shapes/lemma.shacl.ttl`.", ""]
@@ -165,7 +132,7 @@ def main():
 
 
 def lemmas_in_dump(graph):
-    tag_of, gender_of = {iri: tag for tag, iri in pos_iris().items()}, {iri: g for g, iri in GENDERS.items()}
+    tag_of, gender_of = {iri: tag for tag, iri in POS_IRIS.items()}, {iri: g for g, iri in GENDERS.items()}
     number = re.compile(r"/data/id/lemma/(\d+)$")
     current, retired = {}, set()
     for lemma in graph.subjects(RDF.type, LILA.Lemma):
@@ -182,8 +149,7 @@ def lemmas_in_dump(graph):
 
 
 def lemmas_in_data():
-    data = loader.build_lemma_data(ROOT / "data" / "ligre_lemmas.tsv", ROOT / "data" / "ligre_wr_lv.csv",
-                                   ROOT / "data" / "lemma_ids.tsv", CORRECTIONS_DIRECTORY, verbose=False)
+    data = lemma_data(CORRECTIONS_DIRECTORY)
     loader.check_ids(data.final_lemmas, data.active)
     current = {id_lemma: (label, pos, gen if pos in ("NOUN", "PROPN") else None)
                for (label, pos, gen), id_lemma in data.active.items()}

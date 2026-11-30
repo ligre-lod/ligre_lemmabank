@@ -108,11 +108,12 @@ def write_release(version, date, changelog, link):
           f"data/corrections/RELEASES.tsv")
 
     export = [sys.executable, "scripts/export_ttl.py"]
-    env = {**os.environ, "TTL_INPUT": DUMP, "TTL_OUTPUT": DUMP}
+    env = {key: value for key, value in os.environ.items() if key not in ("TTL_INPUT", "VOID_OUTPUT", "VOID_INCLUDE")}
+    print("building the dump from data/...")
     subprocess.run(export, cwd=ROOT, check=True, env={
-        **env, "VOID_OUTPUT": "ttl/ligre_void.ttl",
+        **env, "TTL_OUTPUT": DUMP, "VOID_OUTPUT": "ttl/ligre_void.ttl",
         "VOID_INCLUDE": os.pathsep.join(["ttl/knowledge_base_description.ttl", *CORPORA, *LINKSET_DESCRIPTIONS])})
-    subprocess.run(export, cwd=ROOT, check=True, env=env)
+    subprocess.run(export, cwd=ROOT, check=True, env={**env, "TTL_INPUT": DUMP, "TTL_OUTPUT": DUMP})
     print("validating the dump against data/ and the changed lemmas against shapes/lemma.shacl.ttl...")
     subprocess.run([sys.executable, "scripts/check_corrections.py", "--dump", DUMP, "--save-hashes"], cwd=ROOT,
                    check=True)

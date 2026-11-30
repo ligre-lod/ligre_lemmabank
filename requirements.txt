@@ -1,0 +1,3 @@
+rdflib
+pyshacl
+rete-graph==0.7.10

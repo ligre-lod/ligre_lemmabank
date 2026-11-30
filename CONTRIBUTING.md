@@ -24,7 +24,7 @@ should not be there) are welcome, from anyone. They go into a new release, which
 
 ## What happens next
 
-A merged correction goes into the next release of LiGre: the data dump, the SPARQL endpoint and Zenodo. The
+A merged correction goes into the next release of LiGre: the data dump, the knowledge base file (`ligre.rete`) that the search interface queries, and Zenodo. The
 release is then recorded for your file in `data/corrections/RELEASES.tsv`. Corrected lemmas keep their IRI; merged and
 retired lemmas keep resolving as deprecated.
 

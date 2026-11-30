@@ -7,7 +7,7 @@ on:
       - 'loader/**'
       - 'shapes/**'
       - 'scripts/check_corrections.py'
-      - 'ontop/input/mapping.ttl.template'
+      - 'requirements.txt'
   workflow_dispatch:
 
 jobs:
@@ -29,7 +29,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install the dependencies
-        run: pip install rdflib pyshacl
+        run: pip install -r requirements.txt
 
       - name: Check the corrections
         run: |

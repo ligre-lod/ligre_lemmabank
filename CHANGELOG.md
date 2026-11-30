@@ -9,6 +9,28 @@ minted lemma IRIs under `https://w3id.org/ligre`.
 
 ## [Unreleased]
 
+### Added
+- The whole LiGre Knowledge Base as one [Rete](https://caviri.github.io/rete/) file,
+  `ligre.rete` (`scripts/build_rete.py`), attached to every release: the lemmas,
+  the dataset descriptions, the linksets and the corpus releases, with the
+  example queries embedded. It can be queried with SPARQL where it is hosted,
+  because a query reads only the parts of the file it needs; the search
+  interface queries it in the browser.
+
+### Changed
+- The lemmas are built from `data/` straight to RDF (`loader/lemma_rdf.py`),
+  with the triples the Ontop mapping minted: no database is loaded, and
+  `scripts/export_ttl.py` and `generate_release.py prepare` build the dump from
+  `data/` instead of exporting it from a running endpoint.
+- The corpora are read from their release dumps (`loader/corpora.py`) instead
+  of being loaded into Postgres.
+
+### Removed
+- The Postgres database, the Ontop endpoint, LodView and their Docker setup
+  (`database/`, `ontop/`, `docker-compose.yml`, the loader image and the
+  `ligre-ontop` image). The `.rete` file holds the same triples as the endpoint
+  served.
+
 ## [0.8.1] - 2026-11-18
 
 ### Changed

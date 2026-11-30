@@ -1,7 +1,7 @@
 # Corrections
 
 Every change to the lemmas of LiGre is a row in a file in this folder. The source list
-(`data/ligre_lemmas.tsv`) stays as its authors published it; the loader applies the corrections on top of it, in
+(`data/ligre_lemmas.tsv`) stays as its authors published it; the build applies the corrections on top of it, in
 the order of the file names and then of the rows.
 
 - **One file per pull request**, named `YYYY-MM-DD_short-description.tsv` (lowercase, words joined by hyphens),

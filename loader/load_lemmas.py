@@ -1,24 +1,15 @@
 #!/usr/bin/env python3
 import argparse
 import csv
-import io
-import os
 import sys
-import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from lemma_corrections import apply_corrections, correction_files, read_corrections
+from lemma_corrections import apply_corrections, correction_files, gen_for, read_corrections
+from lemma_rdf import lemma_graph
 
-GENDERS = ("*", "f", "m", "n")
 IDS_HEADER = ["id_lemma", "lemma", "pos", "gen", "status", "replaced_by"]
 
-def gen_for(pos, tsv_gender):
-    if pos in ("NOUN", "PROPN"):
-        return tsv_gender
-    if pos == "ADJ":
-        return "*"
-    return None
 
 def load_tsv_rows(tsv_path):
     rows = []
@@ -31,11 +22,13 @@ def load_tsv_rows(tsv_path):
             rows.append((row_num, label, pos, gender))
     return rows
 
+
 def check_noun_genders(rows):
     missing = [(row_num, label, gender) for row_num, label, pos, gender in rows
                if (pos == "NOUN" and gender not in ("f", "m", "n"))
                or (pos == "PROPN" and gender not in ("", "f", "m", "n"))]
     assert not missing, f"nouns without gender f, m or n, or proper nouns with another gender: {missing}"
+
 
 def dedup(rows):
     seen = {}
@@ -48,14 +41,16 @@ def dedup(rows):
             continue
         seen[key] = row_num
         kept.append((row_num, label, pos, gender))
+    return kept, skipped
 
+
+def print_duplicates(skipped):
     if skipped:
         print("duplicate rows skipped (row_num, lemma, pos, gender, kept_row_num):")
         for row_num, label, pos, gender, kept_row_num in skipped:
             print(f"  {row_num}\t{label}\t{pos}\t{gender}\t{kept_row_num}")
     print(f"exact duplicates skipped: {len(skipped)}")
 
-    return kept, skipped
 
 def load_clusters(csv_path):
     with open(csv_path, newline="", encoding="utf-8") as f:
@@ -207,60 +202,6 @@ def check_ids(final_lemmas, active):
             "Run `python loader/load_lemmas.py --assign-ids` and commit data/lemma_ids.tsv."
         )
 
-def connect(retries=30, delay=2):
-    import psycopg2
-
-    last_err = None
-    for _ in range(retries):
-        try:
-            return psycopg2.connect(
-                host=os.environ.get("POSTGRES_HOST", "127.0.0.1"),
-                port=int(os.environ.get("POSTGRES_PORT", "5432")),
-                user=os.environ.get("POSTGRES_USER", "ligre"),
-                password=os.environ.get("POSTGRES_PASSWORD", "ligre"),
-                dbname=os.environ.get("POSTGRES_DATABASE", "ligre_db"),
-            )
-        except psycopg2.OperationalError as e:
-            last_err = e
-            time.sleep(delay)
-    raise last_err
-
-def copy_rows(cursor, table, columns, rows):
-    buffer = io.StringIO()
-    for row in rows:
-        buffer.write("\t".join("\\N" if v is None else str(v).replace("\\", "\\\\").replace("\t", "\\t")
-                               .replace("\n", "\\n").replace("\r", "\\r") for v in row) + "\n")
-    buffer.seek(0)
-    cursor.copy_expert(f"COPY {table} ({', '.join(columns)}) FROM STDIN", buffer)
-
-
-def load_into_db(conn, final_lemmas, variants, lv_variant_groups, pos_tags, id_map, retired):
-    wr_rows = [(id_map[key], key[0]) for key in final_lemmas]
-    wr_rows += [(id_map[key], label) for key, labels in variants.items() for label in labels]
-    variant_group_rows = [(id_map[key], str(int(cluster_id)))
-                          for cluster_id, keys in lv_variant_groups.items() for key in keys]
-    with conn.cursor() as cur:
-        cur.execute("TRUNCATE TABLE lemma_replaced, variant_group, lemma_wr, lemma RESTART IDENTITY CASCADE")
-        cur.executemany(
-            "INSERT INTO universal_pos_tag (upostag) VALUES (%s) "
-            "ON CONFLICT (upostag) DO UPDATE SET upostag = EXCLUDED.upostag",
-            [(p,) for p in pos_tags],
-        )
-        cur.executemany(
-            "INSERT INTO gender (gen) VALUES (%s) "
-            "ON CONFLICT (gen) DO UPDATE SET gen = EXCLUDED.gen",
-            [(g,) for g in GENDERS],
-        )
-        copy_rows(cur, "lemma", ["id_lemma", "label", "upostag", "gen"], [(id_map[key], *key) for key in final_lemmas])
-        cur.execute("SELECT setval(pg_get_serial_sequence('lemma', 'id_lemma'), "
-                    "GREATEST((SELECT MAX(id_lemma) FROM lemma), 1))")
-        copy_rows(cur, "lemma_replaced", ["id_lemma", "replaced_by", "label"],
-                  [(id_lemma, replaced_by, key[0]) for id_lemma, (key, replaced_by) in sorted(retired.items())])
-        copy_rows(cur, "lemma_wr", ["id_lemma", "wr"], wr_rows)
-        copy_rows(cur, "variant_group", ["id_lemma", "id_variant"], variant_group_rows)
-    conn.commit()
-    return len(wr_rows), len(variant_group_rows)
-
 
 @dataclass
 class LemmaData:
@@ -271,15 +212,17 @@ class LemmaData:
     id_moves: dict
     active: dict
     retired: dict
-    corrections: object
+    applied: list
 
 
 def build_lemma_data(tsv, wr_lv_csv, ids, corrections_directory, verbose=True):
-    say = print if verbose else (lambda *args, **kwargs: None)
+    say = print if verbose else lambda message: None
     raw_rows = load_tsv_rows(tsv)
     check_noun_genders(raw_rows)
     pos_tags = sorted({pos for _rn, _label, pos, _gender in raw_rows})
-    lemma_entries, skipped = dedup(raw_rows) if verbose else dedup_quietly(raw_rows)
+    lemma_entries, skipped = dedup(raw_rows)
+    if verbose:
+        print_duplicates(skipped)
     lemma_keys = {(label, pos, gender) for _rn, label, pos, gender in lemma_entries}
 
     clusters = load_clusters(wr_lv_csv)
@@ -289,16 +232,10 @@ def build_lemma_data(tsv, wr_lv_csv, ids, corrections_directory, verbose=True):
     lv_groups = type_groups(clusters, "LV")
     lv_variant_groups = build_lv_variant_groups(lv_groups, lemma_keys, absorbed)
 
-    final_lemmas = [
-        (label, pos, gen_for(pos, gender))
-        for _row_num, label, pos, gender in lemma_entries
-        if (label, pos, gender) not in absorbed
-    ]
-    variants_by_final_key = {(l, p, gen_for(p, g)): v for (l, p, g), v in variants.items()}
-    lv_variant_groups_final = {
-        cluster_id: [(l, p, gen_for(p, g)) for l, p, g in keys]
-        for cluster_id, keys in lv_variant_groups.items()
-    }
+    final_lemmas = [final_key(key) for _row_num, *key in lemma_entries if tuple(key) not in absorbed]
+    variants_by_final_key = {final_key(key): labels for key, labels in variants.items()}
+    lv_variant_groups_final = {cluster_id: [final_key(key) for key in keys]
+                               for cluster_id, keys in lv_variant_groups.items()}
 
     say(f"tsv data rows: {len(raw_rows)}")
     say(f"distinct POS tags found: {len(pos_tags)} -> {pos_tags}")
@@ -323,26 +260,18 @@ def build_lemma_data(tsv, wr_lv_csv, ids, corrections_directory, verbose=True):
     id_moves.update(corrected.moves)
     id_moves.update(corrected.merges)
     return LemmaData(corrected.final_lemmas, corrected.variants, corrected.lv_groups,
-                     sorted(set(pos_tags) | corrected.pos_tags), id_moves, active, retired, corrected)
-
-
-def dedup_quietly(rows):
-    import contextlib
-    import io
-    with contextlib.redirect_stdout(io.StringIO()):
-        return dedup(rows)
+                     sorted(set(pos_tags) | corrected.pos_tags), id_moves, active, retired, corrected.applied)
 
 
 def main():
     repo_root = Path(__file__).resolve().parent.parent
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description="Build the lemmas from data/ and check them against the ids file.")
     parser.add_argument("--tsv", type=Path, default=repo_root / "data" / "ligre_lemmas.tsv")
-    parser.add_argument("--wr-lv-csv", type=Path,
-                         default=repo_root / "data" / "ligre_wr_lv.csv")
+    parser.add_argument("--wr-lv-csv", type=Path, default=repo_root / "data" / "ligre_wr_lv.csv")
     parser.add_argument("--ids", type=Path, default=repo_root / "data" / "lemma_ids.tsv")
     parser.add_argument("--corrections", type=Path, default=repo_root / "data" / "corrections")
-    parser.add_argument("--assign-ids", action="store_true",
-                        help="update the ids file for the current data, without loading the database")
+    parser.add_argument("--assign-ids", action="store_true", help="update the ids file for the current data")
+    parser.add_argument("--output", type=Path, help="write the triples of the lemmas to this N-Triples file")
     args = parser.parse_args()
 
     data = build_lemma_data(args.tsv, args.wr_lv_csv, args.ids, args.corrections)
@@ -355,18 +284,11 @@ def main():
         print(f"wrote {args.ids}: {len(active)} active and {len(retired)} retired ids, {len(changes)} changes")
         return
     check_ids(data.final_lemmas, active)
-
-    print("connecting to Postgres...")
-    conn = connect()
-    try:
-        wr_count, variant_count = load_into_db(
-            conn, data.final_lemmas, data.variants, data.lv_groups, data.pos_tags,
-            active, retired,
-        )
-        print(f"loaded {len(data.final_lemmas)} lemma rows, {wr_count} lemma_wr rows, "
-              f"and {variant_count} variant_group rows")
-    finally:
-        conn.close()
+    graph = lemma_graph(data.variants, data.lv_groups, active, retired)
+    print(f"built {len(graph)} triples for {len(data.final_lemmas)} lemmas and {len(retired)} retired lemmas")
+    if args.output:
+        graph.serialize(destination=str(args.output), format="nt", encoding="utf-8")
+        print(f"wrote {args.output}")
 
 
 if __name__ == "__main__":
