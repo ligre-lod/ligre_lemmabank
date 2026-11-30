@@ -33,3 +33,56 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" --title "LiGre Lemma Bank ${GITHUB_REF_NAME#v}" --notes-file notes.md
+
+  rete:
+    # The whole knowledge base as one .rete file, packed from the Turtle files of this release (scripts/build_rete.py):
+    # attached to the release, and published on GitHub Pages as https://ligre-lod.github.io/ligre_lemmabank/ligre.rete,
+    # where it can be queried in the browser. If it fails, the release stands: use "Re-run failed jobs".
+    needs: release
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build the knowledge base as a .rete file
+        run: |
+          pip install -r scripts/requirements-rete.txt
+          mkdir site
+          python scripts/build_rete.py --output site/ligre.rete
+
+      - name: Attach it to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" site/ligre.rete --clobber
+
+      - name: Upload it for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  pages:
+    needs: rete
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Publish it on GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

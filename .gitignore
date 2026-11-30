@@ -2,3 +2,6 @@
 /ligre_data.dump
 /ligre_data.sql
 __pycache__/
+
+# The .rete build (scripts/build_rete.py) and its corpus downloads
+rete/

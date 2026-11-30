@@ -9,6 +9,15 @@ minted lemma IRIs under `https://w3id.org/ligre`.
 
 ## [Unreleased]
 
+### Added
+- The whole LiGre Knowledge Base as one [Rete](https://caviri.github.io/rete/)
+  file, `ligre.rete`: `scripts/build_rete.py` packs the released Turtle files
+  (the lemma bank dump, the dataset descriptions, the linksets and the corpus
+  dumps) into it, with the example queries. It holds the same data as the
+  endpoint and can be queried with SPARQL without a server. The release workflow attaches it to every release and publishes the
+  latest at <https://ligre-lod.github.io/ligre_lemmabank/ligre.rete>, which the
+  description of the knowledge base lists as a distribution.
+
 ## [0.8.1] - 2026-11-18
 
 ### Changed

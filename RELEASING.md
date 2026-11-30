@@ -68,7 +68,10 @@ The version and release date are set in one place, `CITATION.cff`, by
    `CHANGELOG.md`, `CITATION.cff` and the VoID files all describe the tagged
    version, and creates the GitHub release with the changelog entry as notes.
    If they do not match, no release is made: fix the metadata, move the tag,
-   and push again.
+   and push again. It then packs the Turtle files of the release into
+   `ligre.rete` (`scripts/build_rete.py`), attaches it to the release and
+   publishes it on GitHub Pages. If that part fails, the release itself
+   stands: open the workflow run and use *Re-run failed jobs*.
 6. **Upgrade the production database** before deploying, if
    `database/schema.sql` or `database/schema_corpora.sql` changed since the
    previous release (`git diff vPREVIOUS vNEW -- database/`). `schema.sql` only runs when
