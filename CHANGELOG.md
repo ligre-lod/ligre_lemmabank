@@ -9,13 +9,16 @@ minted lemma IRIs under `https://w3id.org/ligre`.
 
 ## [Unreleased]
 
+## [0.8.2] - 2026-11-30
+
 ### Added
 - The whole LiGre Knowledge Base as one [Rete](https://caviri.github.io/rete/)
   file, `ligre.rete`: `scripts/build_rete.py` packs the released Turtle files
   (the lemma bank dump, the dataset descriptions, the linksets and the corpus
   dumps) into it, with the example queries. It holds the same data as the
-  endpoint and can be queried with SPARQL without a server. The release workflow attaches it to every release and publishes the
-  latest at <https://ligre-lod.github.io/ligre_lemmabank/ligre.rete>, which the
+  endpoint and can be queried with SPARQL without a server. The release
+  workflow attaches it to every release and publishes the latest at
+  <https://ligre-lod.github.io/ligre_lemmabank/ligre.rete>, which the
   description of the knowledge base lists as a distribution.
 
 ## [0.8.1] - 2026-11-18
@@ -248,7 +251,8 @@ listed in the README.
   representations, `ligre_lu`, and the `lemma` columns `infl_cat`, `p` and
   `grad`). Existing databases keep working; the tables can be dropped.
 
-[Unreleased]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.8.1...HEAD
+[Unreleased]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.8.2...HEAD
+[0.8.2]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.7.1...v0.8.0
 [0.7.1]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.7.0...v0.7.1
