@@ -19,4 +19,10 @@
         <https://w3id.org/ligre/data/corpora/PapyGreek/id/corpus>,
         <https://w3id.org/ligre/data/linksets/IGVLL/id/linkset> ;
     void:sparqlEndpoint <https://ligre.ugent.be/sparql> ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcterms:title "LiGre Knowledge Base as a Rete file"@en ;
+            dcterms:description "The whole knowledge base (the lemma bank, the corpora and the linksets) as one Rete file, which can be queried with SPARQL without a server, in the browser or with the rete-graph library, because a query reads only the parts of the file it needs. The file of every release is attached to its GitHub release; this is the file of the latest release."@en ;
+            dcat:downloadURL <https://ligre-lod.github.io/ligre_lemmabank/ligre.rete> ;
+            dcat:accessURL <https://ligre-lod.github.io/ligre_lemmabank/ligre.rete> ;
+            dcterms:conformsTo <https://caviri.github.io/rete/> ] ;
     void:uriSpace "https://w3id.org/ligre/data/" .

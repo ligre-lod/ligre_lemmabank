@@ -24,6 +24,7 @@ The design and rationale behind the resource are described in the paper
 | SPARQL endpoint | <https://ligre.ugent.be/sparql> ([query UI](https://ligre.ugent.be/sparql-ui/)) |
 | Search interface | <https://ligre-lod.github.io/query-interface/> |
 | Data dump | [`ttl/ligre_lemmabank.ttl`](ttl/ligre_lemmabank.ttl) (Turtle) |
+| Rete file | The whole knowledge base as one [Rete](https://caviri.github.io/rete/) file, to query with SPARQL without a server: <https://ligre-lod.github.io/ligre_lemmabank/ligre.rete> (latest release; every release has its own on its GitHub release) |
 | VoID/DCAT description | [`ttl/lemmabank_void.ttl`](ttl/lemmabank_void.ttl); whole knowledge base: <https://ligre-lod.github.io/.well-known/void> |
 | Vocabularies | LiLa ontology, OntoLex-Lemon, Dublin Core terms, RDFS |
 | Licence | Data [CC BY-SA 4.0](LICENSE-DATA.md); code [MIT](LICENSE) |
@@ -58,6 +59,7 @@ to LiGre lemmas (see [Linksets in the endpoint](#linksets-in-the-endpoint)).
 | `database/schema.sql`, `database/schema_corpora.sql` | The Postgres schema of the lemma bank and of the corpora. |
 | `loader/` | The loaders that fill Postgres: `load_lemmas.py` (the lemma bank, with the corrections) and `load_corpora.py` (the corpora in `ttl/corpora/`), with their Docker image. |
 | `ontop/input/mapping.ttl.template` | The R2RML mapping from Postgres to RDF used by Ontop.                                                                                                                                                                           |
+| `scripts/build_rete.py` | Builds the whole knowledge base as one Rete file (see [Rete file](#rete-file)). |
 | `queries/*.rq` | Example SPARQL queries (see [Example queries](#example-queries)).                                                                                                                                                               |
 
 The list of lemmas in `data/ligre_lemmas.tsv` was compiled by Colin Swaelens,
@@ -162,6 +164,33 @@ or with the *Correction* form in the
   merged into another one or removed is not deleted: its IRI keeps resolving,
   marked `owl:deprecated true` and, if it was merged, `dcterms:isReplacedBy`
   the lemma that replaces it. Ids are never reused (see [IRIs](#iris)).
+
+## Rete file
+
+Next to the Turtle dump and the SPARQL endpoint, every release offers the whole
+LiGre Knowledge Base (the lemma bank, the corpora and the linksets, with the
+example queries) as one [Rete](https://caviri.github.io/rete/) file,
+`ligre.rete`. It holds the same triples as the endpoint, and it can be queried
+with SPARQL without a server: a query reads only the parts of the file it needs,
+over HTTP range requests. Open it in the
+[Rete playground](https://caviri.github.io/rete/docs/playground.html#url=https://ligre-lod.github.io/ligre_lemmabank/ligre.rete&mode=sparql),
+or query it with the `rete-graph` library (Python or JavaScript).
+
+- <https://ligre-lod.github.io/ligre_lemmabank/ligre.rete>: the file of the
+  latest release, which can be queried in the browser.
+- The GitHub release of each version has its own `ligre.rete` to download.
+
+The Turtle dump stays the canonical and archived form of the data (on Zenodo);
+the Rete file is derived from `data/` and the files in `ttl/` by
+`scripts/build_rete.py`:
+
+```bash
+pip install -r scripts/requirements-rete.txt
+python scripts/build_rete.py        # writes rete/ligre.rete
+```
+
+The build downloads the corpus dumps described in `ttl/corpora/` once and keeps
+them in `rete/cache/`.
 
 ## Project components
 

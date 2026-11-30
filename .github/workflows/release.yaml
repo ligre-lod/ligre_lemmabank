@@ -33,3 +33,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" --title "LiGre Lemma Bank ${GITHUB_REF_NAME#v}" --notes-file notes.md
+
+  rete:
+    needs: release
+    uses: ./.github/workflows/rete.yaml
+    with:
+      tag: ${{ github.ref_name }}
+    permissions:
+      contents: write
+      pages: write
+      id-token: write

@@ -68,7 +68,10 @@ The version and release date are set in one place, `CITATION.cff`, by
    `CHANGELOG.md`, `CITATION.cff` and the VoID files all describe the tagged
    version, and creates the GitHub release with the changelog entry as notes.
    If they do not match, no release is made: fix the metadata, move the tag,
-   and push again.
+   and push again. It then builds `ligre.rete` (`.github/workflows/rete.yaml`),
+   attaches it to the release and publishes it on GitHub Pages. If that part
+   fails, the release itself stands: run *Actions > Rete > Run workflow* with
+   the tag.
 6. **Upgrade the production database** before deploying, if
    `database/schema.sql` or `database/schema_corpora.sql` changed since the
    previous release (`git diff vPREVIOUS vNEW -- database/`). `schema.sql` only runs when
