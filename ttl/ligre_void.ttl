@@ -28,8 +28,17 @@
     dcat:downloadURL <https://raw.githubusercontent.com/ligre-lod/igvll/v0.2.0/ttl/IGVLL_LiGre.ttl> ;
     dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> .
 
+<https://w3id.org/ligre/data/linksets/Wikidata/id/distribution> a dcat:Distribution ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dcterms:title "Linkset in Turtle"@en ;
+    dcat:downloadURL <https://raw.githubusercontent.com/ligre-lod/wikidata/v0.1.0/ttl/Wikidata_LiGre.ttl> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> .
+
 <https://creativecommons.org/licenses/by-nc-sa/4.0/> a dcterms:LicenseDocument ;
     dcterms:title "Creative Commons Attribution Non Commercial Share Alike 4.0 International"@en .
+
+<https://creativecommons.org/publicdomain/zero/1.0/> a dcterms:LicenseDocument ;
+    dcterms:title "Creative Commons CC0 1.0 Universal"@en .
 
 <https://w3id.org/ligre/data/linksets/IGVLL/id/linkset> a void:Linkset,
         dcat:Dataset ;
@@ -56,9 +65,30 @@
     dcat:version "0.2.0" ;
     foaf:homepage <https://ligre-lod.github.io/> .
 
-<https://orcid.org/0009-0004-2388-9233> a foaf:Agent,
-        foaf:Person ;
-    foaf:name "Paulien Lemay" .
+<https://w3id.org/ligre/data/linksets/Wikidata/id/linkset> a void:Linkset,
+        dcat:Dataset ;
+    dcterms:creator <https://orcid.org/0009-0004-2388-9233> ;
+    dcterms:description "Links from the Ancient Greek lexemes of Wikidata to their lemmas in the LiGre Lemma Bank for Ancient Greek: one link for every lexeme whose lemma and lexical category match exactly one LiGre lemma, and whose LiGre lemma matches no other lexeme. Wikidata as retrieved on 2026-11-13. LiGre Lemma Bank version 0.9.0."@en ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/KnowledgeBase> ;
+    dcterms:language <http://lexvo.org/id/iso639-3/grc> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dcterms:publisher <https://ror.org/00cv9y106> ;
+    dcterms:source <https://www.wikidata.org/> ;
+    dcterms:title "Wikidata–LiGre linkset"@en ;
+    void:dataDump <https://raw.githubusercontent.com/ligre-lod/wikidata/v0.1.0/ttl/Wikidata_LiGre.ttl> ;
+    void:distinctObjects 9884 ;
+    void:distinctSubjects 9884 ;
+    void:exampleResource <http://www.wikidata.org/entity/L729> ;
+    void:feature <http://www.w3.org/ns/formats/Turtle> ;
+    void:linkPredicate ontolex:canonicalForm ;
+    void:objectsTarget ligreLemma:LemmaBank ;
+    void:subjectsTarget <http://www.wikidata.org/entity/Q2013> ;
+    void:triples 9884 ;
+    void:vocabulary ontolex: ;
+    dcat:distribution <https://w3id.org/ligre/data/linksets/Wikidata/id/distribution> ;
+    dcat:landingPage <https://github.com/ligre-lod/wikidata> ;
+    dcat:version "0.1.0" ;
+    foaf:homepage <https://ligre-lod.github.io/> .
 
 <https://w3id.org/ligre/data/corpora/PapyGreek/id/corpus> a powla:Corpus,
         void:Dataset,
@@ -731,6 +761,10 @@
     dcat:version "0.5.0" ;
     foaf:homepage <https://ligre-lod.github.io/> .
 
+<https://orcid.org/0009-0004-2388-9233> a foaf:Agent,
+        foaf:Person ;
+    foaf:name "Paulien Lemay" .
+
 <https://w3id.org/ligre/data/id/KnowledgeBase> a void:Dataset,
         dcat:Catalog ;
     dcterms:description "LiGre (Linking Greek), a knowledge base of interoperable linguistic resources for Ancient Greek as linked open data: the LiGre Lemma Bank, the corpora linked to its lemmas, and the links from other lexical resources to its lemmas."@en ;
@@ -741,11 +775,13 @@
     void:sparqlEndpoint <https://ligre.ugent.be/sparql> ;
     void:subset <https://w3id.org/ligre/data/corpora/PapyGreek/id/corpus>,
         ligreLemma:LemmaBank,
-        <https://w3id.org/ligre/data/linksets/IGVLL/id/linkset> ;
+        <https://w3id.org/ligre/data/linksets/IGVLL/id/linkset>,
+        <https://w3id.org/ligre/data/linksets/Wikidata/id/linkset> ;
     void:uriSpace "https://w3id.org/ligre/data/" ;
     dcat:dataset <https://w3id.org/ligre/data/corpora/PapyGreek/id/corpus>,
         ligreLemma:LemmaBank,
-        <https://w3id.org/ligre/data/linksets/IGVLL/id/linkset> ;
+        <https://w3id.org/ligre/data/linksets/IGVLL/id/linkset>,
+        <https://w3id.org/ligre/data/linksets/Wikidata/id/linkset> ;
     dcat:distribution [ a dcat:Distribution ;
             dcterms:conformsTo <https://caviri.github.io/rete/> ;
             dcterms:description "The whole knowledge base (the lemma bank, the corpora and the linksets) as one Rete file, which can be queried with SPARQL without a server, in the browser or with the rete-graph library, because a query reads only the parts of the file it needs. The file of every release is attached to its GitHub release; this is the file of the latest release."@en ;
@@ -756,11 +792,17 @@
     dcat:service <https://ligre.ugent.be/sparql> ;
     foaf:homepage <https://ligre-lod.github.io/> .
 
+<https://creativecommons.org/licenses/by-sa/4.0/> a dcterms:LicenseDocument ;
+    dcterms:title "Creative Commons Attribution Share Alike 4.0 International"@en .
+
 <https://ror.org/00cv9y106> a foaf:Agent ;
     foaf:name "Ghent University" .
 
-<https://creativecommons.org/licenses/by-sa/4.0/> a dcterms:LicenseDocument ;
-    dcterms:title "Creative Commons Attribution Share Alike 4.0 International"@en .
+<https://ligre.ugent.be/sparql> a dcat:DataService ;
+    dcterms:title "LiGre SPARQL endpoint"@en ;
+    dcat:endpointURL <https://ligre.ugent.be/sparql> ;
+    dcat:landingPage <https://ligre.ugent.be/sparql-ui/> ;
+    dcat:servesDataset ligreLemma:LemmaBank .
 
 ligreLemma:LemmaBank a void:Dataset,
         dcat:Dataset ;
@@ -781,25 +823,25 @@ ligreLemma:LemmaBank a void:Dataset,
     void:classPartition [ void:class lila:Lemma ;
             void:entities 100489 ] ;
     void:classes 1 ;
-    void:dataDump <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.9.0/ttl/ligre_lemmabank.ttl> ;
+    void:dataDump <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.9.1/ttl/ligre_lemmabank.ttl> ;
     void:entities 100492 ;
     void:exampleResource ligreLemma:15308 ;
     void:feature <http://www.w3.org/ns/formats/Turtle> ;
     void:properties 9 ;
-    void:propertyPartition [ void:property lila:hasGender ;
-            void:triples 39912 ],
-        [ void:property dcterms:isPartOf ;
+    void:propertyPartition [ void:property dcterms:isPartOf ;
             void:triples 100489 ],
-        [ void:property lila:hasPOS ;
+        [ void:property dcterms:isReplacedBy ;
+            void:triples 3 ],
+        [ void:property rdf:type ;
             void:triples 100489 ],
         [ void:property owl:deprecated ;
             void:triples 3 ],
-        [ void:property dcterms:isReplacedBy ;
-            void:triples 3 ],
+        [ void:property lila:hasGender ;
+            void:triples 39912 ],
+        [ void:property lila:hasPOS ;
+            void:triples 100489 ],
         [ void:property ontolex:writtenRep ;
             void:triples 100560 ],
-        [ void:property rdf:type ;
-            void:triples 100489 ],
         [ void:property rdfs:label ;
             void:triples 100492 ],
         [ void:property lila:lemmaVariant ;
@@ -815,8 +857,8 @@ ligreLemma:LemmaBank a void:Dataset,
             dcterms:issued "2026-12-11"^^xsd:date ;
             dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
             dcterms:title "All lemmas in Turtle"@en ;
-            dcat:accessURL <https://github.com/ligre-lod/ligre_lemmabank/releases/tag/v0.9.0> ;
-            dcat:downloadURL <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.9.0/ttl/ligre_lemmabank.ttl> ;
+            dcat:accessURL <https://github.com/ligre-lod/ligre_lemmabank/releases/tag/v0.9.1> ;
+            dcat:downloadURL <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.9.1/ttl/ligre_lemmabank.ttl> ;
             dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> ],
         [ a dcat:Distribution ;
             dcterms:title "SPARQL endpoint"@en ;
@@ -829,12 +871,6 @@ ligreLemma:LemmaBank a void:Dataset,
         "lemmatization"@en,
         "linked data"@en ;
     dcat:landingPage <https://github.com/ligre-lod/ligre_lemmabank> ;
-    dcat:version "0.9.0" ;
+    dcat:version "0.9.1" ;
     foaf:homepage <https://ligre-lod.github.io/> .
-
-<https://ligre.ugent.be/sparql> a dcat:DataService ;
-    dcterms:title "LiGre SPARQL endpoint"@en ;
-    dcat:endpointURL <https://ligre.ugent.be/sparql> ;
-    dcat:landingPage <https://ligre.ugent.be/sparql-ui/> ;
-    dcat:servesDataset ligreLemma:LemmaBank .
 

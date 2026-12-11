@@ -9,6 +9,8 @@ minted lemma IRIs under `https://w3id.org/ligre`.
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-11
+
 ### Added
 - The Wikidata–LiGre linkset 0.1.0 in `ttl/linksets/`: 9,884 of the 11,628
   Ancient Greek lexemes of Wikidata (85%) linked to their LiGre lemma with
@@ -276,7 +278,8 @@ listed in the README.
   representations, `ligre_lu`, and the `lemma` columns `infl_cat`, `p` and
   `grad`). Existing databases keep working; the tables can be dropped.
 
-[Unreleased]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.9.1...HEAD
+[0.9.1]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.8.2...v0.9.0
 [0.8.2]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.8.0...v0.8.1
