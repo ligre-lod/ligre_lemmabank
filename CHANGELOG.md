@@ -9,6 +9,23 @@ minted lemma IRIs under `https://w3id.org/ligre`.
 
 ## [Unreleased]
 
+### Changed
+- Parts of speech corrected with the LSJ
+  (`data/corrections/2026-12-11_lsj-corrections.tsv`). The source list tagged a
+  lemma as a noun, with a gender, when its LSJ entry had a definite article
+  anywhere; in these entries the article belongs to another word printed inside
+  the entry. 158 verbs tagged as nouns become verbs (παρυλίζω: the article is
+  that of παρυλισμός, ὁ), and 870 adjectives tagged as nouns become adjectives
+  (διάστυλος: διάστυλον, τό; γραφικός: -κή, ἡ, the art of painting). They keep
+  their ids. Every row quotes the LSJ head line and the article.
+
+### Added
+- 289 adjectives that LiGre had only as nouns, in the same file: where LSJ uses
+  the adjective itself as a noun (ὕπατος, ὁ, consul; γεώλοφος, ὁ, hill), the
+  noun stays and the adjective is added as its lemma variant, as LiLa does for
+  socius and aureus.
+- No database schema change: load the lemmas and deploy the new image.
+
 ## [0.8.2] - 2026-11-30
 
 ### Added
