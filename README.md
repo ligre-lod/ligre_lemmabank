@@ -492,6 +492,7 @@ release from the Zenodo record:
 | Version | DOI                                       |
 |---|-------------------------------------------|
 | All versions (concept DOI) | <https://doi.org/10.5281/zenodo.24085996> |
+| 0.9.0 | <https://doi.org/10.5281/zenodo.25093395> |
 | 0.8.2 | <https://doi.org/10.5281/zenodo.24686611> |
 | 0.8.1 | <https://doi.org/10.5281/zenodo.24342789> |
 | 0.8.0 | <https://doi.org/10.5281/zenodo.24340538> |
