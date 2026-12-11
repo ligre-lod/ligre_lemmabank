@@ -349,6 +349,13 @@ SELECT ?etymon ?writtenRep (COUNT(?token) AS ?tokens) WHERE {
 } GROUP BY ?etymon ?writtenRep ORDER BY DESC(?tokens) LIMIT 10
 ```
 
+The [Wikidata–LiGre linkset](https://github.com/ligre-lod/wikidata)
+(<https://w3id.org/ligre/data/linksets/Wikidata/id/linkset>) links the Ancient
+Greek lexemes of Wikidata (`L…`) to their LiGre lemma with
+`ontolex:canonicalForm`, when a lexeme's lemma and lexical category match
+exactly one LiGre lemma. Like Wikidata, it is dedicated to the public domain
+under CC0 1.0.
+
 To serve a new release of a linkset, copy its two files into `ttl/linksets/`
 and build a new image. A new linkset also goes into `dcat:dataset` and
 `void:subset` in `ttl/knowledge_base_description.ttl`.

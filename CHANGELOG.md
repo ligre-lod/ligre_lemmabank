@@ -9,6 +9,12 @@ minted lemma IRIs under `https://w3id.org/ligre`.
 
 ## [Unreleased]
 
+### Added
+- The Wikidata–LiGre linkset 0.1.0 in `ttl/linksets/`: 9,884 of the 11,628
+  Ancient Greek lexemes of Wikidata (85%) linked to their LiGre lemma with
+  `ontolex:canonicalForm`, matched against this lemma bank 0.9.0, and listed in
+  the description of the knowledge base. Like Wikidata, it is CC0 1.0.
+
 ## [0.9.0] - 2026-12-11
 
 ### Changed

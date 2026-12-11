@@ -1,0 +1,46 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/ligre/data/linksets/Wikidata/id/linkset> a void:Linkset,
+        dcat:Dataset ;
+    dcterms:creator <https://orcid.org/0009-0004-2388-9233> ;
+    dcterms:description "Links from the Ancient Greek lexemes of Wikidata to their lemmas in the LiGre Lemma Bank for Ancient Greek: one link for every lexeme whose lemma and lexical category match exactly one LiGre lemma, and whose LiGre lemma matches no other lexeme. Wikidata as retrieved on 2026-11-13. LiGre Lemma Bank version 0.9.0."@en ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/KnowledgeBase> ;
+    dcterms:language <http://lexvo.org/id/iso639-3/grc> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dcterms:publisher <https://ror.org/00cv9y106> ;
+    dcterms:source <https://www.wikidata.org/> ;
+    dcterms:title "Wikidata–LiGre linkset"@en ;
+    void:dataDump <https://raw.githubusercontent.com/ligre-lod/wikidata/v0.1.0/ttl/Wikidata_LiGre.ttl> ;
+    void:distinctObjects 9884 ;
+    void:distinctSubjects 9884 ;
+    void:exampleResource <http://www.wikidata.org/entity/L729> ;
+    void:feature <http://www.w3.org/ns/formats/Turtle> ;
+    void:linkPredicate ontolex:canonicalForm ;
+    void:objectsTarget <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    void:subjectsTarget <http://www.wikidata.org/entity/Q2013> ;
+    void:triples 9884 ;
+    void:vocabulary ontolex: ;
+    dcat:distribution <https://w3id.org/ligre/data/linksets/Wikidata/id/distribution> ;
+    dcat:landingPage <https://github.com/ligre-lod/wikidata> ;
+    dcat:version "0.1.0" ;
+    foaf:homepage <https://ligre-lod.github.io/> .
+
+<https://orcid.org/0009-0004-2388-9233> a foaf:Agent ;
+    foaf:name "Paulien Lemay" .
+
+<https://ror.org/00cv9y106> a foaf:Agent ;
+    foaf:name "Ghent University" .
+
+<https://w3id.org/ligre/data/linksets/Wikidata/id/distribution> a dcat:Distribution ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dcterms:title "Linkset in Turtle"@en ;
+    dcat:downloadURL <https://raw.githubusercontent.com/ligre-lod/wikidata/v0.1.0/ttl/Wikidata_LiGre.ttl> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> .
+
+<https://creativecommons.org/publicdomain/zero/1.0/> a dcterms:LicenseDocument ;
+    dcterms:title "Creative Commons CC0 1.0 Universal"@en .
