@@ -9,6 +9,8 @@ minted lemma IRIs under `https://w3id.org/ligre`.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-11
+
 ### Changed
 - Parts of speech corrected with the LSJ
   (`data/corrections/2026-12-11_lsj-corrections.tsv`). The source list tagged a
@@ -268,7 +270,8 @@ listed in the README.
   representations, `ligre_lu`, and the `lemma` columns `infl_cat`, `p` and
   `grad`). Existing databases keep working; the tables can be dropped.
 
-[Unreleased]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.8.2...HEAD
+[Unreleased]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.8.2...v0.9.0
 [0.8.2]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.7.1...v0.8.0
