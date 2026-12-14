@@ -35,21 +35,13 @@ export function resourcePageUrl(iri: string): string {
   return siteFileUrl(`?${new URLSearchParams({ iri })}`);
 }
 
-/** The formats in which scripts/build.py site writes the data. */
-export const FORMATS = [
-  { label: 'Turtle', extension: 'ttl', type: 'text/turtle' },
-  { label: 'JSON-LD', extension: 'jsonld', type: 'application/ld+json' },
-  { label: 'RDF/XML', extension: 'rdf', type: 'application/rdf+xml' },
-  { label: 'N-Triples', extension: 'nt', type: 'application/n-triples' },
-];
-
-/** The file that describes a LiGre resource: the same files as in the w3id.org redirects. */
-export function dataUrl(iri: string, extension: string): string {
+/** The Turtle file that describes a LiGre resource: the same files as in the w3id.org redirects. */
+export function turtleUrl(iri: string): string {
   const path = iri.slice(LIGRE.length);
   const lemma = /^data\/id\/lemma\/(\d+)$/.exec(path);
-  if (lemma) return siteFileUrl(`lemma/${Math.floor(Number(lemma[1]) / 100)}.${extension}`);
+  if (lemma) return siteFileUrl(`lemma/${lemma[1]}.ttl`);
   const text = /^data\/corpora\/([^/]+)\/id\/corpus\/([^/]+)/.exec(path);
-  return siteFileUrl(text ? `corpora/${text[1]}/${text[2]}.${extension}` : `void.${extension}`);
+  return siteFileUrl(text ? `corpora/${text[1]}/${text[2]}.ttl` : 'void.ttl');
 }
 
 /** Whether the string can be written as <iri> in a query. */

@@ -8,10 +8,8 @@ build/ holds:
     ligre.rete                     the whole knowledge base (lemma bank, linksets, corpora) as one file that can be
                                    queried with SPARQL in the browser (https://caviri.github.io/rete/)
     void.ttl                       the description of the knowledge base and its datasets
-    lemma/<n>.ttl                  lemmas n00 to n99: lemma 15308 is in lemma/153.ttl, lemma 8 in lemma/0.ttl
+    lemma/<id>.ttl                 a lemma
     corpora/<corpus>/<text>.ttl    a text of a corpus, with its citation units and tokens
-
-Every .ttl (Turtle) file is also there as .jsonld (JSON-LD), .rdf (RDF/XML) and .nt (N-Triples).
 """
 import argparse
 import gzip
@@ -38,7 +36,6 @@ LINKSETS = [path for path in sorted((TTL / "linksets").glob("*.ttl")) if path no
 BUILD = ROOT / "build"
 CACHE = ROOT / ".cache"
 REPOSITORY = "https://github.com/ligre-lod/ligre_lemmabank"
-FORMATS = {"ttl": "turtle", "jsonld": "json-ld", "rdf": "xml", "nt": "nt"}
 DCAT_VERSION = URIRef(f"{DCAT}version")
 PREFIXES = {
     "dcat": DCAT, "dcterms": DCTERMS, "foaf": FOAF, "lila": LILA, "ontolex": ONTOLEX, "owl": OWL, "rdfs": RDFS,
@@ -57,14 +54,6 @@ def new_graph():
 def write_turtle(graph, path):
     path.parent.mkdir(parents=True, exist_ok=True)
     graph.serialize(destination=str(path), format="turtle", encoding="utf-8")
-
-
-def write_formats(graph, directory, name):
-    """Write the graph in every format, e.g. 153.ttl, 153.jsonld, 153.rdf and 153.nt."""
-    directory.mkdir(parents=True, exist_ok=True)
-    for extension, kind in FORMATS.items():
-        options = {"auto_compact": True, "indent": None} if kind == "json-ld" else {}
-        graph.serialize(destination=str(directory / f"{name}.{extension}"), format=kind, encoding="utf-8", **options)
 
 
 def citation():
@@ -156,28 +145,30 @@ def corpus_dumps():
 
 
 def write_parts(graph, directory, part_of):
-    """Write the statements of the graph to files per part; part_of gives the part of an IRI, or None."""
-    parts = defaultdict(new_graph)
+    """Write the statements of the graph to one Turtle file per part; part_of gives the part of an IRI, or None."""
+    parts = defaultdict(list)
     for subject, predicate, value in graph:
         part = part_of(str(subject)) if isinstance(subject, URIRef) else None
         if part is not None:
-            parts[part].add((subject, predicate, value))
+            parts[part].append((subject, predicate, value))
     for part, statements in parts.items():
-        write_formats(statements, directory, part)
+        part_graph = new_graph()
+        for statement in statements:
+            part_graph.add(statement)
+        write_turtle(part_graph, directory / f"{part}.ttl")
     return len(parts)
 
 
-def lemma_part(iri):
+def lemma_id(iri):
     number = iri.removeprefix(LEMMA)
-    return int(number) // 100 if number.isdigit() else None
+    return number if number.isdigit() else None
 
 
 def build_site():
     shutil.rmtree(BUILD, ignore_errors=True)
     BUILD.mkdir()
-    write_formats(new_graph().parse(LIGRE_VOID), BUILD, "void")
-    print(f"wrote {write_parts(Graph().parse(DUMP), BUILD / 'lemma', lemma_part)} files with lemmas, in "
-          f"{len(FORMATS)} formats")
+    shutil.copy(LIGRE_VOID, BUILD / "void.ttl")
+    print(f"wrote {write_parts(Graph().parse(DUMP), BUILD / 'lemma', lemma_id)} files with a lemma")
 
     builder = rete.Builder()
     for path in [DUMP, LIGRE_VOID, *LINKSETS]:
@@ -188,7 +179,7 @@ def build_site():
         name = re.search(r"/data/corpora/([^/]+)/", corpus).group(1)
         files = write_parts(Graph().parse(data=turtle, format="turtle"), BUILD / "corpora" / name,
                             lambda iri: iri.removeprefix(prefix).split("/")[0] if iri.startswith(prefix) else None)
-        print(f"wrote {files} files with the texts of {name}, in {len(FORMATS)} formats")
+        print(f"wrote {files} files with a text of {name}")
 
     fields = citation()
     builder.card(title="LiGre Knowledge Base", version=fields["version"], license="CC-BY-SA-4.0", doi=fields["doi"],
