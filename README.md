@@ -181,7 +181,7 @@ or with the *Correction* form in the
 ## IRIs
 
 Lemma IRIs are persistent. They use the [w3id.org](https://w3id.org/) namespace, which redirects browsers to a page of
-the website and other clients to a Turtle file that describes the resource. The id of every lemma is fixed in
+the website and other clients to a file that describes the resource (Turtle, JSON-LD, RDF/XML or N-Triples). The id of every lemma is fixed in
 `data/lemma_ids.tsv`. After a change in `data/`, run
 
 ```bash

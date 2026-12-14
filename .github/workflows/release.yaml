@@ -63,7 +63,7 @@ jobs:
       - name: Check that ligre.rete is written and read with the same version of rete-graph
         run: test "$(sed -n 's/^rete-graph==//p' requirements.txt)" = "$(jq -r '.dependencies["rete-graph"]' site/package.json)"
 
-      - name: Build ligre.rete and the Turtle files
+      - name: Build ligre.rete and the data files
         run: |
           pip install -r requirements.txt
           python scripts/build.py site
