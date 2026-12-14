@@ -9,6 +9,8 @@ minted lemma IRIs under `https://w3id.org/ligre`.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-14
+
 ### Changed
 - LiGre no longer needs a database or a server: Postgres, Ontop, LodView and
   Docker are gone. `scripts/build.py` makes the Turtle dump and `ligre.rete`
@@ -294,7 +296,8 @@ listed in the README.
   representations, `ligre_lu`, and the `lemma` columns `infl_cat`, `p` and
   `grad`). Existing databases keep working; the tables can be dropped.
 
-[Unreleased]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.9.1...HEAD
+[Unreleased]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.9.1...v0.10.0
 [0.9.1]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.8.2...v0.9.0
 [0.8.2]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.8.1...v0.8.2
