@@ -9,6 +9,8 @@ minted lemma IRIs under `https://w3id.org/ligre`.
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-14
+
 ### Removed
 - The SPARQL endpoint `https://ligre.ugent.be/sparql`, from the documentation
   and the dataset descriptions: the server is turned off. Query `ligre.rete`
@@ -302,7 +304,8 @@ listed in the README.
   representations, `ligre_lu`, and the `lemma` columns `infl_cat`, `p` and
   `grad`). Existing databases keep working; the tables can be dropped.
 
-[Unreleased]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.10.1...HEAD
+[0.10.1]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.9.1...v0.10.0
 [0.9.1]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.8.2...v0.9.0

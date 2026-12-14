@@ -75,7 +75,7 @@
     dcterms:publisher <https://ror.org/00cv9y106> ;
     dcterms:source <https://github.com/helmadik/LSJLogeion> ;
     dcterms:title "LiGre–LSJ links"@en ;
-    void:dataDump <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.10.0/ttl/linksets/LiGre_LSJ.ttl> ;
+    void:dataDump <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.10.1/ttl/linksets/LiGre_LSJ.ttl> ;
     void:distinctObjects 99897 ;
     void:distinctSubjects 100282 ;
     void:linkPredicate rdfs:seeAlso ;
@@ -85,10 +85,10 @@
     dcat:distribution [ a dcat:Distribution ;
             dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
             dcterms:title "Links in Turtle"@en ;
-            dcat:downloadURL <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.10.0/ttl/linksets/LiGre_LSJ.ttl> ;
+            dcat:downloadURL <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.10.1/ttl/linksets/LiGre_LSJ.ttl> ;
             dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> ] ;
     dcat:landingPage <https://github.com/ligre-lod/ligre_lemmabank> ;
-    dcat:version "0.10.0" .
+    dcat:version "0.10.1" .
 
 <https://w3id.org/ligre/data/linksets/Wikidata/id/linkset> a void:Linkset,
         dcat:Dataset ;
@@ -797,7 +797,6 @@
     dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
     dcterms:publisher <https://ror.org/00cv9y106> ;
     dcterms:title "LiGre Knowledge Base"@en ;
-    void:sparqlEndpoint <https://ligre.ugent.be/sparql> ;
     void:subset <https://w3id.org/ligre/data/corpora/PapyGreek/id/corpus>,
         ligreLemma:LemmaBank,
         <https://w3id.org/ligre/data/linksets/IGVLL/id/linkset>,
@@ -816,20 +815,10 @@
             dcat:accessURL <https://ligre-lod.github.io/ligre_lemmabank/ligre.rete> ;
             dcat:downloadURL <https://ligre-lod.github.io/ligre_lemmabank/ligre.rete> ] ;
     dcat:landingPage <https://ligre-lod.github.io/> ;
-    dcat:service <https://ligre.ugent.be/sparql> ;
     foaf:homepage <https://ligre-lod.github.io/> .
-
-<https://ligre.ugent.be/sparql> a dcat:DataService ;
-    dcterms:title "LiGre SPARQL endpoint"@en ;
-    dcat:endpointURL <https://ligre.ugent.be/sparql> ;
-    dcat:landingPage <https://ligre.ugent.be/sparql-ui/> ;
-    dcat:servesDataset ligreLemma:LemmaBank .
 
 <https://ror.org/00cv9y106> a foaf:Agent ;
     foaf:name "Ghent University" .
-
-<https://creativecommons.org/licenses/by-sa/4.0/> a dcterms:LicenseDocument ;
-    dcterms:title "Creative Commons Attribution Share Alike 4.0 International"@en .
 
 ligreLemma:LemmaBank a void:Dataset,
         dcat:Dataset ;
@@ -850,30 +839,29 @@ ligreLemma:LemmaBank a void:Dataset,
     void:classPartition [ void:class lilaOntology:Lemma ;
             void:entities 100489 ] ;
     void:classes 1 ;
-    void:dataDump <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.10.0/ttl/ligre_lemmabank.ttl> ;
+    void:dataDump <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.10.1/ttl/ligre_lemmabank.ttl> ;
     void:entities 100492 ;
     void:exampleResource ligreLemma:15308 ;
     void:feature <http://www.w3.org/ns/formats/Turtle> ;
     void:properties 9 ;
-    void:propertyPartition [ void:property lilaOntology:hasPOS ;
-            void:triples 100489 ],
-        [ void:property ontolex:writtenRep ;
-            void:triples 100560 ],
-        [ void:property lilaOntology:lemmaVariant ;
+    void:propertyPartition [ void:property lilaOntology:lemmaVariant ;
             void:triples 592 ],
-        [ void:property owl:deprecated ;
-            void:triples 3 ],
+        [ void:property lilaOntology:hasGender ;
+            void:triples 39912 ],
         [ void:property dcterms:isReplacedBy ;
             void:triples 3 ],
         [ void:property rdf:type ;
             void:triples 100489 ],
-        [ void:property lilaOntology:hasGender ;
-            void:triples 39912 ],
+        [ void:property owl:deprecated ;
+            void:triples 3 ],
+        [ void:property ontolex:writtenRep ;
+            void:triples 100560 ],
         [ void:property dcterms:isPartOf ;
+            void:triples 100489 ],
+        [ void:property lilaOntology:hasPOS ;
             void:triples 100489 ],
         [ void:property rdfs:label ;
             void:triples 100492 ] ;
-    void:sparqlEndpoint <https://ligre.ugent.be/sparql> ;
     void:triples 543029 ;
     void:uriSpace "https://w3id.org/ligre/data/id/" ;
     void:vocabulary lilaOntology:,
@@ -884,13 +872,9 @@ ligreLemma:LemmaBank a void:Dataset,
             dcterms:issued "2026-12-14"^^xsd:date ;
             dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
             dcterms:title "All lemmas in Turtle"@en ;
-            dcat:accessURL <https://github.com/ligre-lod/ligre_lemmabank/releases/tag/v0.10.0> ;
-            dcat:downloadURL <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.10.0/ttl/ligre_lemmabank.ttl> ;
-            dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> ],
-        [ a dcat:Distribution ;
-            dcterms:title "SPARQL endpoint"@en ;
-            dcat:accessService <https://ligre.ugent.be/sparql> ;
-            dcat:accessURL <https://ligre.ugent.be/sparql> ] ;
+            dcat:accessURL <https://github.com/ligre-lod/ligre_lemmabank/releases/tag/v0.10.1> ;
+            dcat:downloadURL <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.10.1/ttl/ligre_lemmabank.ttl> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> ] ;
     dcat:keyword "Ancient Greek"@en,
         "LiLa"@en,
         "OntoLex-Lemon"@en,
@@ -898,6 +882,9 @@ ligreLemma:LemmaBank a void:Dataset,
         "lemmatization"@en,
         "linked data"@en ;
     dcat:landingPage <https://github.com/ligre-lod/ligre_lemmabank> ;
-    dcat:version "0.10.0" ;
+    dcat:version "0.10.1" ;
     foaf:homepage <https://ligre-lod.github.io/> .
+
+<https://creativecommons.org/licenses/by-sa/4.0/> a dcterms:LicenseDocument ;
+    dcterms:title "Creative Commons Attribution Share Alike 4.0 International"@en .
 
