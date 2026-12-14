@@ -8,7 +8,7 @@ import {
 } from '@mui/material';
 import { ArrowDropDown } from '@mui/icons-material';
 import React, { useEffect, useState, useCallback } from 'react';
-import { RETE_URL } from './config';
+import { RETE_URL, SPARQL_PAGE, siteFileUrl } from './config';
 
 interface GitHubRepo {
   name: string;
@@ -161,8 +161,8 @@ const NavigationLinks: React.FC = () => {
   return (
     <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 4 }}>
       <NavigationLink href="https://ligre-lod.github.io/">Back to Home</NavigationLink>
-      <NavigationLink href="?">Search</NavigationLink>
-      <NavigationLink href="?sparql">SPARQL</NavigationLink>
+      <NavigationLink href={siteFileUrl('')}>Search</NavigationLink>
+      <NavigationLink href={SPARQL_PAGE}>SPARQL</NavigationLink>
       <ButtonMenu
         label="LiGre Toolkit"
         items={toolkitItems}

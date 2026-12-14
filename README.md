@@ -96,7 +96,7 @@ Every lemma is a `lila:Lemma` with:
 `ligre.rete` holds the whole knowledge base in one [Rete](https://caviri.github.io/rete/) file. A query reads only the
 parts of the file it needs, so it needs no server:
 
-- in the browser: <https://ligre-lod.github.io/ligre_lemmabank/?sparql>;
+- in the browser: <https://ligre-lod.github.io/sparql/>;
 - in Python or JavaScript, with the `rete-graph` library:
 
   ```python

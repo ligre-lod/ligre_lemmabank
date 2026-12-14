@@ -32,10 +32,7 @@ export function compact(iri: string): string {
 
 /** The page of this interface that shows a resource. */
 export function resourcePageUrl(iri: string): string {
-  const url = new URL(document.baseURI);
-  url.search = new URLSearchParams({ iri }).toString();
-  url.hash = '';
-  return url.href;
+  return siteFileUrl(`?${new URLSearchParams({ iri })}`);
 }
 
 /** The Turtle file that describes a LiGre resource: the same files as in the w3id.org redirects. */
