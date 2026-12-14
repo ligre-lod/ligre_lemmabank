@@ -9,6 +9,19 @@ minted lemma IRIs under `https://w3id.org/ligre`.
 
 ## [Unreleased]
 
+### Changed
+- LiGre no longer needs a database or a server: Postgres, Ontop, LodView and
+  Docker are gone. `scripts/build.py` makes the Turtle dump and `ligre.rete`
+  directly from `data/`. The lemmas, their ids and their triples are the same.
+- The search interface is now part of this repository (`site/`) and reads
+  `ligre.rete` in the browser.
+- `ttl/ligre_lemmabank.hashes.tsv` is gone: a release validates every lemma.
+
+### Added
+- A page to query the knowledge base with SPARQL in the browser.
+- Static Turtle files for the IRIs of the lemmas and the corpora.
+- The check on pull requests refuses a change that removes a lemma id.
+
 ## [0.9.1] - 2026-12-11
 
 ### Added

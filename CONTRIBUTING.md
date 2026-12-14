@@ -14,8 +14,8 @@ should not be there) are welcome, from anyone. They go into a new release, which
 3. Optionally check it locally:
 
    ```bash
-   pip install rdflib pyshacl
-   python scripts/check_corrections.py
+   pip install -r requirements.txt
+   python scripts/check.py
    ```
 
 4. Open a pull request. The check runs automatically and shows every change; a maintainer then reviews the content.
@@ -24,10 +24,10 @@ should not be there) are welcome, from anyone. They go into a new release, which
 
 ## What happens next
 
-A merged correction goes into the next release of LiGre: the data dump, the SPARQL endpoint and Zenodo. The
+A merged correction goes into the next release of LiGre: the data dump, the website and Zenodo. The
 release is then recorded for your file in `data/corrections/RELEASES.tsv`. Corrected lemmas keep their IRI; merged and
 retired lemmas keep resolving as deprecated.
 
 ## Other contributions
 
-For the code, the mapping or the documentation, open an issue or a pull request.
+For the code, the website or the documentation, open an issue or a pull request.
