@@ -13,8 +13,8 @@ This covers:
 - `data/lsj_headwords.txt`, the headwords of LSJ, from the edition of Perseus
   (Tufts University) and Helma Dik (Logeion), also under CC BY-SA 4.0, and
   `ttl/linksets/LiGre_LSJ.ttl`, the links to them;
-- the same data served at the SPARQL endpoint <https://ligre.ugent.be/sparql>
-  and through the IRIs under <https://w3id.org/ligre/data/id/>.
+- the same data in `ligre.rete`, on the website and through the IRIs under
+  <https://w3id.org/ligre/data/id/>.
 
 You may share and adapt the data for any purpose, provided you give
 appropriate credit (see [Citation](README.md#citation)), indicate if changes

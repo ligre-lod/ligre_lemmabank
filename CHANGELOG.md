@@ -9,6 +9,12 @@ minted lemma IRIs under `https://w3id.org/ligre`.
 
 ## [Unreleased]
 
+### Removed
+- The SPARQL endpoint `https://ligre.ugent.be/sparql`, from the documentation
+  and the dataset descriptions: the server is turned off. Query `ligre.rete`
+  instead, in the browser or with `rete-graph` (see the README). The lemmas,
+  their ids and their triples are the same.
+
 ## [0.10.0] - 2026-12-14
 
 ### Changed

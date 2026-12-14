@@ -20,22 +20,11 @@
     dcat:landingPage <https://github.com/ligre-lod/ligre_lemmabank> ;
     foaf:homepage <https://ligre-lod.github.io/> ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/KnowledgeBase> ;
-    dcat:distribution [ a dcat:Distribution ;
-            dcterms:title "SPARQL endpoint"@en ;
-            dcat:accessURL <https://ligre.ugent.be/sparql> ;
-            dcat:accessService <https://ligre.ugent.be/sparql> ] ;
-    void:sparqlEndpoint <https://ligre.ugent.be/sparql> ;
     void:feature <http://www.w3.org/ns/formats/Turtle> ;
     void:uriSpace "https://w3id.org/ligre/data/id/" ;
     void:exampleResource <https://w3id.org/ligre/data/id/lemma/15308> ;
     void:vocabulary <http://lila-erc.eu/ontologies/lila/>, <http://www.w3.org/ns/lemon/ontolex#>,
         <http://purl.org/dc/terms/>, <http://www.w3.org/2000/01/rdf-schema#> .
-
-<https://ligre.ugent.be/sparql> a dcat:DataService ;
-    dcterms:title "LiGre SPARQL endpoint"@en ;
-    dcat:endpointURL <https://ligre.ugent.be/sparql> ;
-    dcat:landingPage <https://ligre.ugent.be/sparql-ui/> ;
-    dcat:servesDataset <https://w3id.org/ligre/data/id/lemma/LemmaBank> .
 
 <https://orcid.org/0009-0004-2388-9233> a foaf:Person ;
     foaf:name "Paulien Lemay" .
