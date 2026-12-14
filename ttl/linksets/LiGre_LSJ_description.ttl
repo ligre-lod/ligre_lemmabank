@@ -1,0 +1,30 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix void: <http://rdfs.org/ns/void#> .
+
+<https://w3id.org/ligre/data/linksets/LSJ/id/linkset> a void:Linkset,
+        dcat:Dataset ;
+    dcterms:creator <https://orcid.org/0009-0004-2388-9233> ;
+    dcterms:description "Links from the lemmas of the LiGre Lemma Bank to the page of the same headword in Logeion, which shows its entries in the Greek-English Lexicon of Liddell, Scott and Jones (LSJ): one link for every lemma that is spelled like a headword of LSJ. A page shows all entries with that spelling, so a link does not identify one entry."@en ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/KnowledgeBase> ;
+    dcterms:language <http://lexvo.org/id/iso639-3/grc> ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    dcterms:publisher <https://ror.org/00cv9y106> ;
+    dcterms:source <https://github.com/helmadik/LSJLogeion> ;
+    dcterms:title "LiGre–LSJ links"@en ;
+    void:dataDump <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.9.1/ttl/linksets/LiGre_LSJ.ttl> ;
+    void:distinctObjects 99897 ;
+    void:distinctSubjects 100282 ;
+    void:linkPredicate rdfs:seeAlso ;
+    void:objectsTarget <https://logeion.uchicago.edu/> ;
+    void:subjectsTarget <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    void:triples 100282 ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+            dcterms:title "Links in Turtle"@en ;
+            dcat:downloadURL <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.9.1/ttl/linksets/LiGre_LSJ.ttl> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> ] ;
+    dcat:landingPage <https://github.com/ligre-lod/ligre_lemmabank> ;
+    dcat:version "0.9.1" .
+

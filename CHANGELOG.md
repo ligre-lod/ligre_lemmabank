@@ -18,6 +18,9 @@ minted lemma IRIs under `https://w3id.org/ligre`.
 - `ttl/ligre_lemmabank.hashes.tsv` is gone: a release validates every lemma.
 
 ### Added
+- Links to LSJ: 100,282 of the 100,489 lemmas (99.8%) are spelled like a
+  headword of LSJ and have an `rdfs:seeAlso` link to its page in Logeion
+  (`ttl/linksets/LiGre_LSJ.ttl`), also as a button on the page of the lemma.
 - A page to query the knowledge base with SPARQL in the browser.
 - A static Turtle file for every lemma and every text of a corpus.
 - The check on pull requests refuses a change that removes a lemma id.

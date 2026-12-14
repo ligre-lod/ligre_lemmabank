@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build LiGre from data/.
 
-    python scripts/build.py dump   data/ -> ttl/: the lemma bank in Turtle and the dataset descriptions
+    python scripts/build.py dump   data/ -> ttl/: the lemma bank in Turtle, its links to LSJ and the dataset descriptions
     python scripts/build.py site   ttl/ -> build/: what the website serves next to the interface
 
 build/ holds:
@@ -15,6 +15,7 @@ import argparse
 import gzip
 import re
 import shutil
+import unicodedata
 import urllib.request
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -30,12 +31,17 @@ TTL = ROOT / "ttl"
 DUMP = TTL / "ligre_lemmabank.ttl"
 LEMMABANK_VOID = TTL / "lemmabank_void.ttl"
 LIGRE_VOID = TTL / "ligre_void.ttl"
+LSJ_HEADWORDS = ROOT / "data" / "lsj_headwords.txt"
+LSJ_LINKS = TTL / "linksets" / "LiGre_LSJ.ttl"
+LSJ_DESCRIPTION = TTL / "linksets" / "LiGre_LSJ_description.ttl"
 CORPORA = sorted((TTL / "corpora").glob("*.ttl"))
 LINKSET_DESCRIPTIONS = sorted((TTL / "linksets").glob("*_description.ttl"))
 LINKSETS = [path for path in sorted((TTL / "linksets").glob("*.ttl")) if path not in LINKSET_DESCRIPTIONS]
 BUILD = ROOT / "build"
 CACHE = ROOT / ".cache"
 REPOSITORY = "https://github.com/ligre-lod/ligre_lemmabank"
+LOGEION = "https://logeion.uchicago.edu/"
+LSJ_LINKSET = URIRef("https://w3id.org/ligre/data/linksets/LSJ/id/linkset")
 DCAT_VERSION = URIRef(f"{DCAT}version")
 PREFIXES = {
     "dcat": DCAT, "dcterms": DCTERMS, "foaf": FOAF, "lila": LILA, "ontolex": ONTOLEX, "owl": OWL, "rdfs": RDFS,
@@ -102,6 +108,59 @@ def statistics(lemmas):
     return triples
 
 
+def lsj_links(lemmas):
+    """A link from every current lemma that is a headword of LSJ to its page in Logeion."""
+    headwords = set(LSJ_HEADWORDS.read_text(encoding="utf-8").split())
+    links = new_graph()
+    for lemma, label in lemmas.subject_objects(RDFS.label):
+        headword = unicodedata.normalize("NFC", str(label))
+        if headword in headwords and (lemma, OWL.deprecated, Literal(True)) not in lemmas:
+            links.add((lemma, RDFS.seeAlso, URIRef(LOGEION + headword)))
+    return links
+
+
+def describe_lsj_links(links):
+    version = citation()["version"]
+    download = URIRef(f"https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v{version}/"
+                      f"{LSJ_LINKS.relative_to(ROOT).as_posix()}")
+    licence = URIRef("https://creativecommons.org/licenses/by-sa/4.0/")
+    distribution = BNode()
+    description = new_graph()
+    for triple in [
+        (LSJ_LINKSET, RDF.type, VOID.Linkset),
+        (LSJ_LINKSET, RDF.type, DCAT.Dataset),
+        (LSJ_LINKSET, DCTERMS.title, Literal("LiGre–LSJ links", lang="en")),
+        (LSJ_LINKSET, DCTERMS.description, Literal(
+            "Links from the lemmas of the LiGre Lemma Bank to the page of the same headword in Logeion, which shows "
+            "its entries in the Greek-English Lexicon of Liddell, Scott and Jones (LSJ): one link for every lemma "
+            "that is spelled like a headword of LSJ. A page shows all entries with that spelling, so a link does not "
+            "identify one entry.", lang="en")),
+        (LSJ_LINKSET, DCTERMS.creator, URIRef("https://orcid.org/0009-0004-2388-9233")),
+        (LSJ_LINKSET, DCTERMS.publisher, URIRef("https://ror.org/00cv9y106")),
+        (LSJ_LINKSET, DCTERMS.language, URIRef("http://lexvo.org/id/iso639-3/grc")),
+        (LSJ_LINKSET, DCTERMS.license, licence),
+        (LSJ_LINKSET, DCTERMS.source, URIRef("https://github.com/helmadik/LSJLogeion")),
+        (LSJ_LINKSET, DCTERMS.isPartOf, URIRef("https://w3id.org/ligre/data/id/KnowledgeBase")),
+        (LSJ_LINKSET, DCAT_VERSION, Literal(version)),
+        (LSJ_LINKSET, DCAT.landingPage, URIRef(REPOSITORY)),
+        (LSJ_LINKSET, VOID.subjectsTarget, LEMMA_BANK),
+        (LSJ_LINKSET, VOID.objectsTarget, URIRef(LOGEION)),
+        (LSJ_LINKSET, VOID.linkPredicate, RDFS.seeAlso),
+        (LSJ_LINKSET, VOID.triples, Literal(len(links))),
+        (LSJ_LINKSET, VOID.distinctSubjects, Literal(len(set(links.subjects())))),
+        (LSJ_LINKSET, VOID.distinctObjects, Literal(len(set(links.objects())))),
+        (LSJ_LINKSET, VOID.dataDump, download),
+        (LSJ_LINKSET, DCAT.distribution, distribution),
+        (distribution, RDF.type, DCAT.Distribution),
+        (distribution, DCTERMS.title, Literal("Links in Turtle", lang="en")),
+        (distribution, DCTERMS.license, licence),
+        (distribution, DCAT.downloadURL, download),
+        (distribution, DCAT.mediaType, URIRef("https://www.iana.org/assignments/media-types/text/turtle")),
+    ]:
+        description.add(triple)
+    return description
+
+
 def build_dump():
     data = build_lemma_data()
     check_ids(data.final_lemmas, data.active)
@@ -113,12 +172,17 @@ def build_dump():
     dump = new_graph()
     dump += lemmas
     dump += description
+    links = lsj_links(lemmas)
+    links_description = describe_lsj_links(links)
     knowledge_base = new_graph()
     knowledge_base += description
+    knowledge_base += links_description
     for path in [TTL / "knowledge_base_description.ttl", *CORPORA, *LINKSET_DESCRIPTIONS]:
-        knowledge_base.parse(path)
+        if path != LSJ_DESCRIPTION:
+            knowledge_base.parse(path)
 
-    for graph, path in ((dump, DUMP), (description, LEMMABANK_VOID), (knowledge_base, LIGRE_VOID)):
+    for graph, path in ((dump, DUMP), (links, LSJ_LINKS), (links_description, LSJ_DESCRIPTION),
+                        (description, LEMMABANK_VOID), (knowledge_base, LIGRE_VOID)):
         write_turtle(graph, path)
         print(f"wrote {path.relative_to(ROOT)}: {len(graph)} triples")
 
@@ -168,7 +232,7 @@ def build_site():
     shutil.rmtree(BUILD, ignore_errors=True)
     BUILD.mkdir()
     shutil.copy(LIGRE_VOID, BUILD / "void.ttl")
-    print(f"wrote {write_parts(Graph().parse(DUMP), BUILD / 'lemma', lemma_id)} files with a lemma")
+    print(f"wrote {write_parts(Graph().parse(DUMP).parse(LSJ_LINKS), BUILD / 'lemma', lemma_id)} files with a lemma")
 
     builder = rete.Builder()
     for path in [DUMP, LIGRE_VOID, *LINKSETS]:
@@ -184,8 +248,8 @@ def build_site():
     fields = citation()
     builder.card(title="LiGre Knowledge Base", version=fields["version"], license="CC-BY-SA-4.0", doi=fields["doi"],
                  description="The LiGre Lemma Bank for Ancient Greek, with the corpora and linksets linked to its "
-                             "lemmas. Lemma bank and corpora: CC BY-SA 4.0; IGVLL-LiGre linkset: CC BY-NC-SA 4.0; "
-                             "Wikidata-LiGre linkset: CC0 1.0.",
+                             "lemmas. Lemma bank, corpora and LSJ links: CC BY-SA 4.0; IGVLL-LiGre linkset: "
+                             "CC BY-NC-SA 4.0; Wikidata-LiGre linkset: CC0 1.0.",
                  canonical_url="https://w3id.org/ligre/data/id/KnowledgeBase", source=REPOSITORY)
     for path in sorted((ROOT / "queries").glob("*.rq")):
         builder.example(path.read_text(encoding="utf-8"), id=path.stem,
