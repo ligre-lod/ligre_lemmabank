@@ -7,8 +7,9 @@ import {
   CircularProgress,
 } from '@mui/material';
 import { ArrowDropDown } from '@mui/icons-material';
-import React, { useEffect, useState, useCallback } from 'react';
-import { RETE_URL, SPARQL_PAGE, siteFileUrl } from './config';
+import type React from 'react';
+import { useEffect, useState } from 'react';
+import { RETE_URL, SPARQL_PAGE, siteUrl } from './config';
 
 interface GitHubRepo {
   name: string;
@@ -38,20 +39,14 @@ const ButtonMenu: React.FC<ButtonMenuProps> = ({
   emptyMessage = 'No items found',
 }) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const open = Boolean(anchorEl);
 
-  const handleClick = useCallback((event: React.MouseEvent<HTMLElement>) => {
-    setAnchorEl(event.currentTarget);
-  }, []);
-
-  const handleClose = useCallback(() => {
-    setAnchorEl(null);
-  }, []);
+  const openMenu = (event: React.MouseEvent<HTMLElement>) => setAnchorEl(event.currentTarget);
+  const closeMenu = () => setAnchorEl(null);
 
   return (
     <>
       <Button
-        onClick={handleClick}
+        onClick={openMenu}
         endIcon={<ArrowDropDown />}
         sx={{
           color: 'inherit',
@@ -70,8 +65,8 @@ const ButtonMenu: React.FC<ButtonMenuProps> = ({
       </Button>
       <Menu
         anchorEl={anchorEl}
-        open={open}
-        onClose={handleClose}
+        open={anchorEl !== null}
+        onClose={closeMenu}
         anchorOrigin={{
           vertical: 'bottom',
           horizontal: 'center',
@@ -96,7 +91,7 @@ const ButtonMenu: React.FC<ButtonMenuProps> = ({
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={handleClose}
+              onClick={closeMenu}
             >
               {item.label}
             </MenuItem>
@@ -134,11 +129,8 @@ const NavigationLinks: React.FC = () => {
           throw new Error('Failed to fetch repositories');
         }
         const repos: GitHubRepo[] = await response.json();
-        const filteredRepos = repos.filter((repo) =>
-          repo.topics.includes('ligre-toolkit')
-        );
-        filteredRepos.sort((a, b) => a.name.localeCompare(b.name));
-        setLigreTools(filteredRepos);
+        const tools = repos.filter((repo) => repo.topics.includes('ligre-toolkit'));
+        setLigreTools(tools.sort((a, b) => a.name.localeCompare(b.name)));
       } catch (error) {
         console.error('Error fetching LiGre tools:', error);
       } finally {
@@ -161,7 +153,7 @@ const NavigationLinks: React.FC = () => {
   return (
     <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 4 }}>
       <NavigationLink href="https://ligre-lod.github.io/">Back to Home</NavigationLink>
-      <NavigationLink href={siteFileUrl('')}>Search</NavigationLink>
+      <NavigationLink href={siteUrl()}>Search</NavigationLink>
       <NavigationLink href={SPARQL_PAGE}>SPARQL</NavigationLink>
       <ButtonMenu
         label="LiGre Toolkit"

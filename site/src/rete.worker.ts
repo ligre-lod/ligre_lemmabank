@@ -1,6 +1,4 @@
 /// <reference lib="webworker" />
-// Runs SPARQL queries against the LiGre .rete file. The engine reads the file lazily with HTTP range requests,
-// which needs synchronous requests, so it runs in a worker rather than on the main thread.
 import { type Graph, open, Term } from 'rete-graph';
 
 export interface SparqlTerm {
@@ -20,7 +18,6 @@ export type WorkerResponse =
   | ({ id: number } & Table)
   | { id: number; error: string };
 
-// What the engine returns; the terms are N-Triples tokens.
 type RawResult =
   | { kind: 'select'; vars: string[]; rows: Record<string, string>[] }
   | { kind: 'ask'; boolean: boolean }

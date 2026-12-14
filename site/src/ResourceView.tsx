@@ -16,7 +16,7 @@ import {
 } from '@mui/material';
 import type React from 'react';
 import { useEffect, useState } from 'react';
-import { LIGRE, siteFileUrl } from './config';
+import { LIGRE, siteUrl } from './config';
 import type { SparqlTerm } from './rete';
 import {
   compact,
@@ -114,9 +114,8 @@ const ResourceView: React.FC<ResourceViewProps> = ({ iri }) => {
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-      {/* React puts this in the head of the page: it tells programs where the same data is in Turtle. */}
       {iri.startsWith(LIGRE) && <link rel="alternate" type="text/turtle" href={turtleUrl(iri)} />}
-      <Link href={siteFileUrl('')} sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
+      <Link href={siteUrl()} sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
         <ArrowBack fontSize="small" /> Search
       </Link>
       <Paper elevation={0} sx={{ p: 3 }}>

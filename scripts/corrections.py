@@ -1,18 +1,26 @@
 import csv
 import re
-from dataclasses import dataclass, field
+from collections import defaultdict
+from dataclasses import dataclass
 from pathlib import Path
 
 COLUMNS = ["action", "ligre_id", "lemma", "pos", "gender", "new_lemma", "new_pos", "new_gender", "replaced_by",
            "reason", "evidence", "submitted_by"]
+REQUIRED_COLUMNS = ("reason", "evidence", "submitted_by")
+NEW_VALUE_COLUMNS = ("new_lemma", "new_pos", "new_gender")
 ACTIONS = ("correct", "add", "merge", "retire", "add-wr", "add-variant")
 POS_TAGS = ("ADJ", "ADP", "ADV", "AUX", "CCONJ", "DET", "INTJ", "NOUN", "NUM", "PART", "PRON", "PROPN", "PUNCT",
             "SCONJ", "SYM", "VERB", "X")
-NOUN_GENDERS = ("m", "f", "n")
+GENDERED_POS_TAGS = ("NOUN", "PROPN")
+GENDERS = ("m", "f", "n")
 CORRECTIONS_DIRECTORY = Path(__file__).resolve().parent.parent / "data" / "corrections"
 FILE_NAME = re.compile(r"^\d{4}-\d{2}-\d{2}_[a-z0-9][a-z0-9-]*\.tsv$")
 RELEASES_FILE = "RELEASES.tsv"
 OTHER_FILES = {"README.md", RELEASES_FILE}
+
+
+class CorrectionError(ValueError):
+    pass
 
 
 @dataclass
@@ -29,20 +37,8 @@ class Correction:
         return f"{self.file}:{self.line}"
 
 
-@dataclass
-class Result:
-    final_lemmas: list
-    variants: dict
-    lv_groups: dict
-    moves: dict = field(default_factory=dict)
-    merges: dict = field(default_factory=dict)
-    pos_tags: set = field(default_factory=set)
-    applied: list = field(default_factory=list)
-    errors: list = field(default_factory=list)
-
-
-def gen_for(pos, gender):
-    if pos in ("NOUN", "PROPN"):
+def gender_code(pos, gender):
+    if pos in GENDERED_POS_TAGS:
         return gender
     if pos == "ADJ":
         return "*"
@@ -50,11 +46,12 @@ def gen_for(pos, gender):
 
 
 def correction_files(directory=CORRECTIONS_DIRECTORY):
-    return sorted(p for p in Path(directory).iterdir() if FILE_NAME.match(p.name))
+    return sorted(path for path in Path(directory).iterdir() if FILE_NAME.match(path.name))
 
 
 def misnamed_files(directory=CORRECTIONS_DIRECTORY):
-    return sorted(p.name for p in Path(directory).iterdir() if not FILE_NAME.match(p.name) and p.name not in OTHER_FILES)
+    return sorted(path.name for path in Path(directory).iterdir()
+                  if not FILE_NAME.match(path.name) and path.name not in OTHER_FILES)
 
 
 def read_releases(directory=CORRECTIONS_DIRECTORY):
@@ -71,9 +68,9 @@ def write_releases(releases, directory=CORRECTIONS_DIRECTORY):
 
 
 def read_corrections(directory=CORRECTIONS_DIRECTORY):
-    corrections, errors = [], []
-    for name in misnamed_files(directory):
-        errors.append(f"{name}: a correction file is named YYYY-MM-DD_short-description.tsv (lowercase, hyphens)")
+    corrections = []
+    errors = [f"{name}: a correction file is named YYYY-MM-DD_short-description.tsv (lowercase, hyphens)"
+              for name in misnamed_files(directory)]
     for path in correction_files(directory):
         with path.open(newline="", encoding="utf-8") as stream:
             reader = csv.DictReader(stream, delimiter="\t")
@@ -81,230 +78,249 @@ def read_corrections(directory=CORRECTIONS_DIRECTORY):
                 errors.append(f"{path.name}: the columns must be {COLUMNS}, found {reader.fieldnames}")
                 continue
             for line, row in enumerate(reader, start=2):
-                if any(value is None for value in row.values()) or None in row:
+                if None in row or None in row.values():
                     errors.append(f"{path.name}:{line}: the row does not have {len(COLUMNS)} tab-separated columns")
                     continue
                 corrections.append(Correction(path.name, line, row))
     return corrections, errors
 
 
-def key_of(correction, prefix=""):
+def lemma_key(correction, prefix=""):
     pos = correction[f"{prefix}pos"]
-    return correction[f"{prefix}lemma"], pos, gen_for(pos, correction[f"{prefix}gender"] or None)
+    return correction[f"{prefix}lemma"], pos, gender_code(pos, correction[f"{prefix}gender"] or None)
 
 
-def check_values(correction, prefix, errors):
+def is_one_word(text):
+    return bool(text) and not any(character.isspace() for character in text)
+
+
+def lemma_value_errors(correction, prefix=""):
     lemma, pos, gender = correction[f"{prefix}lemma"], correction[f"{prefix}pos"], correction[f"{prefix}gender"]
-    ok = True
-    if not lemma or lemma != lemma.strip() or any(c.isspace() for c in lemma):
-        errors.append(f"{correction.where}: {prefix}lemma must be one word without spaces")
-        ok = False
+    errors = []
+    if not is_one_word(lemma):
+        errors.append(f"{prefix}lemma must be one word without spaces")
     if pos not in POS_TAGS:
-        errors.append(f"{correction.where}: {prefix}pos {pos!r} is not a Universal Dependencies tag {POS_TAGS}")
-        ok = False
-    if pos == "NOUN" and gender not in NOUN_GENDERS:
-        errors.append(f"{correction.where}: a NOUN needs {prefix}gender m, f or n")
-        ok = False
-    if pos == "PROPN" and gender and gender not in NOUN_GENDERS:
-        errors.append(f"{correction.where}: a PROPN has {prefix}gender m, f or n, or none")
-        ok = False
-    if pos not in ("NOUN", "PROPN") and gender:
-        errors.append(f"{correction.where}: only NOUN and PROPN have a gender; leave {prefix}gender empty")
-        ok = False
-    return ok
+        errors.append(f"{prefix}pos {pos!r} is not a Universal Dependencies tag {POS_TAGS}")
+    if pos == "NOUN" and gender not in GENDERS:
+        errors.append(f"a NOUN needs {prefix}gender m, f or n")
+    if pos == "PROPN" and gender and gender not in GENDERS:
+        errors.append(f"a PROPN has {prefix}gender m, f or n, or none")
+    if pos not in GENDERED_POS_TAGS and gender:
+        errors.append(f"only NOUN and PROPN have a gender; leave {prefix}gender empty")
+    return errors
 
 
-def check_row(correction, errors):
+def added_lemma_errors(correction):
+    errors = [f"an add has only new_lemma, new_pos and new_gender; leave {column} empty"
+              for column in ("ligre_id", "lemma", "pos", "gender", "replaced_by") if correction[column]]
+    return errors + lemma_value_errors(correction, "new_")
+
+
+def added_written_form_errors(correction):
+    errors = []
+    if not is_one_word(correction["new_lemma"]):
+        errors.append("an add-wr needs the written form in new_lemma, one word without spaces")
+    if correction["new_pos"] or correction["new_gender"]:
+        errors.append("an add-wr keeps the part of speech and gender; leave new_pos and new_gender empty")
+    return errors
+
+
+def changed_lemma_errors(correction):
     action = correction["action"]
-    if action not in ACTIONS:
-        errors.append(f"{correction.where}: action {action!r} must be one of {ACTIONS}")
-        return False
-    for column in ("reason", "evidence", "submitted_by"):
-        if not correction[column]:
-            errors.append(f"{correction.where}: {column} is required")
-    ok = True
-    if action == "add":
-        for column in ("ligre_id", "lemma", "pos", "gender", "replaced_by"):
-            if correction[column]:
-                errors.append(f"{correction.where}: an add has only new_lemma, new_pos and new_gender; "
-                              f"leave {column} empty")
-                ok = False
-        return check_values(correction, "new_", errors) and ok
+    errors = []
     if not correction["ligre_id"].isdigit():
-        errors.append(f"{correction.where}: ligre_id must be the id of the lemma (the number in its IRI)")
-        ok = False
-    ok = check_values(correction, "", errors) and ok
+        errors.append("ligre_id must be the id of the lemma (the number in its IRI)")
+    errors += lemma_value_errors(correction)
     if action in ("correct", "add-variant"):
-        ok = check_values(correction, "new_", errors) and ok
-        if ok and key_of(correction) == key_of(correction, "new_"):
-            errors.append(f"{correction.where}: the new values are the same as the current ones")
-            ok = False
+        errors += lemma_value_errors(correction, "new_")
+        if not errors and lemma_key(correction) == lemma_key(correction, "new_"):
+            errors.append("the new values are the same as the current ones")
     elif action == "add-wr":
-        written_form = correction["new_lemma"]
-        if not written_form or any(c.isspace() for c in written_form):
-            errors.append(f"{correction.where}: an add-wr needs the written form in new_lemma, one word without spaces")
-            ok = False
-        if correction["new_pos"] or correction["new_gender"]:
-            errors.append(f"{correction.where}: an add-wr keeps the part of speech and gender; leave new_pos and "
-                          f"new_gender empty")
-            ok = False
-    elif any(correction[c] for c in ("new_lemma", "new_pos", "new_gender")):
-        errors.append(f"{correction.where}: a {action} has no new values; leave new_lemma, new_pos and new_gender empty")
-        ok = False
+        errors += added_written_form_errors(correction)
+    elif any(correction[column] for column in NEW_VALUE_COLUMNS):
+        errors.append(f"a {action} has no new values; leave new_lemma, new_pos and new_gender empty")
     if action == "merge" and not correction["replaced_by"].isdigit():
-        errors.append(f"{correction.where}: a merge needs replaced_by, the id of the lemma that replaces it")
-        ok = False
+        errors.append("a merge needs replaced_by, the id of the lemma that replaces it")
     if action != "merge" and correction["replaced_by"]:
-        errors.append(f"{correction.where}: only a merge has replaced_by")
-        ok = False
-    return ok
+        errors.append("only a merge has replaced_by")
+    return errors
 
 
-def apply_corrections(final_lemmas, variants, lv_groups, active, corrections):
-    result = Result(list(final_lemmas), {k: list(v) for k, v in variants.items()},
-                    {g: list(keys) for g, keys in lv_groups.items()})
-    current = set(result.final_lemmas)
-    position = {key: i for i, key in enumerate(result.final_lemmas)}
-    groups_of = {}
-    for group, keys in result.lv_groups.items():
-        for key in keys:
-            groups_of.setdefault(key, []).append(group)
-    ids_key = {id_lemma: key for key, id_lemma in active.items()}
-    next_group = max((int(group) for group in result.lv_groups), default=0) + 1
-    first_key, state = {}, {}
+def missing_column_errors(correction):
+    return [f"{column} is required" for column in REQUIRED_COLUMNS if not correction[column]]
 
-    def key_of_id(id_lemma):
-        return state[id_lemma] if id_lemma in state else ids_key.get(id_lemma)
 
-    def rekey(old, new):
-        result.final_lemmas[position[old]] = new
-        position[new] = position.pop(old)
-        current.discard(old)
-        current.add(new)
-        if old in result.variants:
-            result.variants[new] = result.variants.pop(old)
-        for group in groups_of.pop(old, []):
-            keys = result.lv_groups[group]
-            keys[:] = [new if k == old else k for k in keys]
-            groups_of.setdefault(new, []).append(group)
+class CorrectedLemmas:
+    def __init__(self, lemma_keys, extra_written_forms, variant_groups, id_by_key):
+        self.extra_written_forms = {key: list(forms) for key, forms in extra_written_forms.items()}
+        self.variant_groups = {group: list(keys) for group, keys in variant_groups.items()}
+        self.renamed = {}
+        self.merged = {}
+        self.applied = []
+        self.errors = []
 
-    def remove(old):
-        result.final_lemmas[position.pop(old)] = None
-        current.discard(old)
-        result.variants.pop(old, None)
-        for group in groups_of.pop(old, []):
-            keys = result.lv_groups[group]
-            keys[:] = [k for k in keys if k != old]
+        self.id_by_key = id_by_key
+        self.published_key_by_id = {lemma_id: key for key, lemma_id in id_by_key.items()}
+        self.first_key_by_id = {}
+        self.current_key_by_id = {}
+        self.slots = list(lemma_keys)
+        self.slot_by_key = {key: slot for slot, key in enumerate(self.slots)}
+        self.groups_by_key = defaultdict(list)
+        for group, keys in self.variant_groups.items():
+            for key in keys:
+                self.groups_by_key[key].append(group)
+        self.next_group = max((int(group) for group in self.variant_groups), default=0) + 1
 
-    def link_variants(old, other):
-        nonlocal next_group
-        old_groups, other_groups = groups_of.get(old, []), groups_of.get(other, [])
-        if set(old_groups) & set(other_groups):
-            return False
-        if old_groups:
-            group = old_groups[0]
-        elif other_groups:
-            group = other_groups[0]
-        else:
-            group = str(next_group)
-            next_group += 1
-            result.lv_groups[group] = []
-        members = [old, other]
-        for absorbed in {*old_groups, *other_groups} - {group}:
-            members += result.lv_groups.pop(absorbed)
-        for key in members:
-            if key not in result.lv_groups[group]:
-                result.lv_groups[group].append(key)
-            groups_of[key] = [group]
-        return True
+    @property
+    def lemma_keys(self):
+        return [key for key in self.slots if key is not None]
 
-    for correction in corrections:
-        if not check_row(correction, result.errors):
-            continue
+    def apply_all(self, corrections):
+        for correction in corrections:
+            self.apply(correction)
+        self.check_published_ids()
+        self.follow_renames()
+        unique_groups = {group: list(dict.fromkeys(keys)) for group, keys in self.variant_groups.items()}
+        self.variant_groups = {group: keys for group, keys in unique_groups.items() if len(keys) >= 2}
+
+    def apply(self, correction):
         action = correction["action"]
-        if action == "add":
-            new = key_of(correction, "new_")
-            if new in current:
-                result.errors.append(f"{correction.where}: the lemma {new} already exists")
-                continue
-            position[new] = len(result.final_lemmas)
-            result.final_lemmas.append(new)
-            current.add(new)
-            result.pos_tags.add(new[1])
-            result.applied.append((correction, None, new))
-            continue
-        id_lemma, old = int(correction["ligre_id"]), key_of(correction)
-        if id_lemma in state and state[id_lemma] != old:
-            result.errors.append(f"{correction.where}: after the earlier corrections, lemma {id_lemma} is "
-                                 f"{state[id_lemma]}, not {old}")
-            continue
-        if old not in current:
-            result.errors.append(f"{correction.where}: there is no lemma {old} (lemma, pos and gender must be its "
-                                 f"current values)")
-            continue
-        if active.get(old) not in (None, id_lemma):
-            result.errors.append(f"{correction.where}: {old} has id {active[old]}, not {id_lemma}")
-            continue
-        first_key.setdefault(id_lemma, old)
-        state.setdefault(id_lemma, old)
-        if action == "correct":
-            new = key_of(correction, "new_")
-            if new in current:
-                result.errors.append(f"{correction.where}: the lemma {new} already exists (id {active.get(new)}); "
-                                     f"use a merge to make one lemma of the two")
-                continue
-            rekey(old, new)
-            result.moves[old] = new
-            state[id_lemma] = new
-            result.pos_tags.add(new[1])
-            result.applied.append((correction, old, new))
-        elif action == "add-wr":
-            written_form = correction["new_lemma"]
-            if written_form == old[0] or written_form in result.variants.get(old, []):
-                result.errors.append(f"{correction.where}: lemma {id_lemma} already has the written form {written_form}")
-                continue
-            result.variants.setdefault(old, []).append(written_form)
-            result.applied.append((correction, old, old))
-        elif action == "add-variant":
-            other = key_of(correction, "new_")
-            if other not in current:
-                result.errors.append(f"{correction.where}: there is no lemma {other} to link as lemma variant (add it "
-                                     f"in an earlier row)")
-                continue
-            if not link_variants(old, other):
-                result.errors.append(f"{correction.where}: {old} and {other} are already lemma variants")
-                continue
-            result.applied.append((correction, old, other))
-        elif action == "merge":
-            target_id = int(correction["replaced_by"])
-            target = key_of_id(target_id)
-            if target is None or target not in current or target_id == id_lemma:
-                result.errors.append(f"{correction.where}: replaced_by {target_id} is not another current lemma")
-                continue
-            written_forms = [old[0], *result.variants.get(old, [])]
-            remove(old)
-            result.variants.setdefault(target, [])
-            result.variants[target] += [f for f in written_forms if f != target[0] and f not in result.variants[target]]
-            result.merges[old] = target
-            state[id_lemma] = None
-            result.applied.append((correction, old, target))
-        else:
-            remove(old)
-            state[id_lemma] = None
-            result.applied.append((correction, old, None))
-    for id_lemma, first in first_key.items():
-        before, after = ids_key.get(id_lemma) == first, ids_key.get(id_lemma) == state[id_lemma]
-        if not before and not after:
-            result.errors.append(f"ligre_id {id_lemma}: data/lemma_ids.tsv has {ids_key.get(id_lemma)}, but the "
-                                 f"corrections start from {first}")
-    for mapping in (result.moves, result.merges):
-        for old in list(mapping):
-            target = mapping[old]
-            while target in result.moves and target not in current:
-                target = result.moves[target]
-            mapping[old] = target
-    result.final_lemmas = [key for key in result.final_lemmas if key is not None]
-    for keys in result.lv_groups.values():
-        keys[:] = list(dict.fromkeys(keys))
-    result.lv_groups = {g: keys for g, keys in result.lv_groups.items() if len(keys) >= 2}
-    return result
+        if action not in ACTIONS:
+            self.add_errors(correction, [f"action {action!r} must be one of {ACTIONS}"])
+            return
+        self.add_errors(correction, missing_column_errors(correction))
+        value_errors = added_lemma_errors(correction) if action == "add" else changed_lemma_errors(correction)
+        if value_errors:
+            self.add_errors(correction, value_errors)
+            return
+        try:
+            old, new = self.add_lemma(correction) if action == "add" else self.change_lemma(correction)
+        except CorrectionError as error:
+            self.add_errors(correction, [str(error)])
+            return
+        self.applied.append((correction, old, new))
+
+    def add_errors(self, correction, messages):
+        self.errors += [f"{correction.where}: {message}" for message in messages]
+
+    def add_lemma(self, correction):
+        new = lemma_key(correction, "new_")
+        if new in self.slot_by_key:
+            raise CorrectionError(f"the lemma {new} already exists")
+        self.slot_by_key[new] = len(self.slots)
+        self.slots.append(new)
+        return None, new
+
+    def change_lemma(self, correction):
+        lemma_id, old = int(correction["ligre_id"]), lemma_key(correction)
+        self.check_current_values(lemma_id, old)
+        self.first_key_by_id.setdefault(lemma_id, old)
+        self.current_key_by_id.setdefault(lemma_id, old)
+        change = {"correct": self.correct, "merge": self.merge, "retire": self.retire,
+                  "add-wr": self.add_written_form, "add-variant": self.add_variant}[correction["action"]]
+        return old, change(correction, lemma_id, old)
+
+    def check_current_values(self, lemma_id, key):
+        current = self.current_key_by_id.get(lemma_id, key)
+        if current != key:
+            raise CorrectionError(f"after the earlier corrections, lemma {lemma_id} is {current}, not {key}")
+        if key not in self.slot_by_key:
+            raise CorrectionError(f"there is no lemma {key} (lemma, pos and gender must be its current values)")
+        if self.id_by_key.get(key, lemma_id) != lemma_id:
+            raise CorrectionError(f"{key} has id {self.id_by_key[key]}, not {lemma_id}")
+
+    def correct(self, correction, lemma_id, old):
+        new = lemma_key(correction, "new_")
+        if new in self.slot_by_key:
+            raise CorrectionError(f"the lemma {new} already exists (id {self.id_by_key.get(new)}); "
+                                  f"use a merge to make one lemma of the two")
+        self.rename(old, new)
+        self.current_key_by_id[lemma_id] = new
+        return new
+
+    def merge(self, correction, lemma_id, old):
+        target_id = int(correction["replaced_by"])
+        target = self.current_key(target_id)
+        if target not in self.slot_by_key or target_id == lemma_id:
+            raise CorrectionError(f"replaced_by {target_id} is not another current lemma")
+        written_forms = [old[0], *self.extra_written_forms.get(old, [])]
+        self.remove(old)
+        target_forms = self.extra_written_forms.setdefault(target, [])
+        target_forms += [form for form in written_forms if form != target[0] and form not in target_forms]
+        self.merged[old] = target
+        self.current_key_by_id[lemma_id] = None
+        return target
+
+    def retire(self, _correction, lemma_id, old):
+        self.remove(old)
+        self.current_key_by_id[lemma_id] = None
+
+    def add_written_form(self, correction, lemma_id, key):
+        written_form = correction["new_lemma"]
+        if written_form == key[0] or written_form in self.extra_written_forms.get(key, []):
+            raise CorrectionError(f"lemma {lemma_id} already has the written form {written_form}")
+        self.extra_written_forms.setdefault(key, []).append(written_form)
+        return key
+
+    def add_variant(self, correction, _lemma_id, key):
+        variant = lemma_key(correction, "new_")
+        if variant not in self.slot_by_key:
+            raise CorrectionError(f"there is no lemma {variant} to link as lemma variant (add it in an earlier row)")
+        if set(self.groups_by_key[key]) & set(self.groups_by_key[variant]):
+            raise CorrectionError(f"{key} and {variant} are already lemma variants")
+        self.join_variant_groups(key, variant)
+        return variant
+
+    def current_key(self, lemma_id):
+        return self.current_key_by_id.get(lemma_id, self.published_key_by_id.get(lemma_id))
+
+    def rename(self, old, new):
+        slot = self.slot_by_key.pop(old)
+        self.slots[slot] = new
+        self.slot_by_key[new] = slot
+        if old in self.extra_written_forms:
+            self.extra_written_forms[new] = self.extra_written_forms.pop(old)
+        for group in self.groups_by_key.pop(old, []):
+            self.variant_groups[group] = [new if key == old else key for key in self.variant_groups[group]]
+            self.groups_by_key[new].append(group)
+        self.renamed[old] = new
+
+    def remove(self, old):
+        self.slots[self.slot_by_key.pop(old)] = None
+        self.extra_written_forms.pop(old, None)
+        for group in self.groups_by_key.pop(old, []):
+            self.variant_groups[group] = [key for key in self.variant_groups[group] if key != old]
+
+    def join_variant_groups(self, key, variant):
+        groups = list(dict.fromkeys([*self.groups_by_key[key], *self.groups_by_key[variant]]))
+        if not groups:
+            groups = [str(self.next_group)]
+            self.variant_groups[groups[0]] = []
+            self.next_group += 1
+        kept, *absorbed = groups
+        joining = [key, variant]
+        for group in absorbed:
+            joining += self.variant_groups.pop(group)
+        self.variant_groups[kept] = list(dict.fromkeys([*self.variant_groups[kept], *joining]))
+        for member in joining:
+            self.groups_by_key[member] = [kept]
+
+    def check_published_ids(self):
+        for lemma_id, first in self.first_key_by_id.items():
+            published = self.published_key_by_id.get(lemma_id)
+            if published not in (first, self.current_key_by_id[lemma_id]):
+                self.errors.append(f"ligre_id {lemma_id}: data/lemma_ids.tsv has {published}, but the corrections "
+                                   f"start from {first}")
+
+    def follow_renames(self):
+        for replacements in (self.renamed, self.merged):
+            for old, target in replacements.items():
+                while target in self.renamed and target not in self.slot_by_key:
+                    target = self.renamed[target]
+                replacements[old] = target
+
+
+def apply_corrections(lemma_keys, extra_written_forms, variant_groups, id_by_key, corrections):
+    corrected = CorrectedLemmas(lemma_keys, extra_written_forms, variant_groups, id_by_key)
+    corrected.apply_all(corrections)
+    return corrected
