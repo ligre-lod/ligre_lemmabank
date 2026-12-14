@@ -2,6 +2,7 @@ import { ArrowBack, OpenInNew } from '@mui/icons-material';
 import {
   Alert,
   Box,
+  Button,
   CircularProgress,
   Divider,
   Link,
@@ -22,6 +23,7 @@ import {
   describe,
   INCOMING_LIMIT,
   isQueryableIri,
+  lsjUrl,
   type Resource,
   resourcePageUrl,
   type Statement,
@@ -108,6 +110,8 @@ const ResourceView: React.FC<ResourceViewProps> = ({ iri }) => {
       .catch((reason) => setError(reason instanceof Error ? reason.message : String(reason)));
   }, [iri]);
 
+  const lsj = resource && lsjUrl(resource);
+
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
       {/* React puts this in the head of the page: it tells programs where the same data is in Turtle. */}
@@ -118,6 +122,20 @@ const ResourceView: React.FC<ResourceViewProps> = ({ iri }) => {
       <Paper elevation={0} sx={{ p: 3 }}>
         <Typography variant="h6" sx={{ fontWeight: 600 }}>
           {resource?.labels[iri] ?? compact(iri)}
+          {lsj && (
+            <Button
+              href={lsj}
+              target="_blank"
+              rel="noopener noreferrer"
+              size="small"
+              variant="outlined"
+              endIcon={<OpenInNew />}
+              title="Look this word up in LSJ, on Logeion"
+              sx={{ ml: 1.5 }}
+            >
+              LSJ
+            </Button>
+          )}
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ wordBreak: 'break-all', mb: 2 }}>
           {iri}

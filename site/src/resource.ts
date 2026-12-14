@@ -19,6 +19,8 @@ const PREFIXES: [string, string][] = [
   ['powla', 'http://purl.org/powla/powla.owl#'],
 ];
 const RDFS_LABEL = 'http://www.w3.org/2000/01/rdf-schema#label';
+const RDFS_SEE_ALSO = 'http://www.w3.org/2000/01/rdf-schema#seeAlso';
+const LOGEION = 'https://logeion.uchicago.edu/';
 export const INCOMING_LIMIT = 100;
 
 export function compact(iri: string): string {
@@ -61,6 +63,12 @@ export interface Resource {
   incoming: { subject: string; predicate: string }[];
   incomingCount: number;
   labels: Record<string, string>;
+}
+
+export function lsjUrl(resource: Resource): string | undefined {
+  return resource.outgoing.find(
+    ({ predicate, value }) => predicate === RDFS_SEE_ALSO && value.value.startsWith(LOGEION),
+  )?.value.value;
 }
 
 // The properties that name a resource, in order of preference.

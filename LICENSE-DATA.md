@@ -10,6 +10,9 @@ This covers:
 - `ttl/lemmabank_void.ttl`, `ttl/ligre_void.ttl` and the other dataset
   descriptions in `ttl/`;
 - the source tables `data/ligre_lemmas.tsv` and `data/ligre_wr_lv.csv`;
+- `data/lsj_headwords.txt`, the headwords of LSJ, from the edition of Perseus
+  (Tufts University) and Helma Dik (Logeion), also under CC BY-SA 4.0, and
+  `ttl/linksets/LiGre_LSJ.ttl`, the links to them;
 - the same data served at the SPARQL endpoint <https://ligre.ugent.be/sparql>
   and through the IRIs under <https://w3id.org/ligre/data/id/>.
 

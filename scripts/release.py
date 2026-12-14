@@ -11,7 +11,7 @@ import sys
 from rdflib import Graph, Literal, URIRef
 from rdflib.namespace import OWL, RDF
 
-from build import DUMP, LEMMABANK_VOID, LIGRE_VOID, LINKSETS, ROOT, build_dump, citation
+from build import DUMP, LEMMABANK_VOID, LIGRE_VOID, LINKSETS, LSJ_DESCRIPTION, LSJ_LINKS, ROOT, build_dump, citation
 from corrections import correction_files, read_releases, write_releases
 from lemmas import LEMMA, LILA, build_lemma_data, check_ids, lemma_graph
 
@@ -70,7 +70,7 @@ def prepare(version):
     link = re.search(rf"^\[Unreleased\]: {re.escape(COMPARE)}/(v\S+)\.\.\.HEAD$", changelog, re.M)
     if not link:
         fail("CHANGELOG.md has no '[Unreleased]: .../compare/vX.Y.Z...HEAD' link")
-    changed = [CHANGELOG, CITATION, RELEASES, DUMP, LEMMABANK_VOID, LIGRE_VOID]
+    changed = [CHANGELOG, CITATION, RELEASES, DUMP, LSJ_LINKS, LSJ_DESCRIPTION, LEMMABANK_VOID, LIGRE_VOID]
     snapshot = {path: path.read_bytes() for path in changed}
     try:
         write_release(version, date, changelog, link)

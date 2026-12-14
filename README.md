@@ -38,7 +38,8 @@ The lemma bank is part of the LiGre Knowledge Base
 - linksets from other lexical resources to its lemmas, with `ontolex:canonicalForm`:
   [IGVLL–LiGre](https://github.com/ligre-lod/igvll), for the Greek words of the Index Graecorum Vocabulorum in
   Linguam Latinam (CC BY-NC-SA 4.0), and [Wikidata–LiGre](https://github.com/ligre-lod/wikidata), for the Ancient
-  Greek lexemes of Wikidata (CC0 1.0).
+  Greek lexemes of Wikidata (CC0 1.0);
+- links from its lemmas to the Greek-English Lexicon of Liddell, Scott and Jones (LSJ) (see [Links to LSJ](#links-to-lsj)).
 
 ## How it works
 
@@ -50,7 +51,7 @@ data/   --build.py dump-->   ttl/   --build.py site-->   build/   --GitHub Pages
 
 | Folder | Content |
 |---|---|
-| `data/` | The source list of lemmas (`ligre_lemmas.tsv`) and the clusters of spellings (WR) and variants (LV) (`ligre_wr_lv.csv`), as published by their authors; the fixed id of every lemma (`lemma_ids.tsv`); the corrections (`corrections/`). |
+| `data/` | The source list of lemmas (`ligre_lemmas.tsv`) and the clusters of spellings (WR) and variants (LV) (`ligre_wr_lv.csv`), as published by their authors; the fixed id of every lemma (`lemma_ids.tsv`); the corrections (`corrections/`); the headwords of LSJ (`lsj_headwords.txt`). |
 | `ttl/` | The lemma bank in Turtle and the dataset descriptions, written at each release. `ttl/corpora/` and `ttl/linksets/` hold the descriptions of the released corpora and the released linksets. |
 | `queries/` | Example SPARQL queries, also on the website. |
 | `scripts/` | `lemmas.py` (reads `data/`, keeps the ids), `corrections.py` (applies the corrections), `build.py` (makes `ttl/` and `build/`), `check.py` (checks corrections, also on every pull request), `release.py`. |
@@ -136,6 +137,23 @@ SELECT ?etymon ?writtenRep (COUNT(?token) AS ?tokens) WHERE {
   ?token lila:hasLemma ?lemma .
 } GROUP BY ?etymon ?writtenRep ORDER BY DESC(?tokens) LIMIT 10
 ```
+
+## Links to LSJ
+
+Every lemma that is spelled like a headword of LSJ (99.8% of the lemmas) has a link to the page of that word in
+[Logeion](https://logeion.uchicago.edu/), where it can be looked up:
+
+```turtle
+<https://w3id.org/ligre/data/id/lemma/27> rdfs:seeAlso <https://logeion.uchicago.edu/ἄβαξ> .
+```
+
+`rdfs:seeAlso` says no more than that the page is about the word. It shows all LSJ entries with that spelling, so the
+link does not say which of several homographs the lemma is.
+
+`build.py dump` writes the links to `ttl/linksets/LiGre_LSJ.ttl`, so new lemmas get theirs at the next release. It
+compares the label of a lemma with `data/lsj_headwords.txt`, character by character (Unicode NFC). These are the
+headwords of one word in the LSJ of Perseus as edited for Logeion by Helma Dik
+([LSJLogeion](https://github.com/helmadik/LSJLogeion), commit `5ba260a` of 13 December 2026, CC BY-SA 4.0).
 
 ## Quality and known limitations
 
