@@ -19,8 +19,7 @@ minted lemma IRIs under `https://w3id.org/ligre`.
 
 ### Added
 - A page to query the knowledge base with SPARQL in the browser.
-- Static files for the IRIs of the lemmas and the corpora, in Turtle, JSON-LD,
-  RDF/XML and N-Triples.
+- A static Turtle file for every lemma and every text of a corpus.
 - The check on pull requests refuses a change that removes a lemma id.
 
 ## [0.9.1] - 2026-12-11
