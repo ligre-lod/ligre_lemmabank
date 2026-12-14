@@ -17,6 +17,7 @@ import {
 } from '@mui/material';
 import type React from 'react';
 import { useCallback, useEffect, useState } from 'react';
+import { setSparqlInAddress } from './config';
 import { Value } from './ResourceView';
 import { downloadCsv, query, type SparqlResponse } from './rete';
 
@@ -39,8 +40,7 @@ const Sparql: React.FC<{ initialQuery: string }> = ({ initialQuery }) => {
     setRunning(true);
     setError(null);
     setResponse(null);
-    // The address of the page is a link to the query.
-    window.history.replaceState(null, '', `?${new URLSearchParams({ sparql })}`);
+    setSparqlInAddress(sparql);
     try {
       setResponse(await query(sparql));
     } catch (reason) {

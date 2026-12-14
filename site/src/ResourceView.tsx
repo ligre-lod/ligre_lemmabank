@@ -15,7 +15,7 @@ import {
 } from '@mui/material';
 import type React from 'react';
 import { useEffect, useState } from 'react';
-import { LIGRE } from './config';
+import { LIGRE, siteFileUrl } from './config';
 import type { SparqlTerm } from './rete';
 import {
   compact,
@@ -108,12 +108,9 @@ const ResourceView: React.FC<ResourceViewProps> = ({ iri }) => {
       .catch((reason) => setError(reason instanceof Error ? reason.message : String(reason)));
   }, [iri]);
 
-  const searchUrl = new URL(document.baseURI);
-  searchUrl.search = '';
-
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-      <Link href={searchUrl.href} sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
+      <Link href={siteFileUrl('')} sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
         <ArrowBack fontSize="small" /> Search
       </Link>
       <Paper elevation={0} sx={{ p: 3 }}>

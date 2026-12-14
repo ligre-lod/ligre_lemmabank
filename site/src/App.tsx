@@ -9,6 +9,7 @@ import {
 import { ThemeProvider } from '@mui/material/styles';
 import type React from 'react';
 import { useState } from 'react';
+import { sparqlInAddress } from './config';
 import NavigationLinks from './NavigationLinks';
 import ResourceView from './ResourceView';
 import Search from './Search';
@@ -21,10 +22,10 @@ const App: React.FC = () => {
     return window.matchMedia?.('(prefers-color-scheme: dark)')?.matches;
   });
 
-  // ?iri=<IRI> shows a resource (w3id.org sends browsers there), ?sparql the query page; otherwise the search.
-  const parameters = new URLSearchParams(window.location.search);
-  const resourceIri = parameters.get('iri');
-  const sparql = parameters.get('sparql');
+  // ?iri=<IRI> shows a resource (w3id.org sends browsers there), /sparql or ?sparql the query page; otherwise the
+  // search.
+  const resourceIri = new URLSearchParams(window.location.search).get('iri');
+  const sparql = sparqlInAddress();
 
   const toggleTheme = () => {
     setIsDarkMode(!isDarkMode);
