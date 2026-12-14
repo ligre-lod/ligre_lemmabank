@@ -121,6 +121,8 @@ canonical form of the data, and the one that Zenodo archives.
 | [`04_homographs.rq`](queries/04_homographs.rq) | Citation forms shared by more than one lemma, with the analyses that tell them apart. |
 | [`05_spelling_variants.rq`](queries/05_spelling_variants.rq) | Lemmas with more than one written representation. |
 | [`06_dataset_statistics.rq`](queries/06_dataset_statistics.rq) | The VoID statistics of the lemma bank: version, triples, lemmas and triples per property. |
+| [`07_loanword_coverage.rq`](queries/07_loanword_coverage.rq) | How many Greek loanwords in Latin (IGVLL) have their Greek word in LiGre and in PapyGreek, their Latin word in the CLaSSES corpus, and both. Federated with the LiLa endpoint. |
+| [`08_shared_loanwords.rq`](queries/08_shared_loanwords.rq) | The IGVLL loanwords attested in both PapyGreek and CLaSSES, with their LiGre and LiLa lemmas and numbers of tokens. Federated with the LiLa endpoint. |
 
 The corpus and the linksets can be queried together with the lemmas. For example, the Greek words of IGVLL that occur in
 PapyGreek, with their number of tokens:

@@ -1,0 +1,54 @@
+PREFIX lemonEty: <http://lari-datasets.ilc.cnr.it/lemonEty#>
+PREFIX lilaOntology: <http://lila-erc.eu/ontologies/lila/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+
+# How many IGVLL loanwords have their Greek word in LiGre and in PapyGreek, their Latin word in CLaSSES, and both.
+# IGVLL and CLaSSES are queried on the LiLa endpoint, which only answers in JSON with ?format=json.
+SELECT ?loanwords ?greekWordInLiGre ?greekWordInPapyGreek ?latinWordInCLaSSES ?inPapyGreekAndCLaSSES
+WHERE {
+  SERVICE <https://lila-erc.eu/sparql/lila_knowledge_base/sparql?format=json> {
+    SELECT (COUNT(DISTINCT ?entry) AS ?loanwords)
+    WHERE {
+      ?entry a ontolex:LexicalEntry .
+      FILTER(STRSTARTS(STR(?entry), "http://lila-erc.eu/data/lexicalResources/IGVLL/"))
+    }
+  }
+  SERVICE <https://lila-erc.eu/sparql/lila_knowledge_base/sparql?format=json> {
+    SELECT (COUNT(DISTINCT ?entry) AS ?latinWordInCLaSSES)
+    WHERE {
+      ?entry ontolex:canonicalForm ?lilaLemma .
+      FILTER(STRSTARTS(STR(?entry), "http://lila-erc.eu/data/lexicalResources/IGVLL/"))
+      ?classesToken lilaOntology:hasLemma ?lilaLemma .
+      FILTER(STRSTARTS(STR(?classesToken), "http://lila-erc.eu/data/corpora/CLaSSES/"))
+    }
+  }
+  {
+    SELECT (COUNT(DISTINCT ?entry) AS ?greekWordInLiGre)
+    WHERE {
+      ?etymon ontolex:canonicalForm ?ligreLemma .
+      SERVICE <https://lila-erc.eu/sparql/lila_knowledge_base/sparql?format=json> {
+        ?entry lemonEty:etymology/lemonEty:etymon ?etymon .
+        FILTER(STRSTARTS(STR(?entry), "http://lila-erc.eu/data/lexicalResources/IGVLL/"))
+      }
+    }
+  }
+  {
+    SELECT (COUNT(DISTINCT ?entry) AS ?greekWordInPapyGreek) (COUNT(DISTINCT ?sharedEntry) AS ?inPapyGreekAndCLaSSES)
+    WHERE {
+      ?etymon ontolex:canonicalForm ?ligreLemma .
+      ?papygreekToken lilaOntology:hasLemma ?ligreLemma .
+      SERVICE <https://lila-erc.eu/sparql/lila_knowledge_base/sparql?format=json> {
+        ?entry lemonEty:etymology/lemonEty:etymon ?etymon .
+        FILTER(STRSTARTS(STR(?entry), "http://lila-erc.eu/data/lexicalResources/IGVLL/"))
+        OPTIONAL {
+          ?entry ontolex:canonicalForm ?lilaLemma .
+          FILTER EXISTS {
+            ?classesToken lilaOntology:hasLemma ?lilaLemma .
+            FILTER(STRSTARTS(STR(?classesToken), "http://lila-erc.eu/data/corpora/CLaSSES/"))
+          }
+          BIND(?entry AS ?sharedEntry)
+        }
+      }
+    }
+  }
+}
