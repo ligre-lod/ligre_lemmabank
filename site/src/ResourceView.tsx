@@ -110,6 +110,8 @@ const ResourceView: React.FC<ResourceViewProps> = ({ iri }) => {
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+      {/* React puts this in the head of the page: it tells programs where the same data is in Turtle. */}
+      {iri.startsWith(LIGRE) && <link rel="alternate" type="text/turtle" href={turtleUrl(iri)} />}
       <Link href={siteFileUrl('')} sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
         <ArrowBack fontSize="small" /> Search
       </Link>
