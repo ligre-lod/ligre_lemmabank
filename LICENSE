@@ -4,8 +4,7 @@ LiGre Lemma Bank is distributed under two licences:
   is licensed under Creative Commons Attribution-ShareAlike 4.0 International
   (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/.
   See LICENSE-DATA.md.
-- The code (the loader, the export script, the database schema, the Ontop
-  mapping, the Docker configuration and the example queries) is licensed
+- The code (the scripts, the website and the example queries) is licensed
   under the MIT License below.
 
 -------------------------------------------------------------------------------

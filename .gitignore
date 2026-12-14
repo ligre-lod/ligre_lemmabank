@@ -1,7 +1,11 @@
 .idea
-/ligre_data.dump
-/ligre_data.sql
 __pycache__/
+.venv/
 
-# The .rete build (scripts/build_rete.py) and its corpus downloads
-rete/
+# Written by scripts/build.py site
+build/
+.cache/
+
+# The website
+node_modules/
+site/dist/

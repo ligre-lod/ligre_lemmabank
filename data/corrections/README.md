@@ -1,7 +1,7 @@
 # Corrections
 
 Every change to the lemmas of LiGre is a row in a file in this folder. The source list
-(`data/ligre_lemmas.tsv`) stays as its authors published it; the loader applies the corrections on top of it, in
+(`data/ligre_lemmas.tsv`) stays as its authors published it; the corrections are applied on top of it, in
 the order of the file names and then of the rows.
 
 - **One file per pull request**, named `YYYY-MM-DD_short-description.tsv` (lowercase, words joined by hyphens),
@@ -74,7 +74,7 @@ add-variant	14541	ἀσφαλίζω	VERB		ἀσφαλίζομαι	VERB			active 
 
 ## Checks
 
-Every pull request is checked automatically (`scripts/check_corrections.py`, also to run locally): every row must
+Every pull request is checked automatically (`scripts/check.py`, also to run locally): every row must
 apply to the current lemmas, the lemmas it changes must conform to `shapes/lemma.shacl.ttl`, merged files must be
 unchanged and new files must sort after them. At every release, the whole exported lemma bank is validated against
 the same shapes. The check posts a summary with every change (now → after) and the ids at the next release, so that
