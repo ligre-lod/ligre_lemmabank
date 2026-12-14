@@ -1,7 +1,7 @@
 import { Autocomplete, CircularProgress, TextField } from '@mui/material';
 import type React from 'react';
 import { useEffect, useState } from 'react';
-import type { FilterOption } from './sparql';
+import type { FilterOption } from './lemmaSearch';
 
 interface FilterSelectProps {
   label: string;
@@ -22,8 +22,7 @@ const FilterSelect: React.FC<FilterSelectProps> = ({
   useEffect(() => {
     const loadOptions = async () => {
       try {
-        const fetchedOptions = await fetchOptions();
-        setOptions(fetchedOptions);
+        setOptions(await fetchOptions());
       } catch (error) {
         console.error(`Failed to fetch ${label} options:`, error);
         setOptions([]);
@@ -34,6 +33,7 @@ const FilterSelect: React.FC<FilterSelectProps> = ({
 
     loadOptions();
   }, [fetchOptions, label]);
+
   return (
     <Autocomplete
       value={options.find((option) => option.value === value) || null}

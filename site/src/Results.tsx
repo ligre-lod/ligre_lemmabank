@@ -16,11 +16,10 @@ import {
   Typography,
 } from '@mui/material';
 import type React from 'react';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { downloadCsv } from './rete';
+import { useEffect, useState } from 'react';
+import { findLemmas, hasFilters, type SearchFilters, toSearchResults } from './lemmaSearch';
+import { downloadCsv, type SparqlResponse } from './rete';
 import { resourcePageUrl } from './resource';
-import type { SearchFilters, SearchResult } from './sparql';
-import { hasFilters, searchBindings, searchWithFilters } from './sparql';
 
 const SEARCH_DELAY_MS = 500;
 
@@ -29,57 +28,42 @@ interface ResultsProps {
 }
 
 const Results: React.FC<ResultsProps> = ({ filters }) => {
-  const [results, setResults] = useState<SearchResult[]>([]);
+  const [response, setResponse] = useState<SparqlResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-  const debounceTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const performSearch = useCallback(async (searchFilters: SearchFilters) => {
-    setError(null);
-    if (!hasFilters(searchFilters)) {
-      setResults([]);
-      return;
-    }
-
-    setLoading(true);
-    try {
-      const searchResults = await searchWithFilters(searchFilters);
-      setResults(searchResults);
-    } catch (error) {
-      console.error('Search failed:', error);
-      setError(error instanceof Error ? error.message : String(error));
-      setResults([]);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const results = response ? toSearchResults(response) : [];
 
   useEffect(() => {
-    if (debounceTimeoutRef.current) {
-      clearTimeout(debounceTimeoutRef.current);
-    }
+    let outdated = false;
 
-    debounceTimeoutRef.current = setTimeout(() => {
-      performSearch(filters);
-    }, SEARCH_DELAY_MS);
-
-    return () => {
-      if (debounceTimeoutRef.current) {
-        clearTimeout(debounceTimeoutRef.current);
+    const search = async () => {
+      setError(null);
+      setResponse(null);
+      if (!hasFilters(filters)) {
+        setLoading(false);
+        return;
+      }
+      setLoading(true);
+      try {
+        const found = await findLemmas(filters);
+        if (!outdated) setResponse(found);
+      } catch (reason) {
+        console.error('Search failed:', reason);
+        if (!outdated) setError(reason instanceof Error ? reason.message : String(reason));
+      } finally {
+        if (!outdated) setLoading(false);
       }
     };
-  }, [filters, performSearch]);
 
-  const openLemmaPage = (subject: string) => {
-    window.open(resourcePageUrl(subject), '_blank', 'noopener,noreferrer');
-  };
+    const timeout = setTimeout(search, SEARCH_DELAY_MS);
+    return () => {
+      outdated = true;
+      clearTimeout(timeout);
+    };
+  }, [filters]);
 
-  const handleDownloadCsv = async () => {
-    try {
-      downloadCsv(await searchBindings(filters), 'ligre-lemmas.csv');
-    } catch (error) {
-      console.error('CSV download failed:', error);
-    }
+  const openLemmaPage = (iri: string) => {
+    window.open(resourcePageUrl(iri), '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -99,7 +83,7 @@ const Results: React.FC<ResultsProps> = ({ filters }) => {
           variant="outlined"
           size="small"
           startIcon={<Download />}
-          onClick={handleDownloadCsv}
+          onClick={() => response && downloadCsv(response, 'ligre-lemmas.csv')}
           disabled={results.length === 0}
           sx={{ fontSize: '0.75rem', py: 0.5 }}
         >
@@ -131,19 +115,19 @@ const Results: React.FC<ResultsProps> = ({ filters }) => {
               </TableRow>
             </TableHead>
             <TableBody>
-              {results.map((result, index) => (
-                <TableRow key={`${result.subject}-${index}`}>
+              {results.map((result) => (
+                <TableRow key={result.iri}>
                   <TableCell sx={{ width: '48px' }}>
                     <IconButton
                       size="small"
-                      onClick={() => openLemmaPage(result.subject)}
-                      title={result.subject}
+                      onClick={() => openLemmaPage(result.iri)}
+                      title={result.iri}
                     >
                       <OpenInNew fontSize="small" />
                     </IconButton>
                   </TableCell>
                   <TableCell>
-                    <Typography variant="body2">{result.wrs}</Typography>
+                    <Typography variant="body2">{result.writtenForms}</Typography>
                   </TableCell>
                   <TableCell>
                     <Typography variant="body2">{result.pos}</Typography>

@@ -10,7 +10,7 @@ the order of the file names and then of the rows.
 - **One row per change.**
 - **A merged file is never changed.** To undo or change a correction, add a new file with a new row.
 - **`RELEASES.tsv`** records, for every file, the LiGre release that first contains it. It is written at the
-  release (`scripts/generate_release.py prepare`), never in a pull request.
+  release (`scripts/release.py prepare`), never in a pull request.
 
 Together, the files and `RELEASES.tsv` are the history of every change to LiGre: who changed what, when, why, and
 in which release.

@@ -6,13 +6,11 @@
     "noEmit": true,
     "skipLibCheck": true,
     "useDefineForClassFields": true,
-    /* modules */
     "module": "ESNext",
     "verbatimModuleSyntax": true,
     "resolveJsonModule": true,
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
-    /* type checking */
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true

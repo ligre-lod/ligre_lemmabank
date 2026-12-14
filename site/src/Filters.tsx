@@ -1,15 +1,10 @@
 import { ContentCopy } from '@mui/icons-material';
 import { Box, Button, Divider, Typography } from '@mui/material';
 import type React from 'react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import type { SearchFilters } from './sparql';
-import {
-  generateSparqlQuery,
-  getGenderOptions,
-  getPosOptions,
-} from './sparql';
+import { useEffect, useMemo, useState } from 'react';
 import FilterRegexp from './FilterRegexp';
 import FilterSelect from './FilterSelect';
+import { getGenderOptions, getPosOptions, lemmaSearchQuery, type SearchFilters } from './lemmaSearch';
 
 interface FiltersProps {
   onFiltersChange: (filters: SearchFilters) => void;
@@ -35,15 +30,11 @@ const Filters: React.FC<FiltersProps> = ({ onFiltersChange }) => {
 
   const handleCopySparql = async () => {
     try {
-      await navigator.clipboard.writeText(generateSparqlQuery(filters));
+      await navigator.clipboard.writeText(lemmaSearchQuery(filters));
     } catch (error) {
       console.error('Failed to copy SPARQL query:', error);
     }
   };
-
-  const fetchPosOptions = useCallback(() => getPosOptions(), []);
-
-  const fetchGenderOptions = useCallback(() => getGenderOptions(), []);
 
   return (
     <Box sx={{ p: 3 }}>
@@ -86,14 +77,13 @@ const Filters: React.FC<FiltersProps> = ({ onFiltersChange }) => {
         <FilterSelect
           label="POS"
           value={pos}
-          fetchOptions={fetchPosOptions}
+          fetchOptions={getPosOptions}
           onChange={setPos}
         />
-
         <FilterSelect
           label="Gender"
           value={gender}
-          fetchOptions={fetchGenderOptions}
+          fetchOptions={getGenderOptions}
           onChange={setGender}
         />
       </Box>

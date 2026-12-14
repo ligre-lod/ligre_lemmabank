@@ -23,11 +23,10 @@ import { downloadCsv, query, type SparqlResponse } from './rete';
 
 const SHOWN_ROWS = 500;
 
-// The example queries in queries/, which are also in the .rete file.
-const files = import.meta.webpackContext('../../queries', { regExp: /\.rq$/ });
-const EXAMPLES = files.keys().map((path) => ({
+const queryFiles = import.meta.webpackContext('../../queries', { regExp: /\.rq$/ });
+const EXAMPLES = queryFiles.keys().map((path) => ({
   title: path.replace(/^.*\/\d+_|\.rq$/g, '').replace(/_/g, ' '),
-  text: (files(path) as string).trim(),
+  text: (queryFiles(path) as string).trim(),
 }));
 
 const Sparql: React.FC<{ initialQuery: string }> = ({ initialQuery }) => {

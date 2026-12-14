@@ -9,6 +9,10 @@ minted lemma IRIs under `https://w3id.org/ligre`.
 
 ## [Unreleased]
 
+### Removed
+- The column `lexicons` in the CSV file of the search on the website: it was
+  always empty. The columns are now `lemma`, `pos` and `writtenForms`.
+
 ## [0.10.1] - 2026-12-14
 
 ### Removed

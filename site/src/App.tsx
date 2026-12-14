@@ -9,7 +9,7 @@ import {
 import { ThemeProvider } from '@mui/material/styles';
 import type React from 'react';
 import { useState } from 'react';
-import { sparqlInAddress } from './config';
+import { resourceInAddress, sparqlInAddress } from './config';
 import NavigationLinks from './NavigationLinks';
 import ResourceView from './ResourceView';
 import Search from './Search';
@@ -18,14 +18,11 @@ import ThemeSwitcher from './ThemeSwitcher';
 import { darkTheme, lightTheme } from './theme';
 
 const App: React.FC = () => {
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    return window.matchMedia?.('(prefers-color-scheme: dark)')?.matches;
-  });
+  const [isDarkMode, setIsDarkMode] = useState(
+    () => window.matchMedia?.('(prefers-color-scheme: dark)')?.matches,
+  );
 
-  // ?iri=<IRI> shows a resource (w3id.org sends browsers there), /sparql or ?sparql the query page; otherwise the
-  // search.
-  // The former pages of the resources were at <IRI>.html, and people may have kept those addresses.
-  const resourceIri = new URLSearchParams(window.location.search).get('iri')?.replace(/\.html$/, '');
+  const resourceIri = resourceInAddress();
   const sparql = sparqlInAddress();
 
   const toggleTheme = () => {

@@ -65,6 +65,25 @@ python scripts/build.py site                 # ttl/ -> build/
 cd site && pnpm install && pnpm dev          # the website, on http://localhost:3000/ligre_lemmabank/
 ```
 
+`build/` holds what the website serves next to its pages:
+
+| File | Content |
+|---|---|
+| `ligre.rete` | the whole knowledge base (lemma bank, linksets and corpora) in one file, which the queries read |
+| `void.ttl` | the description of the knowledge base and its datasets |
+| `lemma/{id}.ttl` | one lemma |
+| `corpora/{corpus}/{text}.ttl` | one text of a corpus, with its citation units and tokens |
+
+The website has three pages, all at the same address:
+
+- the search;
+- `?iri={IRI}` shows a resource. w3id.org sends browsers there. An IRI that ends in `.html` also works, because the
+  resource pages used to have such addresses;
+- `?sparql={query}` is the SPARQL page. The [homepage](https://github.com/ligre-lod/ligre-lod.github.io) shows the same
+  page at <https://ligre-lod.github.io/sparql/>, where the query is in `?query=`.
+
+Queries run in a web worker, because `rete-graph` reads the parts of `ligre.rete` with synchronous requests.
+
 The list of lemmas in `data/ligre_lemmas.tsv` was compiled by Colin Swaelens,
 Francesco Mambrini and Marco Passarotti, and is described in Swaelens,
 Mambrini & Passarotti (2026) (see [Citation](#citation)).

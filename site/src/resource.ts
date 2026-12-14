@@ -1,4 +1,4 @@
-import { LIGRE, siteFileUrl } from './config';
+import { LIGRE, siteUrl } from './config';
 import { query, type SparqlTerm } from './rete';
 
 const PREFIXES: [string, string][] = [
@@ -32,21 +32,18 @@ export function compact(iri: string): string {
   return iri;
 }
 
-/** The page of this interface that shows a resource. */
 export function resourcePageUrl(iri: string): string {
-  return siteFileUrl(`?${new URLSearchParams({ iri })}`);
+  return siteUrl(`?${new URLSearchParams({ iri })}`);
 }
 
-/** The Turtle file that describes a LiGre resource: the same files as in the w3id.org redirects. */
 export function turtleUrl(iri: string): string {
   const path = iri.slice(LIGRE.length);
   const lemma = /^data\/id\/lemma\/(\d+)$/.exec(path);
-  if (lemma) return siteFileUrl(`lemma/${lemma[1]}.ttl`);
+  if (lemma) return siteUrl(`lemma/${lemma[1]}.ttl`);
   const text = /^data\/corpora\/([^/]+)\/id\/corpus\/([^/]+)/.exec(path);
-  return siteFileUrl(text ? `corpora/${text[1]}/${text[2]}.ttl` : 'void.ttl');
+  return siteUrl(text ? `corpora/${text[1]}/${text[2]}.ttl` : 'void.ttl');
 }
 
-/** Whether the string can be written as <iri> in a query. */
 export function isQueryableIri(iri: string): boolean {
   return /^[a-z][a-z0-9+.-]*:[^\s<>"{}|^`\\]*$/i.test(iri);
 }
@@ -54,7 +51,6 @@ export function isQueryableIri(iri: string): boolean {
 export interface Statement {
   predicate: string;
   value: SparqlTerm;
-  /** For a blank node value, its own statements. */
   nested: Statement[];
 }
 
@@ -71,23 +67,20 @@ export function lsjUrl(resource: Resource): string | undefined {
   )?.value.value;
 }
 
-// The properties that name a resource, in order of preference.
 const LABEL_PROPERTIES = [RDFS_LABEL, 'http://purl.org/dc/terms/title', 'http://xmlns.com/foaf/0.1/name'];
 
 async function labelsOf(iris: string[]): Promise<Record<string, string>> {
   if (iris.length === 0) return {};
-  const values = iris.map((iri) => `<${iri}>`).join(' ');
+  const resources = iris.map((iri) => `<${iri}>`).join(' ');
   const properties = LABEL_PROPERTIES.map((iri) => `<${iri}>`).join(' ');
-  const data = await query(
-    `SELECT ?resource ?property ?label WHERE {
-  VALUES ?resource { ${values} } VALUES ?property { ${properties} } ?resource ?property ?label
-}`,
-  );
+  const response = await query(`SELECT ?resource ?property ?label WHERE {
+  VALUES ?resource { ${resources} } VALUES ?property { ${properties} } ?resource ?property ?label
+}`);
   const rank = (binding: Record<string, SparqlTerm>) =>
     LABEL_PROPERTIES.indexOf(binding.property.value) * 2 +
     (binding.label['xml:lang'] && binding.label['xml:lang'] !== 'en' ? 1 : 0);
   const best: Record<string, { label: string; rank: number }> = {};
-  for (const binding of data.results.bindings) {
+  for (const binding of response.results.bindings) {
     const current = best[binding.resource.value];
     if (!current || rank(binding) < current.rank) {
       best[binding.resource.value] = { label: binding.label.value, rank: rank(binding) };
@@ -96,44 +89,45 @@ async function labelsOf(iris: string[]): Promise<Record<string, string>> {
   return Object.fromEntries(Object.entries(best).map(([iri, { label }]) => [iri, label]));
 }
 
+function groupStatements(bindings: Record<string, SparqlTerm>[]): Statement[] {
+  const statements = new Map<string, Statement>();
+  for (const { predicate, value, nestedPredicate, nestedValue } of bindings) {
+    const key = `${predicate.value} ${value.type} ${value.value}`;
+    const statement = statements.get(key) ?? { predicate: predicate.value, value, nested: [] };
+    statements.set(key, statement);
+    if (nestedPredicate && nestedValue) {
+      statement.nested.push({ predicate: nestedPredicate.value, value: nestedValue, nested: [] });
+    }
+  }
+  return [...statements.values()];
+}
+
 export async function describe(iri: string): Promise<Resource> {
-  const [outgoingData, incomingData, countData] = await Promise.all([
-    query(`SELECT ?p ?o ?np ?no WHERE {
-  <${iri}> ?p ?o .
-  OPTIONAL { FILTER(isBlank(?o)) ?o ?np ?no }
-} ORDER BY ?p ?o ?np ?no`),
-    query(`SELECT ?s ?p WHERE { ?s ?p <${iri}> } ORDER BY ?p ?s LIMIT ${INCOMING_LIMIT}`),
-    query(`SELECT (COUNT(*) AS ?n) WHERE { ?s ?p <${iri}> }`),
+  const [outgoingResponse, incomingResponse, countResponse] = await Promise.all([
+    query(`SELECT ?predicate ?value ?nestedPredicate ?nestedValue WHERE {
+  <${iri}> ?predicate ?value .
+  OPTIONAL { FILTER(isBlank(?value)) ?value ?nestedPredicate ?nestedValue }
+} ORDER BY ?predicate ?value ?nestedPredicate ?nestedValue`),
+    query(`SELECT ?subject ?predicate WHERE {
+  ?subject ?predicate <${iri}>
+} ORDER BY ?predicate ?subject LIMIT ${INCOMING_LIMIT}`),
+    query(`SELECT (COUNT(*) AS ?count) WHERE { ?subject ?predicate <${iri}> }`),
   ]);
 
-  const outgoing: Statement[] = [];
-  const byNode = new Map<string, Statement>();
-  for (const binding of outgoingData.results.bindings) {
-    const { p, o, np, no } = binding;
-    const key = `${p.value} ${o.type} ${o.value}`;
-    let statement = byNode.get(key);
-    if (!statement) {
-      statement = { predicate: p.value, value: o, nested: [] };
-      byNode.set(key, statement);
-      outgoing.push(statement);
-    }
-    if (np && no) statement.nested.push({ predicate: np.value, value: no, nested: [] });
-  }
-  const incoming = incomingData.results.bindings.map((binding) => ({
-    subject: binding.s.value,
-    predicate: binding.p.value,
+  const outgoing = groupStatements(outgoingResponse.results.bindings);
+  const incoming = incomingResponse.results.bindings.map(({ subject, predicate }) => ({
+    subject: subject.value,
+    predicate: predicate.value,
   }));
-
-  const linked = new Set<string>();
-  for (const statement of outgoing) {
-    if (statement.value.type === 'uri') linked.add(statement.value.value);
-  }
-  for (const { subject } of incoming) linked.add(subject);
-  linked.add(iri);
+  const linkedIris = new Set([
+    iri,
+    ...outgoing.filter(({ value }) => value.type === 'uri').map(({ value }) => value.value),
+    ...incoming.map(({ subject }) => subject),
+  ]);
   return {
     outgoing,
     incoming,
-    incomingCount: Number(countData.results.bindings[0]?.n.value ?? incoming.length),
-    labels: await labelsOf([...linked].filter(isQueryableIri)),
+    incomingCount: Number(countResponse.results.bindings[0]?.count.value ?? incoming.length),
+    labels: await labelsOf([...linkedIris].filter(isQueryableIri)),
   };
 }
