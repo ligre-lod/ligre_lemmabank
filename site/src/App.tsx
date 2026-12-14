@@ -24,7 +24,8 @@ const App: React.FC = () => {
 
   // ?iri=<IRI> shows a resource (w3id.org sends browsers there), /sparql or ?sparql the query page; otherwise the
   // search.
-  const resourceIri = new URLSearchParams(window.location.search).get('iri');
+  // The former pages of the resources were at <IRI>.html, and people may have kept those addresses.
+  const resourceIri = new URLSearchParams(window.location.search).get('iri')?.replace(/\.html$/, '');
   const sparql = sparqlInAddress();
 
   const toggleTheme = () => {

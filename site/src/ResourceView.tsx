@@ -19,13 +19,14 @@ import { LIGRE, siteFileUrl } from './config';
 import type { SparqlTerm } from './rete';
 import {
   compact,
+  dataUrl,
   describe,
+  FORMATS,
   INCOMING_LIMIT,
   isQueryableIri,
   type Resource,
   resourcePageUrl,
   type Statement,
-  turtleUrl,
 } from './resource';
 
 interface ResourceViewProps {
@@ -110,6 +111,11 @@ const ResourceView: React.FC<ResourceViewProps> = ({ iri }) => {
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+      {/* React puts these in the head of the page: they tell programs where the same data is in each format. */}
+      {iri.startsWith(LIGRE) &&
+        FORMATS.map(({ extension, type }) => (
+          <link key={extension} rel="alternate" type={type} href={dataUrl(iri, extension)} />
+        ))}
       <Link href={siteFileUrl('')} sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
         <ArrowBack fontSize="small" /> Search
       </Link>
@@ -119,11 +125,12 @@ const ResourceView: React.FC<ResourceViewProps> = ({ iri }) => {
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ wordBreak: 'break-all', mb: 2 }}>
           {iri}
-          {iri.startsWith(LIGRE) && (
-            <Link href={turtleUrl(iri)} sx={{ ml: 1.5 }}>
-              Turtle
-            </Link>
-          )}
+          {iri.startsWith(LIGRE) &&
+            FORMATS.map(({ label, extension }) => (
+              <Link key={extension} href={dataUrl(iri, extension)} sx={{ ml: 1.5 }}>
+                {label}
+              </Link>
+            ))}
         </Typography>
         <Divider sx={{ mb: 2 }} />
         {error ? (
