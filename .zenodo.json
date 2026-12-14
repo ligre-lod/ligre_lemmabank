@@ -48,11 +48,6 @@
       "relation": "hasMetadata"
     },
     {
-      "identifier": "https://ligre.ugent.be/sparql",
-      "relation": "isSourceOf",
-      "resource_type": "other"
-    },
-    {
       "identifier": "https://github.com/ligre-lod/ligre_lemmabank",
       "relation": "isSupplementTo",
       "resource_type": "software"

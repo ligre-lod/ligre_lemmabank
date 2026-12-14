@@ -22,7 +22,6 @@ The design and rationale behind the resource are described in the paper
 | Dataset IRI | <https://w3id.org/ligre/data/id/lemma/LemmaBank> |
 | Lemma IRIs | `https://w3id.org/ligre/data/id/lemma/{id}`, e.g. <https://w3id.org/ligre/data/id/lemma/15308> |
 | Search and SPARQL | <https://ligre-lod.github.io/ligre_lemmabank/> |
-| SPARQL endpoint | <https://ligre.ugent.be/sparql>, for programs and federated queries |
 | Data dump | [`ttl/ligre_lemmabank.ttl`](ttl/ligre_lemmabank.ttl) (Turtle) |
 | Rete file | <https://ligre-lod.github.io/ligre_lemmabank/ligre.rete>: the whole knowledge base of the latest release in one file (see [Querying LiGre](#querying-ligre)) |
 | VoID/DCAT description | [`ttl/lemmabank_void.ttl`](ttl/lemmabank_void.ttl); whole knowledge base: <https://ligre-lod.github.io/.well-known/void> |
