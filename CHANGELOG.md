@@ -9,6 +9,21 @@ minted lemma IRIs under `https://w3id.org/ligre`.
 
 ## [Unreleased]
 
+### Added
+- 80 corrections from the review of a sample of Wikidata lexemes that LiGre
+  could not link (`data/corrections/2026-12-15_wikidata-review.tsv`):
+  - 23 spellings become written representations of an existing lemma:
+    older Attic ξυν- for συν- (ξυγγράφω), Ionic, Doric and Epic spellings
+    (κληΐς, νεότας, ἄεθλος), a diaeresis (ἀγαθοποιΐα), and the lowercase form
+    of a lemma that LSJ capitalises (βακχεία, μάγος).
+  - 14 lemmas are added as lemma variants of an existing lemma: other lemma
+    forms of 3 verbs (ὀμνύω next to ὄμνυμι), 10 nouns that are the substantive
+    use of an adjective (ποτόν, ἔντομον), and the adjective μάγος.
+  - 29 lemmas that were missing (δέκα, ποσός, κοχλίας, γλωχίς).
+- *Which action to use* in `data/corrections/README.md`: how LiGre models
+  spelling variants, alternative lemmas, pronominal adjectives, accents and
+  capitals, following LiLa.
+
 ### Removed
 - The column `lexicons` in the CSV file of the search on the website: it was
   always empty. The columns are now `lemma`, `pos` and `writtenForms`.
