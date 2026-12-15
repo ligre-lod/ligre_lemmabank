@@ -61,6 +61,34 @@ The definitions of written representations and lemma variants follow Swaelens, M
 
 Ids are never reused and IRIs never disappear.
 
+## Which action to use
+
+These decisions follow LiLa wherever Latin has the same case; the Latin examples are lemmas of the LiLa Lemma Bank.
+
+| Case | Action | Example | LiLa |
+|---|---|---|---|
+| A spelling that differs only in orthography, with the same inflection: dialectal or older spellings, ξυν- for συν-, Ionic -η for -α, a diaeresis | `add-wr` | συγγράφω + ξυγγράφω; ἀφραδία + ἀφραδίη; κλείς + κληΐς; ἀγαθοποιία + ἀγαθοποιΐα | *ceterus* + *caeterus*, *quantus* + *quamtus* |
+| Different inflected forms of the same word that resources use as lemma | `add` + `add-variant` | ὄμνυμι, ὀμνύω; ἀσφαλίζω, ἀσφαλίζομαι | |
+| The same word as an adjective and as a noun (LSJ gives the substantive use, e.g. ὕπατος, ὁ) | `add` + `add-variant` | ὕπατος (`NOUN`) and ὕπατος (`ADJ`) | *leporarius*, noun and adjective |
+| Pronominal adjectives (interrogative, indefinite, demonstrative, relative quantity and quality) | one lemma, `DET`; no second lemma as `ADJ` for a resource that calls them adjectives | πόσος, ποῖος, ὅσος, τοσοῦτος | *quantus*, *qualis*, *tantus* are determiners |
+| Two words that differ in their accent | two lemmas, never a written representation | πόσος (*how much?*) and ποσός (*of some quantity*) | |
+| The same lemma with and without a capital (LSJ capitalises many words derived from names) | `add-wr` | Βακχεία + βακχεία (*revelry*); Μάγος + μάγος (*Magian, wizard*) | lemmas are lowercase |
+| A capitalised and a lowercase word of different parts of speech | two lemmas, as `add` + `add-variant` when one is the substantive use of the other | Φασιανός (`ADJ`, *Phasian*) and φασιανός (`NOUN`, *pheasant*) | *phasianus*, adjective and noun |
+| A capitalised and a lowercase word with a different inflection or meaning | two lemmas, never a written representation | Δελφίς, -ίδος (*Delphian*, fem. of Δελφός) and δελφίς, -ῖνος (*dolphin*) | |
+
+**Capitals never decide whether two forms are one lemma:** the part of speech and the inflection do (check the
+genitive and the gender in LSJ). LiGre keeps the capitals of LSJ in its written forms, where LiLa writes every lemma
+in lowercase, but like LiLa it separates a name from a common noun by its part of speech: once names are added, a
+name is a `PROPN` lemma next to the `NOUN` with the same letters (Αἰδώς and αἰδώς, Χριστός and χριστός, as LiLa has
+*christus* as a proper noun and as an adjective). Names of peoples (Μάγος as *Magian*, Βαστάρναι) are `NOUN`, as
+Universal Dependencies treats words for nationalities and as LiLa has *graecus* and *romanus* as nouns. A people known
+by its plural has the plural as lemma (LiLa: *bastarnae*, *garamantes*); where the singular is used as well, the
+singular and the plural are lemma variants (LiLa: *persa* and *persae*, *suebus* and *suebi*).
+
+Proper names (persons, places, peoples) are not added one by one when a linked resource lacks them: they are to be
+added systematically, from one source, as `PROPN` (see the gender rule above), as LiLa has its proper nouns.
+Participles used as lemmas (ἐρώμενος) are not yet modelled: `lila:Hypolemma` is not used in LiGre so far.
+
 ## Example
 
 ```
