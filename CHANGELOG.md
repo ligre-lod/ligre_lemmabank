@@ -9,6 +9,8 @@ minted lemma IRIs under `https://w3id.org/ligre`.
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-15
+
 ### Added
 - 80 corrections from the review of a sample of Wikidata lexemes that LiGre
   could not link (`data/corrections/2026-12-15_wikidata-review.tsv`):
@@ -323,7 +325,8 @@ listed in the README.
   representations, `ligre_lu`, and the `lemma` columns `infl_cat`, `p` and
   `grad`). Existing databases keep working; the tables can be dropped.
 
-[Unreleased]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.10.1...HEAD
+[Unreleased]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.10.1...v0.11.0
 [0.10.1]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.9.1...v0.10.0
 [0.9.1]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.9.0...v0.9.1
