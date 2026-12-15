@@ -279,6 +279,7 @@ release from the Zenodo record:
 | Version | DOI                                       |
 |---|-------------------------------------------|
 | All versions (concept DOI) | <https://doi.org/10.5281/zenodo.24085996> |
+| 0.11.0 | <https://doi.org/10.5281/zenodo.25247457> |
 | 0.10.1 | <https://doi.org/10.5281/zenodo.25193493> |
 | 0.10.0 | <https://doi.org/10.5281/zenodo.25186143> |
 | 0.9.1 | <https://doi.org/10.5281/zenodo.25095143> |
