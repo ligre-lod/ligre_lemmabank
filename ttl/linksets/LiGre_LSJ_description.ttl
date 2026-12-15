@@ -13,18 +13,18 @@
     dcterms:publisher <https://ror.org/00cv9y106> ;
     dcterms:source <https://github.com/helmadik/LSJLogeion> ;
     dcterms:title "LiGre–LSJ links"@en ;
-    void:dataDump <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.10.1/ttl/linksets/LiGre_LSJ.ttl> ;
-    void:distinctObjects 99897 ;
-    void:distinctSubjects 100282 ;
+    void:dataDump <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.11.0/ttl/linksets/LiGre_LSJ.ttl> ;
+    void:distinctObjects 99917 ;
+    void:distinctSubjects 100302 ;
     void:linkPredicate rdfs:seeAlso ;
     void:objectsTarget <https://logeion.uchicago.edu/> ;
     void:subjectsTarget <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    void:triples 100282 ;
+    void:triples 100302 ;
     dcat:distribution [ a dcat:Distribution ;
             dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
             dcterms:title "Links in Turtle"@en ;
-            dcat:downloadURL <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.10.1/ttl/linksets/LiGre_LSJ.ttl> ;
+            dcat:downloadURL <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.11.0/ttl/linksets/LiGre_LSJ.ttl> ;
             dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> ] ;
     dcat:landingPage <https://github.com/ligre-lod/ligre_lemmabank> ;
-    dcat:version "0.10.1" .
+    dcat:version "0.11.0" .
 

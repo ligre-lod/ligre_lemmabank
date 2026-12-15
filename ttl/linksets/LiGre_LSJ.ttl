@@ -816,11 +816,51 @@
 
 <https://w3id.org/ligre/data/id/lemma/10050> rdfs:seeAlso <https://logeion.uchicago.edu/ἀπαυτομολέω> .
 
+<https://w3id.org/ligre/data/id/lemma/100508> rdfs:seeAlso <https://logeion.uchicago.edu/δέκα> .
+
+<https://w3id.org/ligre/data/id/lemma/100509> rdfs:seeAlso <https://logeion.uchicago.edu/κτίδεος> .
+
 <https://w3id.org/ligre/data/id/lemma/10051> rdfs:seeAlso <https://logeion.uchicago.edu/ἄπαυτος> .
+
+<https://w3id.org/ligre/data/id/lemma/100511> rdfs:seeAlso <https://logeion.uchicago.edu/χνόη> .
+
+<https://w3id.org/ligre/data/id/lemma/100512> rdfs:seeAlso <https://logeion.uchicago.edu/ἐγρεκύδοιμος> .
+
+<https://w3id.org/ligre/data/id/lemma/100515> rdfs:seeAlso <https://logeion.uchicago.edu/σκυτοτόμος> .
+
+<https://w3id.org/ligre/data/id/lemma/100516> rdfs:seeAlso <https://logeion.uchicago.edu/πέλλυτρα> .
+
+<https://w3id.org/ligre/data/id/lemma/100518> rdfs:seeAlso <https://logeion.uchicago.edu/κοχλίας> .
 
 <https://w3id.org/ligre/data/id/lemma/10052> rdfs:seeAlso <https://logeion.uchicago.edu/ἀπαυχενίζω> .
 
+<https://w3id.org/ligre/data/id/lemma/100520> rdfs:seeAlso <https://logeion.uchicago.edu/τραύξανα> .
+
+<https://w3id.org/ligre/data/id/lemma/100521> rdfs:seeAlso <https://logeion.uchicago.edu/ἄλιξ> .
+
+<https://w3id.org/ligre/data/id/lemma/100522> rdfs:seeAlso <https://logeion.uchicago.edu/κρέμβαλα> .
+
+<https://w3id.org/ligre/data/id/lemma/100523> rdfs:seeAlso <https://logeion.uchicago.edu/δαΐζω> .
+
+<https://w3id.org/ligre/data/id/lemma/100524> rdfs:seeAlso <https://logeion.uchicago.edu/μέλπηθρα> .
+
+<https://w3id.org/ligre/data/id/lemma/100525> rdfs:seeAlso <https://logeion.uchicago.edu/ἠθμός> .
+
+<https://w3id.org/ligre/data/id/lemma/100526> rdfs:seeAlso <https://logeion.uchicago.edu/μόρρια> .
+
+<https://w3id.org/ligre/data/id/lemma/100527> rdfs:seeAlso <https://logeion.uchicago.edu/πίνινος> .
+
+<https://w3id.org/ligre/data/id/lemma/100529> rdfs:seeAlso <https://logeion.uchicago.edu/ἀρτίαλα> .
+
 <https://w3id.org/ligre/data/id/lemma/10053> rdfs:seeAlso <https://logeion.uchicago.edu/ἀπαφίνιον> .
+
+<https://w3id.org/ligre/data/id/lemma/100530> rdfs:seeAlso <https://logeion.uchicago.edu/δίπολις> .
+
+<https://w3id.org/ligre/data/id/lemma/100531> rdfs:seeAlso <https://logeion.uchicago.edu/τρίβραχυς> .
+
+<https://w3id.org/ligre/data/id/lemma/100533> rdfs:seeAlso <https://logeion.uchicago.edu/ῥοδόπηχυς> .
+
+<https://w3id.org/ligre/data/id/lemma/100534> rdfs:seeAlso <https://logeion.uchicago.edu/ὀξυόεις> .
 
 <https://w3id.org/ligre/data/id/lemma/10054> rdfs:seeAlso <https://logeion.uchicago.edu/ἀπαφίσκω> .
 

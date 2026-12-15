@@ -1676,11 +1676,96 @@
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "ἀπαυτομολέω"@grc .
 
+<https://w3id.org/ligre/data/id/lemma/100507> a lila:Lemma ;
+    rdfs:label "ποσός" ;
+    lila:hasPOS lila:determiner ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "ποσός"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100508> a lila:Lemma ;
+    rdfs:label "δέκα" ;
+    lila:hasPOS lila:numeral ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "δέκα"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100509> a lila:Lemma ;
+    rdfs:label "κτίδεος" ;
+    lila:hasPOS lila:adjective ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "κτίδεος"@grc .
+
 <https://w3id.org/ligre/data/id/lemma/10051> a lila:Lemma ;
     rdfs:label "ἄπαυτος" ;
     lila:hasPOS lila:adjective ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "ἄπαυτος"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100510> a lila:Lemma ;
+    rdfs:label "ἐρώμενος" ;
+    lila:hasGender lila:masculine ;
+    lila:hasPOS lila:noun ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "ἐρώμενος"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100511> a lila:Lemma ;
+    rdfs:label "χνόη" ;
+    lila:hasGender lila:feminine ;
+    lila:hasPOS lila:noun ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "χνόη"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100512> a lila:Lemma ;
+    rdfs:label "ἐγρεκύδοιμος" ;
+    lila:hasPOS lila:adjective ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "ἐγρεκύδοιμος"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100513> a lila:Lemma ;
+    rdfs:label "γλωχίς" ;
+    lila:hasGender lila:feminine ;
+    lila:hasPOS lila:noun ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "γλωχίς"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100514> a lila:Lemma ;
+    rdfs:label "ῥωμαΐζω" ;
+    lila:hasPOS lila:verb ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "ῥωμαΐζω"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100515> a lila:Lemma ;
+    rdfs:label "σκυτοτόμος" ;
+    lila:hasGender lila:masculine ;
+    lila:hasPOS lila:noun ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "σκυτοτόμος"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100516> a lila:Lemma ;
+    rdfs:label "πέλλυτρα" ;
+    lila:hasGender lila:neuter ;
+    lila:hasPOS lila:noun ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "πέλλυτρα"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100517> a lila:Lemma ;
+    rdfs:label "δελφίνιον" ;
+    lila:hasGender lila:neuter ;
+    lila:hasPOS lila:noun ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "δελφίνιον"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100518> a lila:Lemma ;
+    rdfs:label "κοχλίας" ;
+    lila:hasGender lila:masculine ;
+    lila:hasPOS lila:noun ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "κοχλίας"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100519> a lila:Lemma ;
+    rdfs:label "ἀβαδής" ;
+    lila:hasPOS lila:adjective ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "ἀβαδής"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/10052> a lila:Lemma ;
     rdfs:label "ἀπαυχενίζω" ;
@@ -1688,12 +1773,116 @@
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "ἀπαυχενίζω"@grc .
 
+<https://w3id.org/ligre/data/id/lemma/100520> a lila:Lemma ;
+    rdfs:label "τραύξανα" ;
+    lila:hasGender lila:neuter ;
+    lila:hasPOS lila:noun ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "τραύξανα"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100521> a lila:Lemma ;
+    rdfs:label "ἄλιξ" ;
+    lila:hasGender lila:masculine ;
+    lila:hasPOS lila:noun ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "ἄλιξ"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100522> a lila:Lemma ;
+    rdfs:label "κρέμβαλα" ;
+    lila:hasGender lila:neuter ;
+    lila:hasPOS lila:noun ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "κρέμβαλα"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100523> a lila:Lemma ;
+    rdfs:label "δαΐζω" ;
+    lila:hasPOS lila:verb ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "δαΐζω"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100524> a lila:Lemma ;
+    rdfs:label "μέλπηθρα" ;
+    lila:hasGender lila:neuter ;
+    lila:hasPOS lila:noun ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "μέλπηθρα"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100525> a lila:Lemma ;
+    rdfs:label "ἠθμός" ;
+    lila:hasGender lila:masculine ;
+    lila:hasPOS lila:noun ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "ἠθμός"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100526> a lila:Lemma ;
+    rdfs:label "μόρρια" ;
+    lila:hasGender lila:neuter ;
+    lila:hasPOS lila:noun ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "μόρρια"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100527> a lila:Lemma ;
+    rdfs:label "πίνινος" ;
+    lila:hasPOS lila:adjective ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "πίνινος"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100528> a lila:Lemma ;
+    rdfs:label "δοῦμος" ;
+    lila:hasGender lila:masculine ;
+    lila:hasPOS lila:noun ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "δοῦμος"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100529> a lila:Lemma ;
+    rdfs:label "ἀρτίαλα" ;
+    lila:hasGender lila:neuter ;
+    lila:hasPOS lila:noun ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "ἀρτίαλα"@grc .
+
 <https://w3id.org/ligre/data/id/lemma/10053> a lila:Lemma ;
     rdfs:label "ἀπαφίνιον" ;
     lila:hasGender lila:neuter ;
     lila:hasPOS lila:noun ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "ἀπαφίνιον"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100530> a lila:Lemma ;
+    rdfs:label "δίπολις" ;
+    lila:hasPOS lila:adjective ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "δίπολις"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100531> a lila:Lemma ;
+    rdfs:label "τρίβραχυς" ;
+    lila:hasPOS lila:adjective ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "τρίβραχυς"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100532> a lila:Lemma ;
+    rdfs:label "κατηχητικός" ;
+    lila:hasPOS lila:adjective ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "κατηχητικός"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100533> a lila:Lemma ;
+    rdfs:label "ῥοδόπηχυς" ;
+    lila:hasPOS lila:adjective ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "ῥοδόπηχυς"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100534> a lila:Lemma ;
+    rdfs:label "ὀξυόεις" ;
+    lila:hasPOS lila:adjective ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "ὀξυόεις"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100535> a lila:Lemma ;
+    rdfs:label "τρύγινος" ;
+    lila:hasPOS lila:adjective ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "τρύγινος"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/10054> a lila:Lemma ;
     rdfs:label "ἀπαφίσκω" ;
@@ -26941,12 +27130,6 @@
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "ἀρυτός"@grc .
 
-<https://w3id.org/ligre/data/id/lemma/13656> a lila:Lemma ;
-    rdfs:label "ἀρύω" ;
-    lila:hasPOS lila:verb ;
-    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "ἀρύω"@grc .
-
 <https://w3id.org/ligre/data/id/lemma/13657> a lila:Lemma ;
     rdfs:label "ἀρχάγγελος" ;
     lila:hasPOS lila:adjective ;
@@ -26969,7 +27152,8 @@
     rdfs:label "ἀείμνηστος" ;
     lila:hasPOS lila:adjective ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "ἀείμνηστος"@grc .
+    ontolex:writtenRep "αἰείμνηστος"@grc,
+        "ἀείμνηστος"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/13660> a lila:Lemma ;
     rdfs:label "ἀρχαιογονία" ;
@@ -42808,7 +42992,8 @@
     lila:hasGender lila:feminine ;
     lila:hasPOS lila:noun ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "ἀφραδία"@grc .
+    ontolex:writtenRep "ἀφραδία"@grc,
+        "ἀφραδίη"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/15901> a lila:Lemma ;
     rdfs:label "ἀφράδμων" ;
@@ -46650,7 +46835,8 @@
     lila:hasGender lila:feminine ;
     lila:hasPOS lila:noun ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "Βακχεία"@grc .
+    ontolex:writtenRep "Βακχεία"@grc,
+        "βακχεία"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/16447> a lila:Lemma ;
     rdfs:label "Βακχειακός" ;
@@ -47309,7 +47495,8 @@
     lila:hasGender lila:masculine ;
     lila:hasPOS lila:noun ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "βαλός"@grc .
+    ontolex:writtenRep "βαλός"@grc,
+        "βηλός"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/16537> a lila:Lemma ;
     rdfs:label "βαλσαμέλαιον" ;
@@ -50349,7 +50536,8 @@
     lila:hasGender lila:masculine ;
     lila:hasPOS lila:noun ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "ἆθλος"@grc .
+    ontolex:writtenRep "ἄεθλος"@grc,
+        "ἆθλος"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/16960> a lila:Lemma ;
     rdfs:label "βηλόθυρον" ;
@@ -61984,7 +62172,8 @@
     lila:hasGender lila:feminine ;
     lila:hasPOS lila:noun ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "γέννησις"@grc .
+    ontolex:writtenRep "γέννασις"@grc,
+        "γέννησις"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/18568> a lila:Lemma ;
     rdfs:label "γεννήτειρα" ;
@@ -65833,7 +66022,8 @@
     lila:hasGender lila:feminine ;
     lila:hasPOS lila:noun ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "ἀγαθοποιία"@grc .
+    ontolex:writtenRep "ἀγαθοποιΐα"@grc,
+        "ἀγαθοποιία"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/1910> a lila:Lemma ;
     rdfs:label "αἰθαλόεις" ;
@@ -72666,7 +72856,8 @@
     lila:hasGender lila:feminine ;
     lila:hasPOS lila:noun ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "δειρή"@grc .
+    ontolex:writtenRep "δέρη"@grc,
+        "δειρή"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/20047> a lila:Lemma ;
     rdfs:label "δειρητής" ;
@@ -109351,12 +109542,6 @@
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "δωδεκάδωρος"@grc .
 
-<https://w3id.org/ligre/data/id/lemma/25273> a lila:Lemma ;
-    rdfs:label "δωδεκάεδρος" ;
-    lila:hasPOS lila:adjective ;
-    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "δωδεκάεδρος"@grc .
-
 <https://w3id.org/ligre/data/id/lemma/25274> a lila:Lemma ;
     rdfs:label "δωδεκαετηρίς" ;
     lila:hasGender lila:feminine ;
@@ -113054,12 +113239,6 @@
     lila:hasPOS lila:verb ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "ἐγκοιλαίνω"@grc .
-
-<https://w3id.org/ligre/data/id/lemma/25808> a lila:Lemma ;
-    rdfs:label "ἐγκοίλιος" ;
-    lila:hasPOS lila:adjective ;
-    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "ἐγκοίλιος"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/25809> a lila:Lemma ;
     rdfs:label "ἔγκοιλος" ;
@@ -148835,12 +149014,6 @@
     lila:hasPOS lila:noun ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "ἐντομίς"@grc .
-
-<https://w3id.org/ligre/data/id/lemma/30921> a lila:Lemma ;
-    rdfs:label "ἔντομος" ;
-    lila:hasPOS lila:adjective ;
-    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "ἔντομος"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/30922> a lila:Lemma ;
     rdfs:label "ἐντονία" ;
@@ -191322,12 +191495,6 @@
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "ἐτυμολογικός"@grc .
 
-<https://w3id.org/ligre/data/id/lemma/36979> a lila:Lemma ;
-    rdfs:label "ἔτυμος" ;
-    lila:hasPOS lila:adjective ;
-    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "ἔτυμος"@grc .
-
 <https://w3id.org/ligre/data/id/lemma/3698> a lila:Lemma ;
     rdfs:label "ἀλληλοκληρονομία" ;
     lila:hasGender lila:feminine ;
@@ -196219,12 +196386,6 @@
     lila:hasPOS lila:adjective ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "εὔθυρσος"@grc .
-
-<https://w3id.org/ligre/data/id/lemma/37686> a lila:Lemma ;
-    rdfs:label "εὐθύς" ;
-    lila:hasPOS lila:adjective ;
-    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "εὐθύς"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/37687> a lila:Lemma ;
     rdfs:label "εὐθυσία" ;
@@ -278554,7 +278715,8 @@
     lila:hasGender lila:feminine ;
     lila:hasPOS lila:noun ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "κλείς"@grc .
+    ontolex:writtenRep "κλείς"@grc,
+        "κληΐς"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/49251> a lila:Lemma ;
     rdfs:label "κλεισία" ;
@@ -318420,13 +318582,6 @@
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "Μαγνήτινος"@grc .
 
-<https://w3id.org/ligre/data/id/lemma/54782> a lila:Lemma ;
-    rdfs:label "Μάγος" ;
-    lila:hasGender lila:masculine ;
-    lila:hasPOS lila:noun ;
-    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "Μάγος"@grc .
-
 <https://w3id.org/ligre/data/id/lemma/54783> a lila:Lemma ;
     rdfs:label "μαγύδαρις" ;
     lila:hasGender lila:feminine ;
@@ -346664,7 +346819,8 @@
     lila:hasGender lila:feminine ;
     lila:hasPOS lila:noun ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "μυῖα"@grc .
+    ontolex:writtenRep "μυῖα"@grc,
+        "μῦα"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/58749> a lila:Lemma ;
     rdfs:label "μυίαγρος" ;
@@ -354822,7 +354978,8 @@
     lila:hasGender lila:feminine ;
     lila:hasPOS lila:noun ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "νεότης"@grc .
+    ontolex:writtenRep "νεότας"@grc,
+        "νεότης"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/59891> a lila:Lemma ;
     rdfs:label "νεοτήσιος" ;
@@ -360601,12 +360758,6 @@
     lila:hasPOS lila:adjective ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "νυχθημερινός"@grc .
-
-<https://w3id.org/ligre/data/id/lemma/60703> a lila:Lemma ;
-    rdfs:label "νυχθήμερος" ;
-    lila:hasPOS lila:adjective ;
-    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "νυχθήμερος"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/60704> a lila:Lemma ;
     rdfs:label "νύχιος" ;
@@ -373843,12 +373994,6 @@
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "ὀμμάτωσις"@grc .
 
-<https://w3id.org/ligre/data/id/lemma/62554> a lila:Lemma ;
-    rdfs:label "ὄμνυμι" ;
-    lila:hasPOS lila:verb ;
-    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "ὄμνυμι"@grc .
-
 <https://w3id.org/ligre/data/id/lemma/62555> a lila:Lemma ;
     rdfs:label "ὁμόβιος" ;
     lila:hasPOS lila:adjective ;
@@ -377530,12 +377675,6 @@
     lila:hasPOS lila:adverb ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "ὀνομαστί"@grc .
-
-<https://w3id.org/ligre/data/id/lemma/63079> a lila:Lemma ;
-    rdfs:label "ὀνομαστικός" ;
-    lila:hasPOS lila:adjective ;
-    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "ὀνομαστικός"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/6308> a lila:Lemma ;
     rdfs:label "ἀνάσπασις" ;
@@ -430957,12 +431096,6 @@
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "πετάω"@grc .
 
-<https://w3id.org/ligre/data/id/lemma/70626> a lila:Lemma ;
-    rdfs:label "πετεινός" ;
-    lila:hasPOS lila:adjective ;
-    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "πετεινός"@grc .
-
 <https://w3id.org/ligre/data/id/lemma/70627> a lila:Lemma ;
     rdfs:label "πετευρίζομαι" ;
     lila:hasPOS lila:verb ;
@@ -451784,12 +451917,6 @@
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "ποτοπτάζω"@grc .
 
-<https://w3id.org/ligre/data/id/lemma/73575> a lila:Lemma ;
-    rdfs:label "ποτός" ;
-    lila:hasPOS lila:adjective ;
-    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "ποτός"@grc .
-
 <https://w3id.org/ligre/data/id/lemma/73576> a lila:Lemma ;
     rdfs:label "πότος" ;
     lila:hasGender lila:masculine ;
@@ -452291,7 +452418,8 @@
     rdfs:label "πρανής" ;
     lila:hasPOS lila:adjective ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "πρανής"@grc .
+    ontolex:writtenRep "πρανής"@grc,
+        "πρηνής"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/73645> a lila:Lemma ;
     rdfs:label "πρανίζω" ;
@@ -522700,7 +522828,8 @@
     rdfs:label "συγγενής" ;
     lila:hasPOS lila:adjective ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "συγγενής"@grc .
+    ontolex:writtenRep "ξυγγενής"@grc,
+        "συγγενής"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/83568> a lila:Lemma ;
     rdfs:label "συγγένησις" ;
@@ -523018,7 +523147,8 @@
     rdfs:label "συγγράφω" ;
     lila:hasPOS lila:verb ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "συγγράφω"@grc .
+    ontolex:writtenRep "ξυγγράφω"@grc,
+        "συγγράφω"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/83611> a lila:Lemma ;
     rdfs:label "συγγυμνάζω" ;
@@ -528137,7 +528267,8 @@
     rdfs:label "σύμμαχος" ;
     lila:hasPOS lila:adjective ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "σύμμαχος"@grc .
+    ontolex:writtenRep "ξύμμαχος"@grc,
+        "σύμμαχος"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/84343> a lila:Lemma ;
     rdfs:label "συμμεθαρμόζομαι" ;
@@ -540834,7 +540965,8 @@
     rdfs:label "συνεπιτίθημι" ;
     lila:hasPOS lila:verb ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "συνεπιτίθημι"@grc .
+    ontolex:writtenRep "ξυνεπιτίθημι"@grc,
+        "συνεπιτίθημι"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/86193> a lila:Lemma ;
     rdfs:label "συνεπιτιμάω" ;
@@ -543756,7 +543888,8 @@
     rdfs:label "συνοικίζω" ;
     lila:hasPOS lila:verb ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "συνοικίζω"@grc .
+    ontolex:writtenRep "ξυνοικίζω"@grc,
+        "συνοικίζω"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/86612> a lila:Lemma ;
     rdfs:label "συνοικισία" ;
@@ -545264,7 +545397,8 @@
     rdfs:label "συντίθημι" ;
     lila:hasPOS lila:verb ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "συντίθημι"@grc .
+    ontolex:writtenRep "ξυντίθημι"@grc,
+        "συντίθημι"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/86829> a lila:Lemma ;
     rdfs:label "συντίκτω" ;
@@ -558268,7 +558402,8 @@
     lila:hasGender lila:feminine ;
     lila:hasPOS lila:noun ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "τέρμινθος"@grc .
+    ontolex:writtenRep "τέρμινθος"@grc,
+        "τερέβινθος"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/8864> a lila:Lemma ;
     rdfs:label "ἀντιπεπόνθησις" ;
@@ -567150,7 +567285,8 @@
     rdfs:label "τριακονταέτης" ;
     lila:hasPOS lila:adjective ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "τριακονταέτης"@grc .
+    ontolex:writtenRep "τριακονταέτης"@grc,
+        "τριακοντούτης"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/89882> a lila:Lemma ;
     rdfs:label "τριακονταετία" ;
@@ -573317,7 +573453,8 @@
     lila:hasGender lila:feminine ;
     lila:hasPOS lila:noun ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "Τρῳάς"@grc .
+    ontolex:writtenRep "Τρωάς"@grc,
+        "Τρῳάς"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/90752> a lila:Lemma ;
     rdfs:label "τρώγλη" ;
@@ -601999,12 +602136,6 @@
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "φάσηλος"@grc .
 
-<https://w3id.org/ligre/data/id/lemma/94836> a lila:Lemma ;
-    rdfs:label "Φασιανός" ;
-    lila:hasPOS lila:adjective ;
-    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "Φασιανός"@grc .
-
 <https://w3id.org/ligre/data/id/lemma/94837> a lila:Lemma ;
     rdfs:label "φάσιμος" ;
     lila:hasPOS lila:adjective ;
@@ -617528,12 +617659,6 @@
     lila:hasPOS lila:noun ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "χάβος"@grc .
-
-<https://w3id.org/ligre/data/id/lemma/97011> a lila:Lemma ;
-    rdfs:label "χάζω" ;
-    lila:hasPOS lila:verb ;
-    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "χάζω"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/97012> a lila:Lemma ;
     rdfs:label "χαίνω" ;
@@ -640651,7 +640776,8 @@
     lila:hasPOS lila:adjective ;
     lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/12862> ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
-    ontolex:writtenRep "ἀργύρεος"@grc .
+    ontolex:writtenRep "ἀργυροῦς"@grc,
+        "ἀργύρεος"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/100422> a lila:Lemma ;
     rdfs:label "ἀρρενωπός" ;
@@ -641150,6 +641276,114 @@
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "ῥακτός"@grc .
 
+<https://w3id.org/ligre/data/id/lemma/100493> a lila:Lemma ;
+    rdfs:label "ὀμνύω" ;
+    lila:hasPOS lila:verb ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/62554> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "ὀμνύω"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100494> a lila:Lemma ;
+    rdfs:label "ἀρύτω" ;
+    lila:hasPOS lila:verb ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/13656> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "ἀρύτω"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100495> a lila:Lemma ;
+    rdfs:label "χάζομαι" ;
+    lila:hasPOS lila:verb ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/97011> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "χάζομαι"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100496> a lila:Lemma ;
+    rdfs:label "μάγος" ;
+    lila:hasPOS lila:adjective ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/54782> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "μάγος"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100497> a lila:Lemma ;
+    rdfs:label "φασιανός" ;
+    lila:hasGender lila:masculine ;
+    lila:hasPOS lila:noun ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/94836> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "φασιανός"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100498> a lila:Lemma ;
+    rdfs:label "ποτόν" ;
+    lila:hasGender lila:neuter ;
+    lila:hasPOS lila:noun ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/73575> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "ποτόν"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100499> a lila:Lemma ;
+    rdfs:label "ἔτυμον" ;
+    lila:hasGender lila:neuter ;
+    lila:hasPOS lila:noun ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/36979> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "ἔτυμον"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100500> a lila:Lemma ;
+    rdfs:label "ἔντομον" ;
+    lila:hasGender lila:neuter ;
+    lila:hasPOS lila:noun ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/30921> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "ἔντομον"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100501> a lila:Lemma ;
+    rdfs:label "ὀνομαστικόν" ;
+    lila:hasGender lila:neuter ;
+    lila:hasPOS lila:noun ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/63079> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "ὀνομαστικόν"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100502> a lila:Lemma ;
+    rdfs:label "νυχθήμερον" ;
+    lila:hasGender lila:neuter ;
+    lila:hasPOS lila:noun ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/60703> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "νυχθήμερον"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100503> a lila:Lemma ;
+    rdfs:label "πετεινόν" ;
+    lila:hasGender lila:neuter ;
+    lila:hasPOS lila:noun ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/70626> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "πετεινόν"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100504> a lila:Lemma ;
+    rdfs:label "δωδεκάεδρον" ;
+    lila:hasGender lila:neuter ;
+    lila:hasPOS lila:noun ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/25273> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "δωδεκάεδρον"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100505> a lila:Lemma ;
+    rdfs:label "εὐθεῖα" ;
+    lila:hasGender lila:feminine ;
+    lila:hasPOS lila:noun ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/37686> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "εὐθεῖα"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100506> a lila:Lemma ;
+    rdfs:label "ἐγκοίλια" ;
+    lila:hasGender lila:neuter ;
+    lila:hasPOS lila:noun ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/25808> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "ἐγκοίλια"@grc .
+
 <https://w3id.org/ligre/data/id/lemma/10674> a lila:Lemma ;
     rdfs:label "ἀπόγραφος" ;
     lila:hasGender lila:masculine ;
@@ -641221,6 +641455,13 @@
     lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/100422> ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "ἀρρενωπός"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/13656> a lila:Lemma ;
+    rdfs:label "ἀρύω" ;
+    lila:hasPOS lila:verb ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/100494> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "ἀρύω"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/13781> a lila:Lemma ;
     rdfs:label "ἀρχιμάγειρος" ;
@@ -641481,6 +641722,13 @@
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "ἀκανθοβόλος"@grc .
 
+<https://w3id.org/ligre/data/id/lemma/25273> a lila:Lemma ;
+    rdfs:label "δωδεκάεδρος" ;
+    lila:hasPOS lila:adjective ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/100504> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "δωδεκάεδρος"@grc .
+
 <https://w3id.org/ligre/data/id/lemma/25320> a lila:Lemma ;
     rdfs:label "δωδεκάωρος" ;
     lila:hasGender lila:feminine ;
@@ -641504,6 +641752,13 @@
     lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/100434> ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "ἐγκέφαλος"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/25808> a lila:Lemma ;
+    rdfs:label "ἐγκοίλιος" ;
+    lila:hasPOS lila:adjective ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/100506> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "ἐγκοίλιος"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/25858> a lila:Lemma ;
     rdfs:label "ἔγκοτος" ;
@@ -641582,6 +641837,13 @@
     lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/100437> ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "ἐνόπλιος"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/30921> a lila:Lemma ;
+    rdfs:label "ἔντομος" ;
+    lila:hasPOS lila:adjective ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/100500> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "ἔντομος"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/30924> a lila:Lemma ;
     rdfs:label "ἔντονος" ;
@@ -641772,6 +642034,13 @@
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "ἐπῳδός"@grc .
 
+<https://w3id.org/ligre/data/id/lemma/36979> a lila:Lemma ;
+    rdfs:label "ἔτυμος" ;
+    lila:hasPOS lila:adjective ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/100499> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "ἔτυμος"@grc .
+
 <https://w3id.org/ligre/data/id/lemma/37182> a lila:Lemma ;
     rdfs:label "εὔγειος" ;
     lila:hasGender lila:feminine ;
@@ -641779,6 +642048,13 @@
     lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/100228> ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "εὔγειος"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/37686> a lila:Lemma ;
+    rdfs:label "εὐθύς" ;
+    lila:hasPOS lila:adjective ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/100505> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "εὐθύς"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/3820> a lila:Lemma ;
     rdfs:label "ἀλλόχροος" ;
@@ -642394,6 +642670,15 @@
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "λυσίμαχος"@grc .
 
+<https://w3id.org/ligre/data/id/lemma/54782> a lila:Lemma ;
+    rdfs:label "Μάγος" ;
+    lila:hasGender lila:masculine ;
+    lila:hasPOS lila:noun ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/100496> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "Μάγος"@grc,
+        "μάγος"@grc .
+
 <https://w3id.org/ligre/data/id/lemma/54829> a lila:Lemma ;
     rdfs:label "μαθηματικός" ;
     lila:hasGender lila:masculine ;
@@ -642538,6 +642823,13 @@
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "νυκτερινός"@grc .
 
+<https://w3id.org/ligre/data/id/lemma/60703> a lila:Lemma ;
+    rdfs:label "νυχθήμερος" ;
+    lila:hasPOS lila:adjective ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/100502> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "νυχθήμερος"@grc .
+
 <https://w3id.org/ligre/data/id/lemma/61047> a lila:Lemma ;
     rdfs:label "ξυλοκόπος" ;
     lila:hasGender lila:masculine ;
@@ -642570,6 +642862,13 @@
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "ὅμαιμος"@grc .
 
+<https://w3id.org/ligre/data/id/lemma/62554> a lila:Lemma ;
+    rdfs:label "ὄμνυμι" ;
+    lila:hasPOS lila:verb ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/100493> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "ὄμνυμι"@grc .
+
 <https://w3id.org/ligre/data/id/lemma/62779> a lila:Lemma ;
     rdfs:label "ὁμοπάτριος" ;
     lila:hasGender lila:masculine ;
@@ -642585,6 +642884,13 @@
     lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/100472> ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "ὀμφαλητόμος"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/63079> a lila:Lemma ;
+    rdfs:label "ὀνομαστικός" ;
+    lila:hasPOS lila:adjective ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/100501> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "ὀνομαστικός"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/63166> a lila:Lemma ;
     rdfs:label "ὀξυβελής" ;
@@ -642746,6 +643052,13 @@
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "περίφορος"@grc .
 
+<https://w3id.org/ligre/data/id/lemma/70626> a lila:Lemma ;
+    rdfs:label "πετεινός" ;
+    lila:hasPOS lila:adjective ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/100503> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "πετεινός"@grc .
+
 <https://w3id.org/ligre/data/id/lemma/70743> a lila:Lemma ;
     rdfs:label "πηγός" ;
     lila:hasGender lila:masculine ;
@@ -642817,6 +643130,13 @@
     lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/100330> ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "πολύσπερμος"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/73575> a lila:Lemma ;
+    rdfs:label "ποτός" ;
+    lila:hasPOS lila:adjective ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/100498> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "ποτός"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/73602> a lila:Lemma ;
     rdfs:label "πραγματικός" ;
@@ -643368,6 +643688,13 @@
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "ὑπόνομος"@grc .
 
+<https://w3id.org/ligre/data/id/lemma/94836> a lila:Lemma ;
+    rdfs:label "Φασιανός" ;
+    lila:hasPOS lila:adjective ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/100497> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "Φασιανός"@grc .
+
 <https://w3id.org/ligre/data/id/lemma/95085> a lila:Lemma ;
     rdfs:label "φθινοπωρινός" ;
     lila:hasGender lila:feminine ;
@@ -643423,6 +643750,13 @@
     lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/100384> ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
     ontolex:writtenRep "φρυκτός"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/97011> a lila:Lemma ;
+    rdfs:label "χάζω" ;
+    lila:hasPOS lila:verb ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/100495> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "χάζω"@grc .
 
 <https://w3id.org/ligre/data/id/lemma/97116> a lila:Lemma ;
     rdfs:label "χάλκειος" ;
@@ -643557,49 +643891,49 @@
     dcterms:description "LiGre, the Lemma Bank for Ancient Greek: lemmatized Ancient Greek vocabulary published as linked open data. Each lemma is an instance of the LiLa Lemma class with its written representation (OntoLex-Lemon), part of speech and, for nouns, gender, so that Ancient Greek corpora and lexical resources can be linked through their lemmas as in the LiLa Knowledge Base for Latin."@en ;
     dcterms:identifier "https://doi.org/10.5281/zenodo.24085996" ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/KnowledgeBase> ;
-    dcterms:issued "2026-12-14"^^<http://www.w3.org/2001/XMLSchema#date> ;
+    dcterms:issued "2026-12-15"^^<http://www.w3.org/2001/XMLSchema#date> ;
     dcterms:language <http://lexvo.org/id/iso639-3/grc> ;
     dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
     dcterms:publisher <https://ror.org/00cv9y106> ;
     dcterms:title "LiGre Lemma Bank"@en ;
     void:classPartition [ void:class lila:Lemma ;
-            void:entities 100489 ] ;
+            void:entities 100532 ] ;
     void:classes 1 ;
-    void:dataDump <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.10.1/ttl/ligre_lemmabank.ttl> ;
-    void:entities 100492 ;
+    void:dataDump <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.11.0/ttl/ligre_lemmabank.ttl> ;
+    void:entities 100535 ;
     void:exampleResource <https://w3id.org/ligre/data/id/lemma/15308> ;
     void:feature <http://www.w3.org/ns/formats/Turtle> ;
     void:properties 9 ;
-    void:propertyPartition [ void:property lila:lemmaVariant ;
-            void:triples 592 ],
-        [ void:property lila:hasGender ;
-            void:triples 39912 ],
-        [ void:property dcterms:isReplacedBy ;
-            void:triples 3 ],
-        [ void:property <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ;
-            void:triples 100489 ],
+    void:propertyPartition [ void:property lila:hasPOS ;
+            void:triples 100532 ],
+        [ void:property ontolex:writtenRep ;
+            void:triples 100626 ],
         [ void:property owl:deprecated ;
             void:triples 3 ],
-        [ void:property ontolex:writtenRep ;
-            void:triples 100560 ],
-        [ void:property dcterms:isPartOf ;
-            void:triples 100489 ],
-        [ void:property lila:hasPOS ;
-            void:triples 100489 ],
+        [ void:property <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ;
+            void:triples 100532 ],
         [ void:property rdfs:label ;
-            void:triples 100492 ] ;
-    void:triples 543029 ;
+            void:triples 100535 ],
+        [ void:property lila:lemmaVariant ;
+            void:triples 620 ],
+        [ void:property dcterms:isReplacedBy ;
+            void:triples 3 ],
+        [ void:property dcterms:isPartOf ;
+            void:triples 100532 ],
+        [ void:property lila:hasGender ;
+            void:triples 39937 ] ;
+    void:triples 543320 ;
     void:uriSpace "https://w3id.org/ligre/data/id/" ;
     void:vocabulary lila:,
         dcterms:,
         rdfs:,
         ontolex: ;
     dcat:distribution [ a dcat:Distribution ;
-            dcterms:issued "2026-12-14"^^<http://www.w3.org/2001/XMLSchema#date> ;
+            dcterms:issued "2026-12-15"^^<http://www.w3.org/2001/XMLSchema#date> ;
             dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
             dcterms:title "All lemmas in Turtle"@en ;
-            dcat:accessURL <https://github.com/ligre-lod/ligre_lemmabank/releases/tag/v0.10.1> ;
-            dcat:downloadURL <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.10.1/ttl/ligre_lemmabank.ttl> ;
+            dcat:accessURL <https://github.com/ligre-lod/ligre_lemmabank/releases/tag/v0.11.0> ;
+            dcat:downloadURL <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.11.0/ttl/ligre_lemmabank.ttl> ;
             dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> ] ;
     dcat:keyword "Ancient Greek"@en,
         "LiLa"@en,
@@ -643608,6 +643942,6 @@
         "lemmatization"@en,
         "linked data"@en ;
     dcat:landingPage <https://github.com/ligre-lod/ligre_lemmabank> ;
-    dcat:version "0.10.1" ;
+    dcat:version "0.11.0" ;
     foaf:homepage <https://ligre-lod.github.io/> .
 

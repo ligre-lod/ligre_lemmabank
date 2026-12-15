@@ -75,20 +75,20 @@
     dcterms:publisher <https://ror.org/00cv9y106> ;
     dcterms:source <https://github.com/helmadik/LSJLogeion> ;
     dcterms:title "LiGre–LSJ links"@en ;
-    void:dataDump <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.10.1/ttl/linksets/LiGre_LSJ.ttl> ;
-    void:distinctObjects 99897 ;
-    void:distinctSubjects 100282 ;
+    void:dataDump <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.11.0/ttl/linksets/LiGre_LSJ.ttl> ;
+    void:distinctObjects 99917 ;
+    void:distinctSubjects 100302 ;
     void:linkPredicate rdfs:seeAlso ;
     void:objectsTarget <https://logeion.uchicago.edu/> ;
     void:subjectsTarget ligreLemma:LemmaBank ;
-    void:triples 100282 ;
+    void:triples 100302 ;
     dcat:distribution [ a dcat:Distribution ;
             dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
             dcterms:title "Links in Turtle"@en ;
-            dcat:downloadURL <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.10.1/ttl/linksets/LiGre_LSJ.ttl> ;
+            dcat:downloadURL <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.11.0/ttl/linksets/LiGre_LSJ.ttl> ;
             dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> ] ;
     dcat:landingPage <https://github.com/ligre-lod/ligre_lemmabank> ;
-    dcat:version "0.10.1" .
+    dcat:version "0.11.0" .
 
 <https://w3id.org/ligre/data/linksets/Wikidata/id/linkset> a void:Linkset,
         dcat:Dataset ;
@@ -831,49 +831,49 @@ ligreLemma:LemmaBank a void:Dataset,
     dcterms:description "LiGre, the Lemma Bank for Ancient Greek: lemmatized Ancient Greek vocabulary published as linked open data. Each lemma is an instance of the LiLa Lemma class with its written representation (OntoLex-Lemon), part of speech and, for nouns, gender, so that Ancient Greek corpora and lexical resources can be linked through their lemmas as in the LiLa Knowledge Base for Latin."@en ;
     dcterms:identifier "https://doi.org/10.5281/zenodo.24085996" ;
     dcterms:isPartOf <https://w3id.org/ligre/data/id/KnowledgeBase> ;
-    dcterms:issued "2026-12-14"^^xsd:date ;
+    dcterms:issued "2026-12-15"^^xsd:date ;
     dcterms:language <http://lexvo.org/id/iso639-3/grc> ;
     dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
     dcterms:publisher <https://ror.org/00cv9y106> ;
     dcterms:title "LiGre Lemma Bank"@en ;
     void:classPartition [ void:class lilaOntology:Lemma ;
-            void:entities 100489 ] ;
+            void:entities 100532 ] ;
     void:classes 1 ;
-    void:dataDump <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.10.1/ttl/ligre_lemmabank.ttl> ;
-    void:entities 100492 ;
+    void:dataDump <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.11.0/ttl/ligre_lemmabank.ttl> ;
+    void:entities 100535 ;
     void:exampleResource ligreLemma:15308 ;
     void:feature <http://www.w3.org/ns/formats/Turtle> ;
     void:properties 9 ;
-    void:propertyPartition [ void:property lilaOntology:lemmaVariant ;
-            void:triples 592 ],
-        [ void:property lilaOntology:hasGender ;
-            void:triples 39912 ],
-        [ void:property dcterms:isReplacedBy ;
-            void:triples 3 ],
-        [ void:property rdf:type ;
-            void:triples 100489 ],
+    void:propertyPartition [ void:property lilaOntology:hasPOS ;
+            void:triples 100532 ],
+        [ void:property ontolex:writtenRep ;
+            void:triples 100626 ],
         [ void:property owl:deprecated ;
             void:triples 3 ],
-        [ void:property ontolex:writtenRep ;
-            void:triples 100560 ],
-        [ void:property dcterms:isPartOf ;
-            void:triples 100489 ],
-        [ void:property lilaOntology:hasPOS ;
-            void:triples 100489 ],
+        [ void:property rdf:type ;
+            void:triples 100532 ],
         [ void:property rdfs:label ;
-            void:triples 100492 ] ;
-    void:triples 543029 ;
+            void:triples 100535 ],
+        [ void:property lilaOntology:lemmaVariant ;
+            void:triples 620 ],
+        [ void:property dcterms:isReplacedBy ;
+            void:triples 3 ],
+        [ void:property dcterms:isPartOf ;
+            void:triples 100532 ],
+        [ void:property lilaOntology:hasGender ;
+            void:triples 39937 ] ;
+    void:triples 543320 ;
     void:uriSpace "https://w3id.org/ligre/data/id/" ;
     void:vocabulary lilaOntology:,
         dcterms:,
         rdfs:,
         ontolex: ;
     dcat:distribution [ a dcat:Distribution ;
-            dcterms:issued "2026-12-14"^^xsd:date ;
+            dcterms:issued "2026-12-15"^^xsd:date ;
             dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
             dcterms:title "All lemmas in Turtle"@en ;
-            dcat:accessURL <https://github.com/ligre-lod/ligre_lemmabank/releases/tag/v0.10.1> ;
-            dcat:downloadURL <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.10.1/ttl/ligre_lemmabank.ttl> ;
+            dcat:accessURL <https://github.com/ligre-lod/ligre_lemmabank/releases/tag/v0.11.0> ;
+            dcat:downloadURL <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.11.0/ttl/ligre_lemmabank.ttl> ;
             dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> ] ;
     dcat:keyword "Ancient Greek"@en,
         "LiLa"@en,
@@ -882,7 +882,7 @@ ligreLemma:LemmaBank a void:Dataset,
         "lemmatization"@en,
         "linked data"@en ;
     dcat:landingPage <https://github.com/ligre-lod/ligre_lemmabank> ;
-    dcat:version "0.10.1" ;
+    dcat:version "0.11.0" ;
     foaf:homepage <https://ligre-lod.github.io/> .
 
 <https://creativecommons.org/licenses/by-sa/4.0/> a dcterms:LicenseDocument ;
