@@ -9,6 +9,8 @@ minted lemma IRIs under `https://w3id.org/ligre`.
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-17
+
 ### Added
 - 18 corrections from the review of the 56 linked nouns whose gender differs
   between LiGre and Wikidata (`data/corrections/2026-12-17_wikidata-gender-review.tsv`):
@@ -25,6 +27,9 @@ minted lemma IRIs under `https://w3id.org/ligre`.
   lexemes linked to it.
 
 ### Changed
+- The Wikidata–LiGre linkset 0.2.0, made from this release: 9,931 links
+  instead of 9,884. When several lexemes match one lemma, the lexeme whose
+  lemma is the label of that lemma is now linked.
 - The name of a people and its adjective are separate lemmas, not lemma
   variants, as LiLa has *graecus* and *romanus*: the link between Μάγος
   (*Magian*) and the adjective μάγος, added in 0.11.0, is removed.
@@ -348,7 +353,8 @@ listed in the README.
   representations, `ligre_lu`, and the `lemma` columns `infl_cat`, `p` and
   `grad`). Existing databases keep working; the tables can be dropped.
 
-[Unreleased]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.10.1...v0.11.0
 [0.10.1]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/ligre-lod/ligre_lemmabank/compare/v0.9.1...v0.10.0

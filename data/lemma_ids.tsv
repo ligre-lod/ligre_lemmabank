@@ -1853,7 +1853,7 @@ id_lemma	lemma	pos	gen	status	replaced_by
 1852	Αἰγυπτιάζω	VERB		active	
 1853	Αἰγυπτιακός	ADJ	*	active	
 1854	Αἰγυπτιασμός	NOUN	m	active	
-1855	Αἰγύπτιος	NOUN	f	active	
+1855	Αἰγύπτιος	NOUN	m	active	
 1856	Αἰγυπτιόω	VERB		active	
 1857	Αἰγυπτιστί	ADV		active	
 1858	Αἰγυπτιώδης	ADJ	*	active	
@@ -2584,7 +2584,7 @@ id_lemma	lemma	pos	gen	status	replaced_by
 2583	ἀκατονόμαστος	ADJ	*	active	
 2584	ἀκατόπτευτος	ADJ	*	active	
 2585	ἀκάτοπτος	ADJ	*	active	
-2586	ἄκατος	NOUN	m	active	
+2586	ἄκατος	NOUN	f	active	
 2587	ἀκατούλωτος	ADJ	*	active	
 2588	ἀκάττυτος	ADJ	*	active	
 2589	ἄκαυλος	ADJ	*	active	
@@ -3194,7 +3194,7 @@ id_lemma	lemma	pos	gen	status	replaced_by
 3193	ἀκύκητος	ADJ	*	active	
 3194	ἀκύκλιος	ADJ	*	active	
 3195	ἀκύλιστος	ADJ	*	active	
-3196	ἄκυλος	NOUN	f	active	
+3196	ἄκυλος	NOUN	m	active	
 3197	ἀκυλωτός	ADJ	*	active	
 3198	ἀκύμαντος	ADJ	*	active	
 3199	ἀκύματος	ADJ	*	active	
@@ -19549,7 +19549,7 @@ id_lemma	lemma	pos	gen	status	replaced_by
 19548	γυρόω	VERB		active	
 19549	γύρωσις	NOUN	f	active	
 19550	γυρωτέον	ADJ	*	active	
-19551	γύψ	NOUN	f	active	
+19551	γύψ	NOUN	m	active	
 19552	γυψεμπλαστής	NOUN	m	active	
 19553	γυψεμπλαστικός	ADJ	*	active	
 19554	γυψίζω	VERB		active	
@@ -41457,7 +41457,7 @@ id_lemma	lemma	pos	gen	status	replaced_by
 41456	Θεσσαλικέτης	NOUN	m	active	
 41457	Θεσσαλικός	ADJ	*	active	
 41458	Θεσσαλιῶτις	NOUN	f	active	
-41459	Θεσσαλός	NOUN	f	active	
+41459	Θεσσαλός	NOUN	m	active	
 41460	θέσσασθαι	VERB		active	
 41461	θεσφατηλόγος	ADJ	*	active	
 41462	θεσφατίζω	VERB		active	
@@ -41985,7 +41985,7 @@ id_lemma	lemma	pos	gen	status	replaced_by
 41984	θρισσέμπορος	NOUN	m	active	
 41985	θρισσίον	NOUN	n	active	
 41986	θρίσσω	VERB		active	
-41987	θρίψ	NOUN	f	active	
+41987	θρίψ	NOUN	m	active	
 41988	θροέω	VERB		active	
 41989	θρομβεῖον	NOUN	n	active	
 41990	θρομβοειδής	ADJ	*	active	
@@ -43642,7 +43642,7 @@ id_lemma	lemma	pos	gen	status	replaced_by
 43641	ἰσόψυχος	ADJ	*	active	
 43642	ἰσόω	VERB		active	
 43643	Ἱσπανία	NOUN	f	active	
-43644	Ἱσπανός	NOUN	n	active	
+43644	Ἱσπανός	ADJ	*	active	
 43645	ἱστάνω	VERB		active	
 43646	ἱστάριον	NOUN	n	active	
 43647	ἱστάρχης	NOUN	m	active	
@@ -58118,7 +58118,7 @@ id_lemma	lemma	pos	gen	status	replaced_by
 58117	μολόθουρος	NOUN	f	active	
 58118	μολοσσίαμβος	NOUN	m	active	
 58119	μολοσσοπύρριχος	NOUN	m	active	
-58120	Μολοσσός	NOUN	f	active	
+58120	Μολοσσός	NOUN	m	active	
 58121	μολοσσοσπόνδειος	NOUN	m	active	
 58122	μολοῦμαι	VERB		active	
 58123	μολουρίς	NOUN	f	active	
@@ -79453,7 +79453,7 @@ id_lemma	lemma	pos	gen	status	replaced_by
 79452	ῥισκοφυλάκιον	NOUN	n	active	
 79453	ῥισκοφύλαξ	NOUN	m	active	
 79454	ῥιφή	NOUN	f	active	
-79455	ῥίψ	NOUN	m	active	
+79455	ῥίψ	NOUN	f	active	
 79456	ῥιψασπία	NOUN	f	active	
 79457	ῥιψάσπιδος	ADJ	*	active	
 79458	ῥίψασπις	NOUN	m	active	
@@ -81830,7 +81830,7 @@ id_lemma	lemma	pos	gen	status	replaced_by
 81829	σμαράγδινος	ADJ	*	active	
 81830	σμαράγδιον	NOUN	n	active	
 81831	σμαραγδίτης	NOUN	m	active	
-81832	σμάραγδος	NOUN	m	active	
+81832	σμάραγδος	NOUN	f	active	
 81833	σμαραγδώδης	ADJ	*	active	
 81834	σμαραγέω	VERB		active	
 81835	σμαραγή	NOUN	f	active	
@@ -83062,7 +83062,7 @@ id_lemma	lemma	pos	gen	status	replaced_by
 83061	στοιβοειδής	ADJ	*	active	
 83062	Στοιχαδεύς	NOUN	m	active	
 83063	στοιχαδίτης	NOUN	m	active	
-83064	στοιχάς	NOUN	m	active	
+83064	στοιχάς	NOUN	f	active	
 83065	Στοιχεία	NOUN	f	active	
 83066	στοιχειακός	ADJ	*	active	
 83067	στοιχειογραφέω	VERB		active	
@@ -96969,7 +96969,7 @@ id_lemma	lemma	pos	gen	status	replaced_by
 96968	φώριον	NOUN	n	active	
 96969	φώριος	ADJ	*	active	
 96970	φῶρος	NOUN	m	active	
-96971	φῶς	NOUN	f	active	
+96971	φῶς	NOUN	n	active	
 96972	φώσκω	VERB		active	
 96973	φώσσω	VERB		active	
 96974	φώσσων	NOUN	m	active	
@@ -100534,3 +100534,7 @@ id_lemma	lemma	pos	gen	status	replaced_by
 100533	ῥοδόπηχυς	ADJ	*	active	
 100534	ὀξυόεις	ADJ	*	active	
 100535	τρύγινος	ADJ	*	active	
+100536	Αἰγύπτιος	ADJ	*	active	
+100537	Θεσσαλός	ADJ	*	active	
+100538	Μολοσσός	ADJ	*	active	
+100539	στοιχάς	ADJ	*	active	
