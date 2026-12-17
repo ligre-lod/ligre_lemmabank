@@ -201,10 +201,14 @@ def released_corpora():
         yield corpus, download_corpus(urls[0])
 
 
-def write_file_per_resource(graph, directory, file_name_of):
+def write_file_per_resource(graph, directory, file_name_of, incoming=()):
     statements_by_file = defaultdict(list)
     for subject, predicate, value in graph:
         file_name = file_name_of(str(subject)) if isinstance(subject, URIRef) else None
+        if file_name is not None:
+            statements_by_file[file_name].append((subject, predicate, value))
+    for subject, predicate, value in incoming:
+        file_name = file_name_of(str(value)) if isinstance(value, URIRef) else None
         if file_name is not None:
             statements_by_file[file_name].append((subject, predicate, value))
     for file_name, statements in statements_by_file.items():
@@ -221,7 +225,11 @@ def lemma_id(iri):
 
 
 def write_lemma_files():
-    count = write_file_per_resource(Graph().parse(DUMP).parse(LSJ_LINKS), BUILD / "lemma", lemma_id)
+    incoming = Graph()
+    for path in LINKSETS:
+        if path != LSJ_LINKS:
+            incoming.parse(path)
+    count = write_file_per_resource(Graph().parse(DUMP).parse(LSJ_LINKS), BUILD / "lemma", lemma_id, incoming)
     print(f"wrote {count} files with a lemma")
 
 
