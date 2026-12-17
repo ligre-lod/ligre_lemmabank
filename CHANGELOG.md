@@ -20,6 +20,9 @@ minted lemma IRIs under `https://w3id.org/ligre`.
     variant.
 - The correction action `remove-variant`, to take a lemma out of a group of
   lemma variants.
+- The Turtle file of a lemma, which w3id.org serves to RDF clients, also holds the links of the IGVLL–LiGre and
+  Wikidata–LiGre linksets to that lemma, so a client that looks up a lemma finds the IGVLL etymons and Wikidata
+  lexemes linked to it.
 
 ### Changed
 - The name of a people and its adjective are separate lemmas, not lemma

@@ -71,7 +71,7 @@ cd site && pnpm install && pnpm dev          # the website, on http://localhost:
 |---|---|
 | `ligre.rete` | the whole knowledge base (lemma bank, linksets and corpora) in one file, which the queries read |
 | `void.ttl` | the description of the knowledge base and its datasets |
-| `lemma/{id}.ttl` | one lemma |
+| `lemma/{id}.ttl` | one lemma, with its links to LSJ and the links of the other linksets to it (IGVLL, Wikidata) |
 | `corpora/{corpus}/{text}.ttl` | one text of a corpus, with its citation units and tokens |
 
 The website has three pages, all at the same address:
