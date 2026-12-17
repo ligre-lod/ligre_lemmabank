@@ -862,6 +862,14 @@
 
 <https://w3id.org/ligre/data/id/lemma/100534> rdfs:seeAlso <https://logeion.uchicago.edu/ὀξυόεις> .
 
+<https://w3id.org/ligre/data/id/lemma/100536> rdfs:seeAlso <https://logeion.uchicago.edu/Αἰγύπτιος> .
+
+<https://w3id.org/ligre/data/id/lemma/100537> rdfs:seeAlso <https://logeion.uchicago.edu/Θεσσαλός> .
+
+<https://w3id.org/ligre/data/id/lemma/100538> rdfs:seeAlso <https://logeion.uchicago.edu/Μολοσσός> .
+
+<https://w3id.org/ligre/data/id/lemma/100539> rdfs:seeAlso <https://logeion.uchicago.edu/στοιχάς> .
+
 <https://w3id.org/ligre/data/id/lemma/10054> rdfs:seeAlso <https://logeion.uchicago.edu/ἀπαφίσκω> .
 
 <https://w3id.org/ligre/data/id/lemma/10055> rdfs:seeAlso <https://logeion.uchicago.edu/ἀπαφρίζω> .

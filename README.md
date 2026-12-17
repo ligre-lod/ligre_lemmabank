@@ -42,11 +42,11 @@ The lemma bank is part of the LiGre Knowledge Base
 
 ## How it works
 
-There is no database and no server. Everything is made from the files in `data/`:
+There is no database and no server. Everything is made from the files in `data/`, in three steps:
 
-```
-data/   --build.py dump-->   ttl/   --build.py site-->   build/   --GitHub Pages-->   website
-```
+1. `scripts/build.py dump` writes the lemma bank and its descriptions in Turtle to `ttl/`.
+2. `scripts/build.py site` makes the website from `ttl/` in `build/`.
+3. GitHub Pages publishes `build/` as the website.
 
 | Folder | Content |
 |---|---|
@@ -242,15 +242,21 @@ listed in [CHANGELOG.md](CHANGELOG.md); the procedure is in [RELEASING.md](RELEA
 
 ## Sustainability
 
-LiGre is maintained by Paulien Lemay (Ghent Centre for Digital Humanities,
-Ghent University) at least until the end of the maintainer's PhD, expected
-in 2030. Maintenance is then planned to pass to the Ghent Centre for Digital
-Humanities; this plan is not yet final.
-The website consists of static files on GitHub Pages, so it can be hosted anywhere; the IRIs use the
-[w3id.org](https://w3id.org/) persistent namespace, so they can be redirected
-if hosting changes; and every release is archived on Zenodo, so the data stays
-available independently of the website. Issues and corrections can be
-reported through the
+LiGre is maintained by Paulien Lemay (Ghent Centre for Digital Humanities, Ghent University) at least until 2030,
+the expected end of the maintainer's PhD; who maintains it after that is not yet decided. LiGre is built so that it
+stays available without a maintainer:
+
+- **No server.** The website, the SPARQL page, `ligre.rete` and the Turtle file of every lemma are static files on
+  GitHub Pages. Nothing has to run, be updated or be patched for them to keep working, and they can be copied to any
+  other web host as they are.
+- **Persistent IRIs.** The IRIs use the [w3id.org](https://w3id.org/) persistent namespace, so they can be redirected
+  if the hosting changes, without changing any identifier.
+- **Archived releases.** Every release is archived on Zenodo with its own DOI, so the data stays available
+  independently of the website.
+
+A maintainer is needed for new releases: corrections, new linksets, and updates of the website's dependencies.
+Without one, LiGre stays available as it is, but is no longer extended. Federated queries on the SPARQL page also
+depend on the endpoints they query, such as that of LiLa. Issues and corrections can be reported through the
 [GitHub issue tracker](https://github.com/ligre-lod/ligre_lemmabank/issues).
 
 ## Citation
