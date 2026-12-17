@@ -9,6 +9,11 @@ minted lemma IRIs under `https://w3id.org/ligre`.
 
 ## [Unreleased]
 
+### Changed
+- The page of a lemma calls the resources that refer to it *Linked resources*
+  instead of *Linked from*: links such as those of the Wikidata–LiGre linkset
+  are stated by LiGre, not by the resource they come from.
+
 ## [0.11.0] - 2026-12-15
 
 ### Added
