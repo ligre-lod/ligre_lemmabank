@@ -164,7 +164,7 @@ const ResourceView: React.FC<ResourceViewProps> = ({ iri }) => {
       {resource && resource.incomingCount > 0 && (
         <Paper elevation={0} sx={{ p: 3 }}>
           <Typography variant="h6" sx={{ fontWeight: 600 }}>
-            Linked from ({resource.incomingCount})
+            Linked resources ({resource.incomingCount})
           </Typography>
           {resource.incomingCount > INCOMING_LIMIT && (
             <Typography variant="body2" color="text.secondary">
