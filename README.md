@@ -55,7 +55,7 @@ There is no database and no server. Everything is made from the files in `data/`
 | `queries/` | Example SPARQL queries, also on the website. |
 | `scripts/` | `lemmas.py` (reads `data/`, keeps the ids), `corrections.py` (applies the corrections), `build.py` (makes `ttl/` and `build/`), `check.py` (checks corrections, also on every pull request), `release.py`. |
 | `shapes/` | The SHACL shape of a lemma. |
-| `site/` | The website: search, resource pages and SPARQL, in React. It was forked from the [Linking Italian](https://github.com/LiITA-LOD/query-interface) project. |
+| `site/` | The website: search, resource pages and SPARQL, in React. The search (filters, results, navigation) is adapted from the [LiITA Query Interface](https://github.com/LiITA-LOD/query-interface); the resource pages, the SPARQL page and the querying of `ligre.rete` in the browser are LiGre's own. |
 
 To run it on your computer (with Python 3.12 or later, and [pnpm](https://pnpm.io/) for the website):
 
