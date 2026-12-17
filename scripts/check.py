@@ -81,6 +81,8 @@ def describe_result(correction, new):
             return f"{describe(new)}, also written {correction['new_lemma']}"
         case "add-variant":
             return f"lemma variant of {describe(new)}"
+        case "remove-variant":
+            return f"no longer a lemma variant of {describe(new)}"
     return describe(new)
 
 

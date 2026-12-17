@@ -8,7 +8,7 @@ COLUMNS = ["action", "ligre_id", "lemma", "pos", "gender", "new_lemma", "new_pos
            "reason", "evidence", "submitted_by"]
 REQUIRED_COLUMNS = ("reason", "evidence", "submitted_by")
 NEW_VALUE_COLUMNS = ("new_lemma", "new_pos", "new_gender")
-ACTIONS = ("correct", "add", "merge", "retire", "add-wr", "add-variant")
+ACTIONS = ("correct", "add", "merge", "retire", "add-wr", "add-variant", "remove-variant")
 POS_TAGS = ("ADJ", "ADP", "ADV", "AUX", "CCONJ", "DET", "INTJ", "NOUN", "NUM", "PART", "PRON", "PROPN", "PUNCT",
             "SCONJ", "SYM", "VERB", "X")
 GENDERED_POS_TAGS = ("NOUN", "PROPN")
@@ -131,7 +131,7 @@ def changed_lemma_errors(correction):
     if not correction["ligre_id"].isdigit():
         errors.append("ligre_id must be the id of the lemma (the number in its IRI)")
     errors += lemma_value_errors(correction)
-    if action in ("correct", "add-variant"):
+    if action in ("correct", "add-variant", "remove-variant"):
         errors += lemma_value_errors(correction, "new_")
         if not errors and lemma_key(correction) == lemma_key(correction, "new_"):
             errors.append("the new values are the same as the current ones")
@@ -217,7 +217,8 @@ class CorrectedLemmas:
         self.first_key_by_id.setdefault(lemma_id, old)
         self.current_key_by_id.setdefault(lemma_id, old)
         change = {"correct": self.correct, "merge": self.merge, "retire": self.retire,
-                  "add-wr": self.add_written_form, "add-variant": self.add_variant}[correction["action"]]
+                  "add-wr": self.add_written_form, "add-variant": self.add_variant,
+                  "remove-variant": self.remove_variant}[correction["action"]]
         return old, change(correction, lemma_id, old)
 
     def check_current_values(self, lemma_id, key):
@@ -269,6 +270,16 @@ class CorrectedLemmas:
         if set(self.groups_by_key[key]) & set(self.groups_by_key[variant]):
             raise CorrectionError(f"{key} and {variant} are already lemma variants")
         self.join_variant_groups(key, variant)
+        return variant
+
+    def remove_variant(self, correction, _lemma_id, key):
+        variant = lemma_key(correction, "new_")
+        shared = set(self.groups_by_key[key]) & set(self.groups_by_key.get(variant, []))
+        if not shared:
+            raise CorrectionError(f"{key} and {variant} are not lemma variants")
+        for group in shared:
+            self.variant_groups[group] = [member for member in self.variant_groups[group] if member != variant]
+            self.groups_by_key[variant].remove(group)
         return variant
 
     def current_key(self, lemma_id):

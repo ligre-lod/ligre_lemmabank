@@ -9,7 +9,22 @@ minted lemma IRIs under `https://w3id.org/ligre`.
 
 ## [Unreleased]
 
+### Added
+- 18 corrections from the review of the 56 linked nouns whose gender differs
+  between LiGre and Wikidata (`data/corrections/2026-12-17_wikidata-gender-review.tsv`):
+  - 7 genders corrected (γύψ, θρίψ, σμάραγδος, ἄκατος, ἄκυλος, ῥίψ, φῶς).
+  - Αἰγύπτιος, Θεσσαλός and Μολοσσός become masculine nouns (the people),
+    with the adjective as a lemma of its own.
+  - Ἱσπανός becomes an adjective.
+  - στοιχάς becomes a feminine noun (a plant), with the adjective as lemma
+    variant.
+- The correction action `remove-variant`, to take a lemma out of a group of
+  lemma variants.
+
 ### Changed
+- The name of a people and its adjective are separate lemmas, not lemma
+  variants, as LiLa has *graecus* and *romanus*: the link between Μάγος
+  (*Magian*) and the adjective μάγος, added in 0.11.0, is removed.
 - The page of a lemma calls the resources that refer to it *Linked resources*
   instead of *Linked from*: links such as those of the Wikidata–LiGre linkset
   are stated by LiGre, not by the resource they come from.

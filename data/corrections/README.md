@@ -25,10 +25,10 @@ action	ligre_id	lemma	pos	gender	new_lemma	new_pos	new_gender	replaced_by	reason
 
 | Column | Content |
 |---|---|
-| `action` | `correct`, `add`, `merge`, `retire`, `add-wr` or `add-variant` (see below) |
+| `action` | `correct`, `add`, `merge`, `retire`, `add-wr`, `add-variant` or `remove-variant` (see below) |
 | `ligre_id` | the id of the lemma: the number in its IRI, e.g. `61173` for <https://w3id.org/ligre/data/id/lemma/61173>; empty for `add` |
 | `lemma`, `pos`, `gender` | the lemma as it is in LiGre now (after earlier corrections); empty for `add` |
-| `new_lemma`, `new_pos`, `new_gender` | the lemma as it should be (`correct`, `add`); for `add-wr` only `new_lemma`, the written form to add; for `add-variant` the other lemma |
+| `new_lemma`, `new_pos`, `new_gender` | the lemma as it should be (`correct`, `add`); for `add-wr` only `new_lemma`, the written form to add; for `add-variant` and `remove-variant` the other lemma |
 | `replaced_by` | only for `merge`: the id of the lemma that replaces this one |
 | `reason` | why: one sentence |
 | `evidence` | where this can be checked: a URL (an issue, a dictionary entry such as LSJ, a corpus passage) or a reference |
@@ -55,6 +55,9 @@ indeclinable name such as an Egyptian month, Θώθ); for every other part of sp
   (`lila:lemmaVariant`): different inflected forms of the same word that resources use as lemma (γράφω,
   γράφομαι). The other lemma must exist: add it in an earlier row if it is new. If either lemma already has lemma
   variants, they all become variants of each other.
+- **`remove-variant`**: the lemma in `new_lemma`, `new_pos`, `new_gender` is no longer a lemma variant of the
+  lemma: it leaves the group of lemma variants they share, and the other lemmas of that group stay variants of each
+  other. Both lemmas keep their ids and IRIs.
 
 The definitions of written representations and lemma variants follow Swaelens, Mambrini & Passarotti (2026),
 *From Lemmas to Links: A Lemma Bank for Ancient Greek* (LT4HALA).
@@ -70,6 +73,7 @@ These decisions follow LiLa wherever Latin has the same case; the Latin examples
 | A spelling that differs only in orthography, with the same inflection: dialectal or older spellings, ξυν- for συν-, Ionic -η for -α, a diaeresis | `add-wr` | συγγράφω + ξυγγράφω; ἀφραδία + ἀφραδίη; κλείς + κληΐς; ἀγαθοποιία + ἀγαθοποιΐα | *ceterus* + *caeterus*, *quantus* + *quamtus* |
 | Different inflected forms of the same word that resources use as lemma | `add` + `add-variant` | ὄμνυμι, ὀμνύω; ἀσφαλίζω, ἀσφαλίζομαι | |
 | The same word as an adjective and as a noun (LSJ gives the substantive use, e.g. ὕπατος, ὁ) | `add` + `add-variant` | ὕπατος (`NOUN`) and ὕπατος (`ADJ`) | *leporarius*, noun and adjective |
+| The name of a people and its adjective | two lemmas, `add`, never `add-variant` | Αἰγύπτιος (`NOUN` m, *an Egyptian*) and Αἰγύπτιος (`ADJ`, *Egyptian*) | *graecus*, *romanus*: noun and adjective, not lemma variants |
 | Pronominal adjectives (interrogative, indefinite, demonstrative, relative quantity and quality) | one lemma, `DET`; no second lemma as `ADJ` for a resource that calls them adjectives | πόσος, ποῖος, ὅσος, τοσοῦτος | *quantus*, *qualis*, *tantus* are determiners |
 | Two words that differ in their accent | two lemmas, never a written representation | πόσος (*how much?*) and ποσός (*of some quantity*) | |
 | The same lemma with and without a capital (LSJ capitalises many words derived from names) | `add-wr` | Βακχεία + βακχεία (*revelry*); Μάγος + μάγος (*Magian, wizard*) | lemmas are lowercase |
@@ -81,7 +85,11 @@ genitive and the gender in LSJ). LiGre keeps the capitals of LSJ in its written 
 in lowercase, but like LiLa it separates a name from a common noun by its part of speech: once names are added, a
 name is a `PROPN` lemma next to the `NOUN` with the same letters (Αἰδώς and αἰδώς, Χριστός and χριστός, as LiLa has
 *christus* as a proper noun and as an adjective). Names of peoples (Μάγος as *Magian*, Βαστάρναι) are `NOUN`, as
-Universal Dependencies treats words for nationalities and as LiLa has *graecus* and *romanus* as nouns. A people known
+Universal Dependencies treats words for nationalities and as LiLa has *graecus* and *romanus* as nouns; their
+adjective is a lemma of its own, not a lemma variant of the noun, as in LiLa. LiLa is not consistent in linking a noun
+and an adjective as lemma variants (*leporarius* and *cellarius* are linked, *librarius* is not; *germanus* is
+linked, *graecus* and *romanus* are not): LiGre links the substantive use of an adjective, but not the name of a
+people. A people known
 by its plural has the plural as lemma (LiLa: *bastarnae*, *garamantes*); where the singular is used as well, the
 singular and the plural are lemma variants (LiLa: *persa* and *persae*, *suebus* and *suebi*).
 
